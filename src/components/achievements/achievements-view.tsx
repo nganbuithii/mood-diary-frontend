@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "cn";
 
 import { ErrorState } from "@/components/ui/empty-state";
+import { Progress } from "@/components/ui/progress";
 import { Spinner } from "@/components/ui/spinner";
 import { PageHeader, PageShell } from "@/components/layout/page-shell";
 import { AchievementBadge } from "@/components/achievements/achievement-badge";
@@ -14,9 +14,11 @@ import {
   badgeNumber,
   isKnownAchievement,
   isNewAchievement,
+  nextTier,
 } from "@/features/achievements/constants/achievement.constants";
 import { useAchievements, useMarkAchievementSeen } from "@/features/achievements/hooks/use-achievements";
-import type { KnownAchievementDto } from "@/features/achievements/types/achievement.types";
+import type { AchievementStatsDto, KnownAchievementDto } from "@/features/achievements/types/achievement.types";
+import { pluralize } from "@/lib/utils";
 
 export function AchievementsView() {
   const { data, isPending, isError, refetch } = useAchievements();
@@ -51,16 +53,13 @@ export function AchievementsView() {
       ) : (
         <div className="flex flex-col gap-10">
           <Section title="Overview">
-            <div className="grid grid-cols-2 gap-3">
-              <Stat icon="🔥" value={data.stats.currentStreak} label="Day streak" highlight={data.stats.currentStreak > 0} />
-              <Stat icon="📖" value={data.stats.totalPages} label="Pages written" />
-              <Stat icon="🏅" value={data.stats.longestStreak} label="Best streak" />
-              <Stat
-                icon="🏆"
-                value={achievements.filter((item) => item.level > 0).length + data.monthly.filter((item) => item.earned).length}
-                label="Badges earned"
-              />
-            </div>
+            <Overview
+              stats={data.stats}
+              streak={achievements.find((item) => item.id === "streak")}
+              badgesEarned={
+                achievements.filter((item) => item.level > 0).length + data.monthly.filter((item) => item.earned).length
+              }
+            />
           </Section>
 
           <Section title="Monthly badges" description="Write 10 pages in a month to keep its badge">
@@ -134,21 +133,54 @@ function Section({ title, description, children }: { title: string; description?
   );
 }
 
-function Stat({ icon, value, label, highlight = false }: { icon: string; value: number; label: string; highlight?: boolean }) {
+interface OverviewProps {
+  stats: AchievementStatsDto;
+  streak: KnownAchievementDto | undefined;
+  badgesEarned: number;
+}
+
+function Overview({ stats, streak, badgesEarned }: OverviewProps) {
+  const next = streak ? nextTier(streak) : null;
+
   return (
-    <div
-      className={cn(
-        "flex items-center gap-3 rounded-2xl border border-border/50 bg-surface px-4 py-3.5 shadow-[0_2px_0_var(--color-border)]",
-        highlight && "border-primary-hover/40",
-      )}
-    >
-      <span aria-hidden className="text-2xl leading-none">
-        {icon}
-      </span>
-      <div className="flex min-w-0 flex-col">
-        <span className="text-xl leading-tight font-extrabold text-foreground">{value}</span>
-        <span className="truncate text-xs text-muted-foreground">{label}</span>
+    <div className="grid overflow-hidden rounded-2xl border border-border/50 bg-surface shadow-[0_2px_0_var(--color-border)] sm:grid-cols-[1.35fr_1fr]">
+      <div className="flex flex-col justify-center gap-3 bg-primary/15 px-5 py-4">
+        <p className="flex items-baseline gap-2 text-foreground">
+          <span aria-hidden className="text-3xl leading-none">
+            🔥
+          </span>
+          <span className="font-heading text-6xl leading-none">{stats.currentStreak}</span>
+          <span className="text-sm font-bold">day streak</span>
+        </p>
+        {!streak ? null : next === null ? (
+          <p className="text-xs text-muted-foreground">You&apos;ve reached the top Warm streak badge ✦</p>
+        ) : (
+          <div className="flex flex-col gap-1.5">
+            <Progress
+              value={stats.currentStreak / next}
+              label={`${stats.currentStreak} of ${pluralize(next, "day")} toward the next Warm streak badge`}
+              className="h-2 bg-surface/70"
+            />
+            <p className="text-xs text-muted-foreground">
+              {stats.currentStreak} / {pluralize(next, "day")} toward your next Warm streak badge ♡
+            </p>
+          </div>
+        )}
       </div>
+      <dl className="grid grid-cols-3 divide-x divide-dashed divide-border/50 border-t border-dashed border-border/50 sm:grid-cols-1 sm:divide-x-0 sm:divide-y sm:border-t-0 sm:border-l sm:px-4">
+        <OverviewStat label="Best streak" value={stats.longestStreak} />
+        <OverviewStat label="Pages written" value={stats.totalPages} />
+        <OverviewStat label="Badges earned" value={badgesEarned} />
+      </dl>
+    </div>
+  );
+}
+
+function OverviewStat({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="flex flex-col-reverse items-center justify-center gap-0.5 px-2 py-3 sm:flex-row sm:justify-between sm:px-0 sm:py-2">
+      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dd className="text-lg leading-tight font-extrabold text-foreground">{value}</dd>
     </div>
   );
 }

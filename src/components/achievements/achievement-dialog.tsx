@@ -69,18 +69,55 @@ function AchievementDetail({ achievement }: { achievement: KnownAchievementDto }
         )}
       </div>
 
-      <ol aria-label="Levels" className="flex flex-wrap justify-center gap-1.5">
+      <LevelPath achievement={achievement} />
+    </div>
+  );
+}
+
+function LevelPath({ achievement }: { achievement: KnownAchievementDto }) {
+  const { level, value, tiers } = achievement;
+  const next = nextTier(achievement);
+  const edge = 50 / tiers.length;
+  const previous = tiers[level - 1] ?? 0;
+  // Pages can be deleted after a level is reached, so value may sit below the reached tier.
+  const segment = next === null ? 0 : Math.min(Math.max((value - previous) / (next - previous), 0), 1);
+  const filled = level === 0 ? 0 : (level - 1 + segment) / Math.max(tiers.length - 1, 1);
+
+  return (
+    <div className="relative w-full">
+      <span
+        aria-hidden
+        className="absolute top-[15px] h-[3px] rounded-full bg-border/40"
+        style={{ left: `${edge}%`, right: `${edge}%` }}
+      />
+      <span
+        aria-hidden
+        className="absolute top-[15px] h-[3px] rounded-full bg-primary-hover"
+        style={{ left: `${edge}%`, width: `${filled * (100 - 2 * edge)}%` }}
+      />
+      <ol aria-label="Levels" className="relative grid auto-cols-fr grid-flow-col">
         {tiers.map((tier, index) => {
           const isReached = index < level;
+          const isNext = index === level;
           return (
             <li
               key={tier}
               className={cn(
-                "flex h-7 min-w-9 items-center justify-center gap-1 rounded-full px-2.5 text-xs font-bold",
-                isReached ? "bg-primary/20 text-foreground" : "bg-muted text-muted-foreground",
+                "flex flex-col items-center gap-1 text-xs font-bold",
+                isReached ? "text-foreground" : "text-muted-foreground",
               )}
             >
-              {isReached && <Check aria-hidden className="size-3" strokeWidth={3} />}
+              <span
+                aria-hidden
+                className={cn(
+                  "flex size-8 items-center justify-center rounded-full border-2 bg-surface",
+                  isReached && "border-primary-hover bg-primary-hover text-primary-foreground",
+                  isNext && "border-dashed border-primary-hover text-foreground",
+                  !isReached && !isNext && "border-border/60",
+                )}
+              >
+                {isReached ? <Check className="size-4" strokeWidth={3} /> : index + 1}
+              </span>
               {tier}
               <span className="sr-only">{isReached ? ", reached" : ", not yet"}</span>
             </li>
