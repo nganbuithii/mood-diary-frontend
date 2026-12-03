@@ -64,10 +64,10 @@ export function UserMenu() {
             )}
             <Menu.Separator className="mx-1 my-1 h-px border-t border-dashed border-border" />
 
-            <Menu.LinkItem render={<Link href="/profile" />} className={ITEM_CLASS}>
+            <Menu.LinkItem closeOnClick render={<Link href="/profile" />} className={ITEM_CLASS}>
               <User /> Profile & settings
             </Menu.LinkItem>
-            <Menu.LinkItem render={<Link href="/change-password" />} className={ITEM_CLASS}>
+            <Menu.LinkItem closeOnClick render={<Link href="/change-password" />} className={ITEM_CLASS}>
               <KeyRound /> Change password
             </Menu.LinkItem>
 
