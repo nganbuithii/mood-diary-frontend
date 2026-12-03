@@ -7,6 +7,7 @@ import {
   Laptop,
   Mail,
   Moon,
+  Palette,
   ShieldCheck,
   Trash2,
 } from "lucide-react";
@@ -23,6 +24,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { LogoutButton } from "@/components/auth/logout-button";
 import { AvatarUpload } from "@/components/profile/avatar-upload";
 import { DeleteAccountDialog } from "@/components/profile/delete-account-dialog";
+import { PaletteSwitcher } from "@/components/profile/palette-switcher";
 import { ReminderControl } from "@/components/profile/reminder-control";
 import { SettingRow } from "@/components/profile/setting-row";
 import { ThemeSwitcher } from "@/components/profile/theme-switcher";
@@ -161,6 +163,13 @@ export function ProfileCard() {
             description="Easier on the eyes for late-night entries"
             tint="bg-mood-very-happy/40"
             action={<ThemeSwitcher />}
+          />
+          <SettingRow
+            icon={Palette}
+            title="Style"
+            description="Soft pastels, or clean black and white"
+            tint="bg-mood-sad/40"
+            action={<PaletteSwitcher />}
           />
         </CardContent>
       </Card>

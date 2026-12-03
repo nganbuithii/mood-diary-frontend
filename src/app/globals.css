@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant mono (&:is(.mono *));
 
 @theme inline {
   --color-background: var(--background);
@@ -178,6 +179,37 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* Mono style: black and white UI; mood colors stay so moods remain readable at a glance. */
+.mono {
+  --background: #fafafa;
+  --surface: #ffffff;
+  --foreground: #111111;
+  --primary: #111111;
+  --primary-hover: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #e5e5e5;
+  --secondary-foreground: #111111;
+  --accent-green: #d4d4d4;
+  --accent-blue: #e5e5e5;
+  --border: #d4d4d4;
+  --muted-foreground: #6b6b6b;
+}
+
+.mono.dark {
+  --background: #0d0d0d;
+  --surface: #171717;
+  --foreground: #f2f2f2;
+  --primary: #f2f2f2;
+  --primary-hover: #ffffff;
+  --primary-foreground: #0d0d0d;
+  --secondary: #2e2e2e;
+  --secondary-foreground: #f2f2f2;
+  --accent-green: #3a3a3a;
+  --accent-blue: #2e2e2e;
+  --border: #383838;
+  --muted-foreground: #a3a3a3;
 }
 
 @layer base {

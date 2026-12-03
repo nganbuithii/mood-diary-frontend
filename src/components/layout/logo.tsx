@@ -10,7 +10,7 @@ export function LogoMark({ className }: { className?: string }) {
       width={186}
       height={184}
       priority
-      className={cn("size-9 object-contain", className)}
+      className={cn("size-9 object-contain mono:brightness-0 mono:dark:invert", className)}
     />
   );
 }
