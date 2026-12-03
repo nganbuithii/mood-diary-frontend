@@ -2,7 +2,7 @@
 
 import { cn } from "cn";
 
-import { ChartTooltip, useMarkTooltip } from "@/components/insights/chart-tooltip";
+import { ChartTooltip, useMarkTooltip } from "@/components/calendar/chart-tooltip";
 import { MoodAvatar } from "@/components/mood-diary/mood-avatar";
 import { MOOD_OPTIONS } from "@/components/mood-diary/mood.constants";
 import type { MoodPeriodStatsDto } from "@/features/diary/types/mood-stats.types";
@@ -62,7 +62,7 @@ export function MoodBreakdown({ stats, monthLabel }: { stats: MoodPeriodStatsDto
         <ChartTooltip tooltip={tooltip} />
       </div>
 
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3 lg:grid-cols-5">
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3 lg:grid-cols-2">
         {MOOD_OPTIONS.map((mood) => {
           const count = stats.moodCounts[mood.value];
           return (

@@ -18,7 +18,6 @@ const NAV_LINKS = [
   { href: "/home", label: "Home" },
   { href: "/diary", label: "My Diary" },
   { href: "/memories", label: "Memories" },
-  { href: "/insights", label: "Insights" },
 ] as const;
 
 const TOP_ICON_CLASS =

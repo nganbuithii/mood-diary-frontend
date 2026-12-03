@@ -27,7 +27,7 @@ theo lịch tháng. Repo này là phần frontend (Next.js App Router).
 | Đăng nhập Google | — | ⬜ Chưa làm (đã bỏ nút giả ở `/login`, `/register`) |
 | Memories: scrapbook, lọc theo mood / tháng / favorite | `/memories` | ✅ Nối API |
 | Favorites: thả ♡ ở mọi polaroid và trong modal diary, trang "treasure box" | `/favorites` | ✅ Nối API |
-| Insights: thống kê mood theo tháng, heatmap, so với tháng trước | `/insights` | ✅ Nối API |
+| Thống kê mood theo tháng (trong My Diary), so với tháng trước | `/diary` | ✅ Nối API |
 | Dark mode (light / dark / theo thiết bị) | `/profile` | ✅ Xong |
 | Thư gửi tương lai: viết, niêm phong, mở đúng ngày, email báo | `/letters` | ✅ Nối API |
 | Friends | `/friends` | ⬜ Chưa có page (đã ẩn khỏi navbar) |

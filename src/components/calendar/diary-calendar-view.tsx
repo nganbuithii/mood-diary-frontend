@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { CalendarHeader } from "@/components/calendar/calendar-header";
 import { MonthGrid } from "@/components/calendar/month-grid";
+import { MonthSummary } from "@/components/calendar/month-summary";
 import { AddDiaryDialog } from "@/components/calendar/add-diary-dialog";
 import type { DiaryEntryValues } from "@/components/mood-diary/diary-entry-fields";
 import { ErrorState } from "@/components/ui/empty-state";
@@ -100,26 +101,29 @@ export function DiaryCalendarView({ dateParam }: { dateParam?: string | string[]
         onToday={goToToday}
       />
 
-      {isError ? (
-        <ErrorState message="Couldn't load your diary. Please try again." onRetry={() => refetch()} />
-      ) : (
-        <div className="relative">
-          <MonthGrid
-            days={days}
-            currentMonth={viewDate.getMonth()}
-            today={today}
-            entries={entries}
-            onSelectDay={(date) =>
-              canOpenDay(date, today, Boolean(entries[formatDateKey(date)])) && setSelectedDate(date)
-            }
-          />
-          {isFetching && !entryList && (
-            <div className="absolute inset-0 flex items-center justify-center rounded-3xl bg-surface/60">
-              <Spinner />
-            </div>
-          )}
-        </div>
-      )}
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        {isError ? (
+          <ErrorState message="Couldn't load your diary. Please try again." onRetry={() => refetch()} />
+        ) : (
+          <div className="relative">
+            <MonthGrid
+              days={days}
+              currentMonth={viewDate.getMonth()}
+              today={today}
+              entries={entries}
+              onSelectDay={(date) =>
+                canOpenDay(date, today, Boolean(entries[formatDateKey(date)])) && setSelectedDate(date)
+              }
+            />
+            {isFetching && !entryList && (
+              <div className="absolute inset-0 flex items-center justify-center rounded-3xl bg-surface/60">
+                <Spinner />
+              </div>
+            )}
+          </div>
+        )}
+        <MonthSummary month={viewDate} today={today} />
+      </div>
 
       <AddDiaryDialog
         date={openDate}
