@@ -21,19 +21,19 @@ theo lịch tháng. Repo này là phần frontend (Next.js App Router).
 | Xoá tài khoản (dialog có link tải bản sao dữ liệu JSON) | `/profile` | ✅ Nối API |
 | Email nhắc check-in hằng ngày (bật/tắt, chọn giờ) | `/profile` | ✅ Nối API |
 | Lịch diary theo tháng, tạo/sửa/xoá entry (mood, note, tối đa 3 ảnh) | `/diary` | ✅ Nối API |
-| Home: check-in mood, little memory, recent memories | `/home` | ✅ Nối API (tab Friends' moments chưa có) |
+| Today (tab đầu navbar): check-in mood, little memory, recent memories | `/home` | ✅ Nối API |
 | Chọn bài hát cho ngày (Song of the day), tìm qua iTunes | trong modal diary | ✅ Nối API (chưa có nút nghe thử) |
 | Quên / đặt lại mật khẩu | `/forgot-password`, `/reset-password` | ✅ Nối API |
 | Đăng nhập Google | — | ⬜ Chưa làm (đã bỏ nút giả ở `/login`, `/register`) |
 | Memories: scrapbook, lọc theo mood / tháng / favorite | `/memories` | ✅ Nối API |
-| Favorites: thả ♡ ở mọi polaroid và trong modal diary, trang "treasure box" | `/favorites` | ✅ Nối API |
+| Favorites: thả ♡ ở mọi polaroid và trong modal diary, xem lại bằng bộ lọc Favorites trong Memories | `/memories?favorite=true` (`/favorites` chuyển hướng về đây) | ✅ Nối API |
 | Thống kê mood theo tháng (trong My Diary), so với tháng trước | `/diary` | ✅ Nối API |
 | Dark mode (light / dark / theo thiết bị) | `/profile` | ✅ Xong |
-| Thư gửi tương lai: viết, niêm phong, mở đúng ngày, email báo | `/letters` | ✅ Nối API |
+| Thư gửi tương lai: viết, niêm phong, mở đúng ngày, email báo; tab Letters hiện số thư chờ mở | `/letters` | ✅ Nối API |
 | Friends | `/friends` | ⬜ Chưa có page (đã ẩn khỏi navbar) |
-| Streak | icon trên navbar, card ở `/home` | ✅ Nối API |
-| Thành tích: tổng quan, huy hiệu tháng (10 trang/tháng), huy hiệu nhiều cấp có tag New | `/achievements`, icon cúp trên navbar | ✅ Nối API |
-| Thông báo | icon trên navbar | ⬜ Đang disable, "coming soon" |
+| Streak | card ở `/home` (không hiện trên navbar) | ✅ Nối API |
+| Thành tích: tổng quan, huy hiệu tháng (10 trang/tháng), huy hiệu nhiều cấp có tag New | `/achievements`, mở từ menu tài khoản (chấm trên avatar khi có huy hiệu mới) | ✅ Nối API |
+| Thông báo | — | ⬜ Chưa làm |
 
 ## Tech stack
 

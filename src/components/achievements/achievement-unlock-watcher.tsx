@@ -3,13 +3,14 @@
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { Trophy } from "lucide-react";
 
 import { ACHIEVEMENT_META } from "@/components/achievements/achievement.constants";
 import { isKnownAchievement } from "@/features/achievements/constants/achievement.constants";
 import { useAchievements } from "@/features/achievements/hooks/use-achievements";
 import { formatDate, tryParseMonthKey } from "@/lib/date";
 
-// Only badges earned during this visit get a toast; ones already waiting on load just show the navbar dot.
+// Only badges earned during this visit get a toast; ones already waiting on load just show the account menu dot.
 export function AchievementUnlockWatcher() {
   const router = useRouter();
   const pathname = usePathname();
@@ -39,7 +40,7 @@ export function AchievementUnlockWatcher() {
     if (messages.length === 0) return;
 
     toast(messages.length === 1 ? "New badge unlocked ♡" : `${messages.length} new badges unlocked ♡`, {
-      icon: "🏆",
+      icon: <Trophy className="size-4 text-primary-hover" />,
       description: messages.join(" · "),
       action: { label: "See it", onClick: () => router.push("/achievements") },
     });

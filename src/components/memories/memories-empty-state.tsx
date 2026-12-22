@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BookOpen, Heart, SearchX, type LucideIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -16,7 +17,7 @@ export function MemoriesEmptyState({ filters, onClearFilters }: MemoriesEmptySta
   if (favoritesOnly) {
     return (
       <EmptyState
-        illustration={<Emoji>💗</Emoji>}
+        illustration={<Illustration icon={Heart} />}
         title="No favorites yet"
         description="Tap the ♡ on any memory to keep it here."
         action={<ClearButton onClick={onClearFilters}>Browse all memories</ClearButton>}
@@ -27,7 +28,7 @@ export function MemoriesEmptyState({ filters, onClearFilters }: MemoriesEmptySta
   if (hasFilters) {
     return (
       <EmptyState
-        illustration={<Emoji>🔍</Emoji>}
+        illustration={<Illustration icon={SearchX} />}
         title="No memories match these filters"
         description="Try another mood or month."
         action={<ClearButton onClick={onClearFilters}>Clear filters</ClearButton>}
@@ -37,7 +38,7 @@ export function MemoriesEmptyState({ filters, onClearFilters }: MemoriesEmptySta
 
   return (
     <EmptyState
-      illustration={<Emoji>📔</Emoji>}
+      illustration={<Illustration icon={BookOpen} />}
       title="Your scrapbook is still empty"
       description="Write about your day and it'll show up here as a little polaroid."
       action={<Button className="rounded-full" render={<Link href="/home">Write today&apos;s page</Link>} />}
@@ -45,10 +46,10 @@ export function MemoriesEmptyState({ filters, onClearFilters }: MemoriesEmptySta
   );
 }
 
-function Emoji({ children }: { children: string }) {
+function Illustration({ icon: Icon }: { icon: LucideIcon }) {
   return (
-    <span aria-hidden className="text-3xl">
-      {children}
+    <span aria-hidden className="flex size-14 items-center justify-center rounded-full bg-primary/15 text-primary-hover">
+      <Icon className="size-6" />
     </span>
   );
 }

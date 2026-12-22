@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronUp, Music2, Search } from "lucide-react";
+import { ChevronUp, Music2, Search, TrendingUp } from "lucide-react";
 import { cn } from "cn";
 
 import { Button } from "@/components/ui/button";
@@ -64,7 +64,7 @@ export function SongPicker({ value, onChange, disabled = false }: SongPickerProp
         <span className="flex min-w-0 flex-col">
           <span className="text-sm font-medium text-foreground">Add a song for today</span>
           <span className="text-xs text-muted-foreground">
-            A little tune that sounds like your day <span aria-hidden>♪</span>
+            A little tune that sounds like your day
           </span>
         </span>
       </button>
@@ -74,7 +74,7 @@ export function SongPicker({ value, onChange, disabled = false }: SongPickerProp
   const renderResults = () => {
     if (error) {
       const fallback = isShowingTrending
-        ? "Couldn't load trending songs. Try searching instead ♪"
+        ? "Couldn't load trending songs. Try searching instead."
         : "Couldn't search songs. Please try again.";
       return <StatusMessage>{getErrorMessage(error, fallback)}</StatusMessage>;
     }
@@ -89,7 +89,7 @@ export function SongPicker({ value, onChange, disabled = false }: SongPickerProp
       return (
         <StatusMessage>
           {isShowingTrending
-            ? "Type a song or artist to start searching ♪"
+            ? "Type a song or artist to start searching."
             : "No songs found. Try another name?"}
         </StatusMessage>
       );
@@ -164,8 +164,8 @@ export function SongPicker({ value, onChange, disabled = false }: SongPickerProp
       </div>
 
       {isShowingTrending && (
-        <p className="px-1 text-xs font-medium text-muted-foreground">
-          <span aria-hidden>🔥</span> Trending in Vietnam
+        <p className="flex items-center gap-1 px-1 text-xs font-medium text-muted-foreground">
+          <TrendingUp aria-hidden className="size-3.5" /> Trending in Vietnam
         </p>
       )}
       {renderResults()}

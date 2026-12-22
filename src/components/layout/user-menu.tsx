@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { Menu } from "@base-ui/react/menu";
-import { ChevronDown, KeyRound, LogOut, User } from "lucide-react";
+import { ChevronDown, KeyRound, LogOut, Trophy, User } from "lucide-react";
 import { cn } from "cn";
 
 import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
 import { useSignOut } from "@/features/auth/hooks/use-sign-out";
+import { useNewAchievementCount } from "@/features/achievements/hooks/use-achievements";
 import { RemoteImage } from "@/components/ui/remote-image";
+import { pluralize } from "@/lib/utils";
 
 const ITEM_CLASS =
   "flex w-full cursor-default items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-foreground outline-none select-none data-highlighted:bg-primary/10 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground";
@@ -15,19 +17,25 @@ const ITEM_CLASS =
 export function UserMenu() {
   const { data: currentUser } = useCurrentUser();
   const { signOut, isSigningOut } = useSignOut();
+  const newBadges = useNewAchievementCount();
   const initial = currentUser?.displayName.charAt(0).toUpperCase();
 
   return (
     <Menu.Root>
       <Menu.Trigger
-        aria-label="Your account"
+        aria-label={newBadges > 0 ? `Your account, ${pluralize(newBadges, "new badge")}` : "Your account"}
         className="group flex shrink-0 items-center gap-2.5 rounded-xl py-1 pr-1 pl-1.5 transition-colors outline-none hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-ring/50 data-popup-open:bg-primary/5 lg:pr-2"
       >
-        <span className="relative flex size-8 items-center justify-center overflow-hidden rounded-full bg-primary/25 font-heading text-xl text-foreground">
-          {currentUser?.avatarUrl ? (
-            <RemoteImage src={currentUser.avatarUrl} alt="" fill sizes="32px" className="object-cover" />
-          ) : (
-            (initial ?? <User className="size-4" />)
+        <span className="relative">
+          <span className="relative flex size-8 items-center justify-center overflow-hidden rounded-full bg-primary/25 font-heading text-xl text-foreground">
+            {currentUser?.avatarUrl ? (
+              <RemoteImage src={currentUser.avatarUrl} alt="" fill sizes="32px" className="object-cover" />
+            ) : (
+              (initial ?? <User className="size-4" />)
+            )}
+          </span>
+          {newBadges > 0 && (
+            <span aria-hidden className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-primary-hover ring-2 ring-surface" />
           )}
         </span>
         {currentUser && (
@@ -59,6 +67,14 @@ export function UserMenu() {
             )}
             <Menu.Separator className="mx-1 my-1 h-px border-t border-border/60" />
 
+            <Menu.LinkItem closeOnClick render={<Link href="/achievements" />} className={ITEM_CLASS}>
+              <Trophy /> Achievements
+              {newBadges > 0 && (
+                <span className="ml-auto rounded-full bg-primary-hover px-1.5 text-[0.65rem] leading-4 font-bold text-primary-foreground">
+                  {newBadges} new
+                </span>
+              )}
+            </Menu.LinkItem>
             <Menu.LinkItem closeOnClick render={<Link href="/profile" />} className={ITEM_CLASS}>
               <User /> Profile & settings
             </Menu.LinkItem>
