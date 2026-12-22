@@ -226,6 +226,8 @@
   .font-heading {
     font-weight: 600;
     letter-spacing: -0.005em;
+    --tw-numeric-figure: lining-nums;
+    font-variant-numeric: lining-nums;
   }
   input:-webkit-autofill,
   input:-webkit-autofill:hover,

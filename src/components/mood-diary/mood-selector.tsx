@@ -10,14 +10,22 @@ interface MoodSelectorProps {
   value: Mood | null;
   onChange: (mood: Mood) => void;
   disabled?: boolean;
+  align?: "center" | "start";
+  label?: string;
 }
 
-export function MoodSelector({ value, onChange, disabled = false }: MoodSelectorProps) {
+export function MoodSelector({
+  value,
+  onChange,
+  disabled = false,
+  align = "center",
+  label = "How are you feeling today?",
+}: MoodSelectorProps) {
   return (
     <div
       role="radiogroup"
-      aria-label="How are you feeling today?"
-      className="flex flex-wrap justify-center gap-3 sm:gap-4"
+      aria-label={label}
+      className={cn("flex flex-wrap gap-3 sm:gap-4", align === "center" ? "justify-center" : "justify-start")}
     >
       {MOOD_OPTIONS.map((mood) => {
         const isSelected = value === mood.value;

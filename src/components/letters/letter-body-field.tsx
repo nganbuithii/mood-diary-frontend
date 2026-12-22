@@ -3,6 +3,7 @@
 import { forwardRef, useImperativeHandle, useRef } from "react";
 import { Sparkles } from "lucide-react";
 
+import { RULED_LINES } from "@/components/notebook/paper";
 import { Chip } from "@/components/ui/chip";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
@@ -16,9 +17,6 @@ const PROMPTS = [
   "Please remember that…",
   "Dear me, I'm proud of you for…",
 ];
-
-const RULED_LINES =
-  "[background-attachment:local] [background-image:repeating-linear-gradient(to_bottom,transparent_0,transparent_calc(2rem-1px),var(--border)_calc(2rem-1px),var(--border)_2rem)]";
 
 interface LetterBodyFieldProps {
   value: string;

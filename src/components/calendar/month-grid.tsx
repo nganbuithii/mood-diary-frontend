@@ -3,10 +3,11 @@
 import { Plus } from "lucide-react";
 import { cn } from "cn";
 
-import { MOOD_META } from "@/components/mood-diary/mood.constants";
-import { canOpenDay, formatDateKey, isSameDay } from "@/lib/date";
-import type { DiaryEntryDto } from "@/features/diary/types/diary-entry.types";
+import { Paper } from "@/components/notebook/paper";
 import { MoodAvatar } from "@/components/mood-diary/mood-avatar";
+import { MOOD_META } from "@/components/mood-diary/mood.constants";
+import { canOpenDay, formatDate, formatDateKey, isSameDay } from "@/lib/date";
+import type { DiaryEntryDto } from "@/features/diary/types/diary-entry.types";
 
 const WEEKDAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -18,21 +19,12 @@ interface MonthGridProps {
   onSelectDay: (date: Date) => void;
 }
 
-export function MonthGrid({
-  days,
-  currentMonth,
-  today,
-  entries,
-  onSelectDay,
-}: MonthGridProps) {
+export function MonthGrid({ days, currentMonth, today, entries, onSelectDay }: MonthGridProps) {
   return (
-    <div className="overflow-hidden rounded-3xl border border-border/70 bg-surface shadow-sm">
-      <div className="grid grid-cols-7 border-b border-border/70 bg-accent-blue/15">
+    <Paper stacked className="overflow-hidden">
+      <div className="grid grid-cols-7 border-b border-border/60">
         {WEEKDAY_LABELS.map((label) => (
-          <div
-            key={label}
-            className="px-2 py-3 text-center text-xs font-medium tracking-wide text-muted-foreground uppercase sm:text-sm"
-          >
+          <div key={label} className="px-2 py-3 text-center text-xs font-semibold text-muted-foreground">
             {label}
           </div>
         ))}
@@ -46,80 +38,70 @@ export function MonthGrid({
           const inCurrentMonth = date.getMonth() === currentMonth;
           const isToday = isSameDay(date, today);
           const isSelectable = inCurrentMonth && canOpenDay(date, today, Boolean(entry));
+          const label = [
+            formatDate(date, "fullDate"),
+            isToday && "today",
+            meta ? meta.label : isSelectable && "no page yet",
+            entry?.isFavorite && "favorite",
+          ]
+            .filter(Boolean)
+            .join(", ");
 
           return (
             <button
               key={key}
               type="button"
               disabled={!isSelectable}
+              aria-label={label}
               onClick={() => onSelectDay(date)}
               className={cn(
-                "group relative flex min-h-20 min-w-0 flex-col items-start gap-1.5 overflow-hidden border-r border-b border-border/50 p-1.5 text-left transition-colors last:border-r-0 hover:bg-primary/5 focus-visible:z-10 focus-visible:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset disabled:cursor-default disabled:hover:bg-transparent sm:p-2.5 md:min-h-28",
-                !inCurrentMonth && "bg-muted/20 text-muted-foreground/50",
+                "group relative flex min-h-20 min-w-0 flex-col gap-1 border-r border-b border-border/40 p-1.5 text-left transition-colors outline-none nth-[7n]:border-r-0 focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset disabled:cursor-default sm:p-2 md:min-h-28",
+                meta && inCurrentMonth && meta.bgClassSoft,
+                !meta && isSelectable && "hover:bg-primary/5",
+                !inCurrentMonth && "text-muted-foreground/40",
                 inCurrentMonth && !isSelectable && "text-muted-foreground/50",
-                isToday && "bg-primary/5",
               )}
             >
-              <span
-                className={cn(
-                  "flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-semibold tabular-nums transition-colors",
-                  isToday
-                    ? "bg-primary-hover text-primary-foreground shadow-sm"
-                    : isSelectable
-                      ? "text-foreground/80 group-hover:bg-surface"
-                      : "text-inherit",
+              <span className="flex items-center justify-between gap-1">
+                <span
+                  className={cn(
+                    "flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-semibold tabular-nums",
+                    isToday ? "bg-primary-hover text-primary-foreground" : isSelectable ? "text-foreground/80" : "text-inherit",
+                  )}
+                >
+                  {date.getDate()}
+                </span>
+                {entry?.isFavorite && (
+                  <span aria-hidden className="pr-0.5 text-xs text-primary-hover">
+                    ♥
+                  </span>
                 )}
-              >
-                {date.getDate()}
               </span>
 
-              {entry?.isFavorite && (
-                <span className="absolute top-1.5 right-1.5 text-xs text-primary-hover sm:top-2.5 sm:right-2.5">
-                  <span aria-hidden>♥</span>
-                  <span className="sr-only">Favorite</span>
-                </span>
-              )}
-
-              {meta ? (
-                <>
+              {meta && inCurrentMonth ? (
+                <span className="flex min-w-0 flex-1 flex-col items-center gap-1 md:items-start">
                   <MoodAvatar
                     mood={meta.value}
-                    className="mx-auto size-7 shadow-sm transition-transform group-hover:-translate-y-0.5 sm:size-8 md:hidden"
-                  >
-                    <span className="sr-only">{meta.label}</span>
-                  </MoodAvatar>
-
-                  <span
-                    className={cn(
-                      "hidden w-full min-w-0 flex-col gap-0.5 rounded-xl px-1.5 py-1 text-left shadow-sm transition-transform group-hover:-translate-y-0.5 md:flex",
-                      meta.bgClassMuted,
-                    )}
-                  >
-                    <span className="flex min-w-0 items-center gap-1 text-xs font-medium text-foreground">
-                      <MoodAvatar mood={meta.value} className="size-5" />
-                      <span className="truncate">{meta.label}</span>
+                    className="size-7 transition-transform group-hover:-translate-y-0.5 sm:size-8"
+                  />
+                  {entry?.note && (
+                    <span className="hidden text-[0.7rem] leading-snug text-foreground/70 md:line-clamp-2">
+                      {entry.note}
                     </span>
-                    {entry?.note && (
-                      <span className="line-clamp-1 text-[0.7rem] text-foreground/70">
-                        {entry.note}
-                      </span>
-                    )}
-                  </span>
-                </>
+                  )}
+                </span>
               ) : (
                 isSelectable && (
-                  <span
+                  <Plus
                     aria-hidden
-                    className="absolute right-1.5 bottom-1.5 flex size-6 items-center justify-center text-primary-hover transition-transform group-hover:scale-110 sm:right-2 sm:bottom-2"
-                  >
-                    <Plus className="size-3.5" strokeWidth={2.5} />
-                  </span>
-                ) 
+                    className="absolute right-2 bottom-2 size-4 text-primary-hover opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                  />
+                )
               )}
             </button>
           );
         })}
       </div>
-    </div>
+    </Paper>
   );
 }
