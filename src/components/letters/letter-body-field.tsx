@@ -69,10 +69,9 @@ export const LetterBodyField = forwardRef<LetterBodyFieldHandle, LetterBodyField
 
       <Field
         data-invalid={isTooLong || undefined}
-        className="relative rounded-2xl bg-surface p-5 shadow-sm ring-1 ring-foreground/5 sm:p-7"
+        className="relative overflow-hidden rounded-[3px] bg-surface px-6 py-8 shadow-md ring-1 ring-foreground/10 sm:px-12 sm:py-10"
       >
-        <span aria-hidden className="absolute -top-2 left-10 h-4 w-14 -rotate-3 rounded-[2px] bg-accent-green/60" />
-        <span aria-hidden className="absolute -top-2 right-10 h-4 w-14 rotate-2 rounded-[2px] bg-secondary/50" />
+        <span aria-hidden className="pointer-events-none absolute inset-0 paper-grain" />
         <FieldLabel htmlFor="letter-body" className="font-hand text-3xl text-foreground">
           Dear future me,
         </FieldLabel>

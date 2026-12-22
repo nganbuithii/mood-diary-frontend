@@ -70,7 +70,7 @@ export function LetterboxView({ justSealedId }: { justSealedId?: string }) {
         <EmptyState
           illustration={
             <div className="w-full max-w-56 -rotate-3">
-              <Envelope status={LETTER_STATUS.SEALED} mood={null} />
+              <Envelope mood={null} address="To: future me" />
             </div>
           }
           title="Your letterbox is empty"

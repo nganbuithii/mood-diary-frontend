@@ -2,8 +2,8 @@ import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { Envelope } from "@/components/letters/envelope";
-import { LETTER_STATUS } from "@/features/letters/constants/letter.constants";
 import type { LetterSummaryDto } from "@/features/letters/types/letter.types";
+import { envelopeAddress } from "@/features/letters/utils/letter-dates";
 import { formatDate } from "@/lib/date";
 
 export function MailArrivedBanner({ letters }: { letters: LetterSummaryDto[] }) {
@@ -12,17 +12,17 @@ export function MailArrivedBanner({ letters }: { letters: LetterSummaryDto[] }) 
   return (
     <section
       aria-labelledby="mail-arrived"
-      className="relative overflow-hidden rounded-[2rem] bg-linear-to-br from-primary/30 via-mood-very-happy/25 to-accent-blue/25 p-6 shadow-sm ring-1 ring-foreground/5 sm:p-8"
+      className="rounded-xl border border-border/70 bg-surface p-6 sm:p-8"
     >
-      <div className="relative flex flex-col items-center gap-6 sm:flex-row">
+      <div className="flex flex-col items-center gap-8 sm:flex-row">
         <Link
           href={`/letters/${first.id}`}
           aria-label="Open your letter"
           className="group w-full max-w-60 shrink-0 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
         >
           <Envelope
-            status={LETTER_STATUS.READY}
             mood={first.moodAtWriting}
+            address={envelopeAddress(first.deliverAt)}
             className="-rotate-3 transition-transform group-hover:rotate-0 group-hover:scale-105 motion-reduce:transition-none"
           />
         </Link>
@@ -31,7 +31,7 @@ export function MailArrivedBanner({ letters }: { letters: LetterSummaryDto[] }) 
           <h2 id="mail-arrived" className="font-heading text-2xl text-foreground sm:text-3xl">
             You&apos;ve got mail
           </h2>
-          <p className="text-sm text-foreground/75">
+          <p className="text-sm text-muted-foreground">
             {letters.length === 1
               ? `A letter you sealed on ${formatDate(new Date(first.createdAt), "longDate")} just arrived.`
               : `${letters.length} letters from your past self have arrived.`}

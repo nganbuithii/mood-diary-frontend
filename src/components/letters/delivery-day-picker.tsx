@@ -1,17 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Cake, CalendarDays, Flower2, Mail, Sprout, TreeDeciduous } from "lucide-react";
+import { Cake, CalendarDays, Flower2, Sprout, TreeDeciduous } from "lucide-react";
 
 import { Chip } from "@/components/ui/chip";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import {
-  addMonthsClamped,
-  deliverAtFor,
-  earliestDeliveryDay,
-  formatOpeningTime,
-  latestDeliveryDay,
-  timeUntilLabel,
-} from "@/features/letters/utils/letter-dates";
+import { addMonthsClamped, earliestDeliveryDay, latestDeliveryDay } from "@/features/letters/utils/letter-dates";
 import { formatDate, formatDateKey, tryParseDateKey } from "@/lib/date";
 import { useToday } from "@/lib/hooks/use-today";
 
@@ -59,7 +52,7 @@ export function DeliveryDayPicker({ value, onChange }: DeliveryDayPickerProps) {
 
   return (
     <>
-      <div role="group" aria-label="When it arrives" className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+      <div role="group" aria-label="When it arrives" className="grid grid-cols-2 gap-2 lg:grid-cols-3">
         {PRESETS.map((preset) => {
           const day = addMonthsClamped(today, preset.months);
           return (
@@ -78,7 +71,7 @@ export function DeliveryDayPicker({ value, onChange }: DeliveryDayPickerProps) {
             </Chip>
           );
         })}
-        <Chip shape="tile" selected={isCustom} onClick={pickCustom} className="col-span-2 sm:col-span-1">
+        <Chip shape="tile" selected={isCustom} onClick={pickCustom} className="col-span-2 lg:col-span-1">
           <CalendarDays aria-hidden className="size-5 text-primary-hover" />
           A special day
           <span className="text-[11px] font-normal text-muted-foreground">
@@ -109,24 +102,6 @@ export function DeliveryDayPicker({ value, onChange }: DeliveryDayPickerProps) {
         </Field>
       )}
 
-      <div
-        aria-live="polite"
-        className="flex items-center gap-4 rounded-2xl border-2 border-dashed border-primary/40 bg-primary/5 px-5 py-4"
-      >
-        <span
-          aria-hidden
-          className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-surface text-primary-hover shadow-sm"
-        >
-          <Mail className="size-5" />
-        </span>
-        <div className="flex flex-col gap-0.5">
-          <span className="text-xs text-muted-foreground">Your letter arrives on</span>
-          <span className="font-heading text-xl leading-tight text-foreground">{formatDate(value, "weekdayDate")}</span>
-          <span className="text-xs text-muted-foreground">
-            at {formatOpeningTime()} · {timeUntilLabel(deliverAtFor(value), today)}
-          </span>
-        </div>
-      </div>
     </>
   );
 }

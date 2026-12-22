@@ -1,4 +1,4 @@
-import { Heart } from "lucide-react";
+import { Mail } from "lucide-react";
 import { cn } from "cn";
 
 import { journeyProgress } from "@/features/letters/utils/letter-dates";
@@ -46,7 +46,7 @@ export function JourneyTrack({ createdAt, deliverAt, now, size = "sm", className
             )}
             style={{ left: `${percent}%` }}
           >
-            <Heart className={cn("fill-current", isMd ? "size-4" : "size-3")} />
+            <Mail className={isMd ? "size-4" : "size-3"} />
           </span>
         </div>
       </div>
