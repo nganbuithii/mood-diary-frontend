@@ -5,12 +5,14 @@ import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Lock, Mail, User } from "lucide-react";
+import { toast } from "sonner";
 
 import { Field, FieldDescription, FieldError, FieldGroup } from "@/components/ui/field";
 import { TextField } from "@/components/ui/form-field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { PasswordField } from "@/components/auth/password-input";
 import { AuthCard } from "@/components/auth/auth-card";
+import { useLogin } from "@/features/auth/hooks/use-login";
 import { useRegister } from "@/features/auth/hooks/use-register";
 import {
   registerSchema,
@@ -22,6 +24,7 @@ import { HTTP_STATUS } from "@/lib/api/http-status";
 export function RegisterForm() {
   const router = useRouter();
   const registerMutation = useRegister();
+  const loginMutation = useLogin();
   const {
     register,
     handleSubmit,
@@ -38,7 +41,7 @@ export function RegisterForm() {
     },
   });
 
-  const isSubmitting = registerMutation.isPending;
+  const isSubmitting = registerMutation.isPending || loginMutation.isPending;
 
   const onSubmit = handleSubmit(async (values) => {
     try {
@@ -47,7 +50,13 @@ export function RegisterForm() {
         email: values.email,
         password: values.password,
       });
-      router.push("/login");
+      try {
+        await loginMutation.mutateAsync({ email: values.email, password: values.password });
+        router.replace("/welcome");
+      } catch {
+        toast.success("Your diary is ready. Please log in ♡");
+        router.push("/login");
+      }
     } catch (error) {
       if (error instanceof ApiError && error.status === HTTP_STATUS.CONFLICT) {
         setError("email", { message: error.message });

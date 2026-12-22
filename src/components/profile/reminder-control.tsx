@@ -6,18 +6,10 @@ import { Spinner } from "@/components/ui/spinner";
 import { Switch } from "@/components/ui/switch";
 import { useReminderSettings, useUpdateReminderSettings } from "@/features/profile/hooks/use-reminder-settings";
 import type { ReminderSettings } from "@/features/profile/types/reminder.types";
+import { browserTimeZone, formatReminderHour as formatHour } from "@/features/profile/utils/reminder-time";
 import { getErrorMessage } from "@/lib/api/http-error";
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
-const hourFormat = new Intl.DateTimeFormat("en-US", { hour: "numeric" });
-
-function formatHour(hour: number) {
-  return hourFormat.format(new Date(2000, 0, 1, hour));
-}
-
-function browserTimeZone() {
-  return Intl.DateTimeFormat().resolvedOptions().timeZone;
-}
 
 export function ReminderControl() {
   const { data: settings, isPending, isError } = useReminderSettings();

@@ -18,8 +18,8 @@ import type { Song } from "@/features/songs/types/song.types";
 
 export type DiaryEntryValues = Omit<UpsertDiaryEntryRequest, "date">;
 
-export function useDiaryEntryForm(existingEntry?: DiaryEntryDto) {
-  const [mood, setMood] = useState<Mood | null>(existingEntry?.mood ?? null);
+export function useDiaryEntryForm(existingEntry?: DiaryEntryDto, initialMood?: Mood) {
+  const [mood, setMood] = useState<Mood | null>(existingEntry?.mood ?? initialMood ?? null);
   const [note, setNote] = useState(existingEntry?.note ?? "");
   const [song, setSong] = useState<Song | null>(existingEntry?.song ?? null);
   const { photos, addFiles, removePhoto, isProcessing } = useDiaryPhotos();

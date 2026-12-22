@@ -15,6 +15,7 @@ import { Paper, RULED_LINES } from "@/components/notebook/paper";
 import { DiaryEntryFields, useDiaryEntryForm } from "@/components/mood-diary/diary-entry-fields";
 import { SongArtwork } from "@/components/songs/song-artwork";
 import type { DiaryEntryDto } from "@/features/diary/types/diary-entry.types";
+import type { Mood } from "@/features/diary/types/mood.types";
 import { useAchievements } from "@/features/achievements/hooks/use-achievements";
 import { useDiaryEntries } from "@/features/diary/hooks/use-diary-entries";
 import { useUpsertDiaryEntry } from "@/features/diary/hooks/use-upsert-diary-entry";
@@ -24,7 +25,7 @@ import { useToday } from "@/lib/hooks/use-today";
 
 const PHOTO_TILTS = ["-rotate-2", "rotate-1", "-rotate-1"];
 
-export function TodayPage() {
+export function TodayPage({ initialMood }: { initialMood?: Mood }) {
   const today = useToday();
   const todayKey = formatDateKey(today);
   const { data: entries, isPending, isError, refetch } = useDiaryEntries(formatMonthKey(today));
@@ -78,6 +79,7 @@ export function TodayPage() {
           <WritingPage
             date={todayKey}
             existingEntry={todayEntry}
+            initialMood={initialMood}
             onSaved={handleClosed}
             onCancel={todayEntry ? () => setIsEditing(false) : undefined}
           />
@@ -177,12 +179,13 @@ function WrittenPage({ entry, pageNumber, isClosing, onReopen }: WrittenPageProp
 interface WritingPageProps {
   date: string;
   existingEntry?: DiaryEntryDto;
+  initialMood?: Mood;
   onSaved: () => void;
   onCancel?: () => void;
 }
 
-function WritingPage({ date, existingEntry, onSaved, onCancel }: WritingPageProps) {
-  const form = useDiaryEntryForm(existingEntry);
+function WritingPage({ date, existingEntry, initialMood, onSaved, onCancel }: WritingPageProps) {
+  const form = useDiaryEntryForm(existingEntry, initialMood);
   const upsertEntryMutation = useUpsertDiaryEntry();
   const isSaving = upsertEntryMutation.isPending;
 
