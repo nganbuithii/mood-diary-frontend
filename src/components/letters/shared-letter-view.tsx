@@ -12,7 +12,7 @@ import { Countdown, useNow } from "@/components/letters/countdown";
 import { Envelope } from "@/components/letters/envelope";
 import { Tilt } from "@/components/letters/tilt";
 import { JourneyTrack } from "@/components/letters/journey-track";
-import { LetterPaper, LetterPreview } from "@/components/letters/opened-letter";
+import { FoldedLetter, LetterPaper } from "@/components/letters/opened-letter";
 import { LETTER_STATUS } from "@/features/letters/constants/letter.constants";
 import { useLetterOpening } from "@/features/letters/hooks/use-letter-opening";
 import {
@@ -118,7 +118,7 @@ function ClosedSharedLetter({
             address={`From: ${letter.senderName}`}
             className="pt-[30%]"
           >
-            <LetterPreview preview={null} />
+            <FoldedLetter />
           </Envelope>
         </Tilt>
       </button>

@@ -15,7 +15,7 @@ import { Countdown, useNow } from "@/components/letters/countdown";
 import { Envelope } from "@/components/letters/envelope";
 import { Tilt } from "@/components/letters/tilt";
 import { JourneyTrack } from "@/components/letters/journey-track";
-import { LetterPaper, LetterPreview } from "@/components/letters/opened-letter";
+import { FoldedLetter, LetterPaper } from "@/components/letters/opened-letter";
 import { formatDate, formatRelativeDay } from "@/lib/date";
 import { LETTER_STATUS } from "@/features/letters/constants/letter.constants";
 import {
@@ -172,7 +172,7 @@ function ClosedLetter({
             address={wasOpened ? undefined : envelopeAddress(summary.deliverAt)}
             className="pt-[30%]"
           >
-            <LetterPreview preview={summary.preview} />
+            <FoldedLetter />
           </Envelope>
         </Tilt>
       </button>

@@ -228,11 +228,11 @@
   --animate-seal-break-left: seal-break-left 900ms ease-in both;
   --animate-seal-break-right: seal-break-right 900ms ease-in both;
   --animate-letter-drop: letter-drop 700ms cubic-bezier(0.4, 0, 0.2, 1) both;
-  --animate-letter-rise: letter-rise 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  --animate-fold-open-top: fold-open-top 750ms cubic-bezier(0.3, 0.6, 0.2, 1) 250ms both;
-  --animate-fold-open-bottom: fold-open-bottom 750ms cubic-bezier(0.3, 0.6, 0.2, 1) 750ms both;
-  --animate-fold-shade-top: fold-shade 750ms ease-out 250ms both;
-  --animate-fold-shade-bottom: fold-shade 750ms ease-out 750ms both;
+  --animate-letter-rise: letter-rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fold-open-top: fold-open-top 750ms cubic-bezier(0.3, 0.6, 0.2, 1) 650ms both;
+  --animate-fold-open-bottom: fold-open-bottom 750ms cubic-bezier(0.3, 0.6, 0.2, 1) 1150ms both;
+  --animate-fold-shade-top: fold-shade 750ms ease-out 650ms both;
+  --animate-fold-shade-bottom: fold-shade 750ms ease-out 1150ms both;
   --animate-letter-nudge: letter-nudge 5s ease-in-out 1s infinite;
 
   @keyframes stamp-press {
@@ -314,7 +314,10 @@
   @keyframes letter-rise {
     from {
       opacity: 0;
-      transform: translateY(24px) scale(0.97);
+      transform: translateY(-56px) scale(0.6);
+    }
+    40% {
+      opacity: 1;
     }
   }
   @keyframes fold-open-top {

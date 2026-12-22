@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "cn";
 
 import { MoodAvatar } from "@/components/mood-diary/mood-avatar";
@@ -23,6 +23,17 @@ export function LetterPreview({ preview }: { preview: string | null }) {
           {stripGreeting(preview)}
         </p>
       )}
+    </div>
+  );
+}
+
+/** A folded letter seen from behind, the way it sits inside an envelope. */
+export function FoldedLetter() {
+  return (
+    <div aria-hidden className={cn("absolute inset-0", PAPER_TONE)}>
+      <span className="absolute inset-0 paper-grain" />
+      <span className="absolute inset-x-0 top-[38%] h-px bg-foreground/[0.08]" />
+      <span className="absolute inset-x-0 top-[38%] h-[62%] bg-linear-to-b from-foreground/[0.04] to-transparent" />
     </div>
   );
 }
@@ -66,7 +77,7 @@ function Sheet({
   return (
     <div
       className={cn(
-        "relative min-h-[34rem] overflow-hidden rounded-[2px] px-8 py-12 ring-1 ring-foreground/[0.06] sm:min-h-[44rem] sm:px-14 sm:py-16",
+        "relative min-h-[26rem] overflow-hidden rounded-[2px] px-8 py-12 ring-1 ring-foreground/[0.06] sm:min-h-[32rem] sm:px-14 sm:py-14",
         PAPER_TONE,
         className,
       )}
@@ -96,6 +107,8 @@ function Sheet({
   );
 }
 
+const UNFOLD_MS = 1950;
+
 const SHEET_SHADOW =
   "shadow-[0_1px_1px_rgb(0_0_0/0.04),0_6px_14px_-4px_rgb(60_40_20/0.12),0_24px_48px_-20px_rgb(60_40_20/0.22)]";
 
@@ -103,11 +116,9 @@ const SHEET_SHADOW =
 function FoldPanel({
   part,
   sheet,
-  onOpened,
 }: {
   part: "top" | "bottom";
   sheet: ReactNode;
-  onOpened?: () => void;
 }) {
   const isTop = part === "top";
   const clip = isTop ? "[clip-path:inset(0_0_66.667%_0)]" : "[clip-path:inset(66.667%_0_0_0)]";
@@ -115,7 +126,6 @@ function FoldPanel({
   return (
     <div
       aria-hidden
-      onAnimationEnd={(event) => event.target === event.currentTarget && onOpened?.()}
       className={cn(
         "absolute inset-0 [transform-style:preserve-3d]",
         isTop ? "z-20 origin-[50%_33.333%] animate-fold-open-top" : "z-10 origin-[50%_66.667%] animate-fold-open-bottom",
@@ -158,6 +168,12 @@ export function LetterPaper({
   const prefersReducedMotion = usePrefersReducedMotion();
   const [isOpened, setIsOpened] = useState(!unfold);
   const isUnfolding = !isOpened && !prefersReducedMotion;
+
+  useEffect(() => {
+    if (!isUnfolding) return;
+    const timer = setTimeout(() => setIsOpened(true), UNFOLD_MS);
+    return () => clearTimeout(timer);
+  }, [isUnfolding]);
   const sheetProps = { body, writtenOn, greeting, signOff };
 
   return (
@@ -165,7 +181,7 @@ export function LetterPaper({
       {isUnfolding ? (
         <div className="relative [perspective:1800px]">
           <Sheet {...sheetProps} className="[clip-path:inset(33.333%_0_33.334%_0)]" />
-          <FoldPanel part="bottom" sheet={<Sheet {...sheetProps} />} onOpened={() => setIsOpened(true)} />
+          <FoldPanel part="bottom" sheet={<Sheet {...sheetProps} />} />
           <FoldPanel part="top" sheet={<Sheet {...sheetProps} />} />
         </div>
       ) : (

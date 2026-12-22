@@ -1,7 +1,6 @@
 import { useId } from "react";
 import { cn } from "cn";
 
-import { MOOD_META } from "@/components/mood-diary/mood.constants";
 import type { Mood } from "@/features/diary/types/mood.types";
 
 const POINTS = 18;
@@ -24,6 +23,15 @@ const HEART =
 const LEFT_HALF = "0,0 52,0 47,22 55,40 46,58 54,78 48,100 0,100";
 const RIGHT_HALF = "52,0 100,0 100,100 48,100 54,78 46,58 55,40 47,22";
 
+const WAX_COLORS: Record<Mood, string> = {
+  VERY_SAD: "#34507e",
+  SAD: "#3f6b4e",
+  NEUTRAL: "#b07f22",
+  HAPPY: "#b13a50",
+  VERY_HAPPY: "#6f4793",
+};
+const CLASSIC_WAX = "#9e2a36";
+
 export type WaxSealState = "intact" | "pressing" | "broken";
 
 interface WaxSealProps {
@@ -34,7 +42,7 @@ interface WaxSealProps {
 
 export function WaxSeal({ mood, state = "intact", className }: WaxSealProps) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const color = mood ? MOOD_META[mood].inkClass : "text-primary-hover";
+  const color = mood ? WAX_COLORS[mood] : CLASSIC_WAX;
 
   const face = (
     <>
@@ -50,7 +58,7 @@ export function WaxSeal({ mood, state = "intact", className }: WaxSealProps) {
   );
 
   return (
-    <span aria-hidden className={cn("block aspect-square", color, className)}>
+    <span aria-hidden className={cn("block aspect-square", className)} style={{ color }}>
       <span className={cn("block size-full", state === "pressing" && "motion-safe:animate-stamp-press")}>
         <svg viewBox="0 0 100 100" className="size-full overflow-visible drop-shadow-[0_2px_2px_rgb(0_0_0/0.25)]">
           <defs>
