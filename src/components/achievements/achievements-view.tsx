@@ -16,6 +16,7 @@ import {
   isNewAchievement,
   nextTier,
 } from "@/features/achievements/constants/achievement.constants";
+import { Flame } from "lucide-react";
 import { useAchievements, useMarkAchievementSeen } from "@/features/achievements/hooks/use-achievements";
 import type { AchievementStatsDto, KnownAchievementDto } from "@/features/achievements/types/achievement.types";
 import { pluralize } from "@/lib/utils";
@@ -142,9 +143,7 @@ function Overview({ stats, streak, badgesEarned }: OverviewProps) {
     <div className="grid overflow-hidden rounded-2xl border border-border/50 bg-surface shadow-[0_2px_0_var(--color-border)] sm:grid-cols-[1.35fr_1fr]">
       <div className="flex flex-col justify-center gap-3 bg-primary/15 px-5 py-4">
         <p className="flex items-baseline gap-2 text-foreground">
-          <span aria-hidden className="text-3xl leading-none">
-            🔥
-          </span>
+          <Flame aria-hidden className="size-7 self-center text-primary-hover" />
           <span className="font-heading text-6xl leading-none">{stats.currentStreak}</span>
           <span className="text-sm font-bold">day streak</span>
         </p>

@@ -50,7 +50,7 @@ function LetterComposer() {
   useEffect(() => {
     if (!restoredDraft || hasAnnouncedDraft.current) return;
     hasAnnouncedDraft.current = true;
-    toast("Picked up where you left off ✎");
+    toast("Picked up where you left off.");
   }, [restoredDraft]);
 
   const startOver = () => {
@@ -67,7 +67,7 @@ function LetterComposer() {
       {
         onSuccess: (letter) => {
           clearLetterDraft();
-          toast.success("Sealed and on its way ✉️");
+          toast.success("Sealed and on its way ♡");
           router.push(`/letters?sealed=${letter.id}`);
         },
         onError: (error) => {

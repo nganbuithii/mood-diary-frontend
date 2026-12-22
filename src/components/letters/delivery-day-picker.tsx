@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Mail } from "lucide-react";
+import { Cake, CalendarDays, Flower2, Mail, Sprout, TreeDeciduous } from "lucide-react";
 
 import { Chip } from "@/components/ui/chip";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
@@ -16,10 +16,10 @@ import { formatDate, formatDateKey, tryParseDateKey } from "@/lib/date";
 import { useToday } from "@/lib/hooks/use-today";
 
 const PRESETS = [
-  { label: "1 month", months: 1, emoji: "🌱" },
-  { label: "6 months", months: 6, emoji: "🌷" },
-  { label: "1 year", months: 12, emoji: "🎂" },
-  { label: "5 years", months: 60, emoji: "🌳" },
+  { label: "1 month", months: 1, icon: Sprout },
+  { label: "6 months", months: 6, icon: Flower2 },
+  { label: "1 year", months: 12, icon: Cake },
+  { label: "5 years", months: 60, icon: TreeDeciduous },
 ] as const;
 
 function matchesPreset(day: Date, today: Date) {
@@ -72,18 +72,14 @@ export function DeliveryDayPicker({ value, onChange }: DeliveryDayPickerProps) {
                 onChange(day);
               }}
             >
-              <span aria-hidden className="text-xl">
-                {preset.emoji}
-              </span>
+              <preset.icon aria-hidden className="size-5 text-primary-hover" />
               In {preset.label}
               <span className="text-[11px] font-normal text-muted-foreground">{formatDate(day, "shortDate")}</span>
             </Chip>
           );
         })}
         <Chip shape="tile" selected={isCustom} onClick={pickCustom} className="col-span-2 sm:col-span-1">
-          <span aria-hidden className="text-xl">
-            📅
-          </span>
+          <CalendarDays aria-hidden className="size-5 text-primary-hover" />
           A special day
           <span className="text-[11px] font-normal text-muted-foreground">
             {isCustom ? formatDate(value, "shortDate") : "Pick any date"}

@@ -1,4 +1,5 @@
 import { cn } from "cn";
+import { Flame, Sprout } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
@@ -64,7 +65,11 @@ export function MoodStreakCard() {
       <div className="flex flex-col gap-1">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h2 className="flex items-center gap-1.5 font-heading text-2xl text-foreground">
-            <span aria-hidden>{hasStreak ? "🔥" : "🌱"}</span>
+            {hasStreak ? (
+              <Flame aria-hidden className="size-5 text-primary-hover" />
+            ) : (
+              <Sprout aria-hidden className="size-5 text-success" />
+            )}
             {hasStreak ? `${current}-day streak` : "Start your streak today"}
           </h2>
           {longest > 0 && (
