@@ -120,6 +120,10 @@ export function RegisterForm() {
             <SubmitButton isPending={isSubmitting} pendingLabel="Creating account...">
               Create account
             </SubmitButton>
+            <FieldDescription className="text-center text-xs">
+              By creating an account you agree to our <Link href="/terms">Terms</Link> and{" "}
+              <Link href="/privacy">Privacy</Link>.
+            </FieldDescription>
             <FieldDescription className="text-center">
               Already have an account?{" "}
               <Link href="/login">Log in</Link>

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AtSign, Lock, UserRound } from "lucide-react";
+import { AtSign, Lock, ShieldCheck } from "lucide-react";
 import { cn } from "cn";
 import { toast } from "sonner";
 
@@ -69,7 +69,7 @@ function RecipientSwitch({ recipient }: { recipient: LetterRecipient }) {
           aria-current={option.value === recipient ? "page" : undefined}
           className={cn(
             "rounded-full px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50",
-            option.value === recipient && "bg-surface text-foreground shadow-sm",
+            option.value === recipient && "bg-surface text-foreground shadow-sm ring-1 ring-foreground/10",
           )}
         >
           {option.label}
@@ -113,7 +113,7 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
   const canSeal =
     trimmed.length > 0 && body.length <= MAX_LETTER_LENGTH && (!isForSomeone || toEmail.length > 0) && !isPending;
 
-  const greeting = isForSomeone ? `Dear ${name || "friend"},` : undefined;
+  const greeting = isForSomeone ? `Dear ${name || "you"},` : undefined;
   const signOff = isForSomeone ? `With love, ${user?.displayName ?? "me"} ♡` : undefined;
   const address = isForSomeone ? `To: ${name || toEmail || "someone dear"}` : envelopeAddress(deliverAtFor(deliveryDay));
   const canCancelUntil = new Date(new Date(deliverAtFor(deliveryDay)).getTime() - CANCEL_LOCK_MS);
@@ -198,87 +198,60 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
     );
   }
 
+  const nameGreeting = (
+    <div className="flex items-baseline font-hand text-3xl text-foreground">
+      <label htmlFor="recipient-name">Dear</label>
+      <input
+        id="recipient-name"
+        value={recipientName}
+        disabled={isPending}
+        maxLength={MAX_RECIPIENT_NAME_LENGTH}
+        autoComplete="off"
+        placeholder="their name"
+        onChange={(event) => setRecipientName(event.target.value)}
+        style={{ width: `${Math.max(recipientName.length, 9) * 0.5 + 0.75}em` }}
+        className="mx-2 min-w-0 max-w-[60vw] border-b border-dashed border-foreground/25 bg-transparent px-0.5 text-foreground outline-none placeholder:text-muted-foreground/60 focus-visible:border-primary-hover"
+      />
+      <span aria-hidden>,</span>
+    </div>
+  );
+
   return (
-    <PageShell width="medium" className="gap-6">
-      <div className="flex items-center justify-between gap-3">
-        <BackLink href="/letters">Letterbox</BackLink>
-        <span aria-live="polite" className="text-xs text-muted-foreground">
-          {isDraftSaved && "Draft saved on this device ✓"}
-        </span>
+    <PageShell width="medium" className="gap-6 pb-0">
+      <BackLink href="/letters">Letterbox</BackLink>
+
+      <div className="flex flex-col gap-4">
+        <RecipientSwitch recipient={recipient} />
+        <PageHeader
+          title={isForSomeone ? "A letter to someone dear" : "A letter to future you"}
+          description={
+            isForSomeone
+              ? "Sealed until the day you choose. They'll hear it's coming today, and read it then."
+              : "Write freely. No one else will read it, and you won't either until it arrives."
+          }
+        />
       </div>
 
-      <RecipientSwitch recipient={recipient} />
-
-      {isForSomeone ? (
-        <PageHeader
-          title="A letter to someone dear"
-          description="It stays sealed until the day you pick. They'll get a short note today that it's on its way, and the letter itself on the day."
-        />
-      ) : (
-        <PageHeader
-          title="A letter to future you"
-          description="Write freely. No one else will ever read it, and you won't either until the day it arrives."
-        />
-      )}
-
-      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-10">
-        {isForSomeone && (
-          <fieldset className="flex flex-col gap-3">
-            <legend className="sr-only">Who is it for?</legend>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <TextField
-                id="recipient-name"
-                label="Their name"
-                icon={<UserRound />}
-                placeholder="Optional"
-                autoComplete="off"
-                maxLength={MAX_RECIPIENT_NAME_LENGTH}
-                value={recipientName}
-                disabled={isPending}
-                onChange={(event) => setRecipientName(event.target.value)}
-              />
-              <TextField
-                ref={emailRef}
-                id="recipient-email"
-                label="Their email"
-                icon={<AtSign />}
-                type="email"
-                inputMode="email"
-                autoComplete="off"
-                placeholder="name@example.com"
-                value={recipientEmail}
-                disabled={isPending}
-                error={emailError ? { message: emailError } : undefined}
-                onChange={(event) => {
-                  setRecipientEmail(event.target.value);
-                  setEmailError(undefined);
-                }}
-              />
-            </div>
-            <p className="text-xs text-muted-foreground">
-              We only use it to deliver this letter, and never show them your email. Every note has a link to stop
-              letters from Mood Diary.
-            </p>
-          </fieldset>
-        )}
-
+      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-12">
         <LetterBodyField
           ref={bodyRef}
           value={body}
           disabled={isPending}
           onChange={setBody}
-          greeting={greeting}
+          greeting={isForSomeone ? nameGreeting : undefined}
           signOff={signOff}
           placeholder={isForSomeone ? "There's something I want you to know…" : undefined}
           prompts={isForSomeone ? PROMPTS_FOR_SOMEONE : undefined}
         />
 
-        <section aria-labelledby="envelope-title" className="flex flex-col gap-5">
+        <section aria-labelledby="envelope-title" className="flex flex-col gap-6">
           <div className="flex flex-col gap-0.5">
             <h2 id="envelope-title" className="font-heading text-2xl text-foreground">
               Address the envelope
             </h2>
-            <p className="text-sm text-muted-foreground">Pick the day it arrives, and how you feel as you seal it.</p>
+            <p className="text-sm text-muted-foreground">
+              {isForSomeone ? "Where it goes, when it arrives, and the color of its seal." : "When it arrives, and the color of its seal."}
+            </p>
           </div>
 
           <div className="grid items-start gap-8 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
@@ -296,6 +269,32 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
             </figure>
 
             <div className="flex flex-col gap-8">
+              {isForSomeone && (
+                <div className="flex flex-col gap-2">
+                  <TextField
+                    ref={emailRef}
+                    id="recipient-email"
+                    label="Their email"
+                    icon={<AtSign />}
+                    type="email"
+                    inputMode="email"
+                    autoComplete="off"
+                    placeholder="name@example.com"
+                    value={recipientEmail}
+                    disabled={isPending}
+                    error={emailError ? { message: emailError } : undefined}
+                    onChange={(event) => {
+                      setRecipientEmail(event.target.value);
+                      setEmailError(undefined);
+                    }}
+                  />
+                  <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
+                    <ShieldCheck aria-hidden className="mt-px size-3.5 shrink-0" />
+                    Used only to deliver this letter. They never see your email, and can stop letters anytime.
+                  </p>
+                </div>
+              )}
+
               <div role="group" aria-labelledby="arrives-title" className="flex flex-col gap-3">
                 <h3 id="arrives-title" className="text-sm font-semibold text-foreground">
                   When should it arrive?
@@ -329,55 +328,63 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
           </div>
         </section>
 
-        {isConfirming ? (
-          <ConfirmBar
-            icon={<Lock aria-hidden className="mt-0.5 size-4 shrink-0 text-primary-hover" />}
-            message={
-              isForSomeone ? (
-                <>
-                  Ready to seal? {name || toEmail} gets a note today that a letter from you is on its way, and can open
-                  it on <span className="font-medium">{formatDate(deliveryDay, "weekdayDate")}</span>.{" "}
-                  {canCancelUntil > new Date()
-                    ? `You can still cancel it until ${formatDate(canCancelUntil, "weekdayDate")}.`
-                    : "It arrives so soon that it can't be cancelled once sealed."}
-                </>
-              ) : (
-                <>
-                  Ready to seal? You won&apos;t be able to read or change it until{" "}
-                  <span className="font-medium">{formatDate(deliveryDay, "weekdayDate")}</span>.
-                  {user?.email && <> That morning we&apos;ll send a note to {user.email}.</>}
-                </>
-              )
-            }
-            confirmLabel="Seal it"
-            cancelLabel="Keep writing"
-            pendingLabel="Sealing…"
-            isPending={isPending}
-            onConfirm={seal}
-            onCancel={() => setIsConfirming(false)}
-          />
-        ) : (
-          <div className="flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
-            {trimmed ? (
-              <Button
-                type="button"
-                variant="link"
-                className="self-center text-muted-foreground hover:text-destructive"
-                onClick={startOver}
-              >
-                Start over
+        <div className="sticky bottom-0 z-10 -mx-4 border-t border-border/60 bg-background/90 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-background/75 sm:-mx-6 sm:px-6">
+          {isConfirming ? (
+            <ConfirmBar
+              icon={<Lock aria-hidden className="mt-0.5 size-4 shrink-0 text-primary-hover" />}
+              message={
+                isForSomeone ? (
+                  <>
+                    Ready to seal? {name || toEmail} gets a note today that a letter from you is on its way, and can
+                    open it on <span className="font-medium">{formatDate(deliveryDay, "weekdayDate")}</span>.{" "}
+                    {canCancelUntil > new Date()
+                      ? `You can still cancel it until ${formatDate(canCancelUntil, "weekdayDate")}.`
+                      : "It arrives so soon that it can't be cancelled once sealed."}
+                  </>
+                ) : (
+                  <>
+                    Ready to seal? You won&apos;t be able to read or change it until{" "}
+                    <span className="font-medium">{formatDate(deliveryDay, "weekdayDate")}</span>.
+                    {user?.email && <> That morning we&apos;ll send a note to {user.email}.</>}
+                  </>
+                )
+              }
+              confirmLabel="Seal it"
+              cancelLabel="Keep writing"
+              pendingLabel="Sealing…"
+              isPending={isPending}
+              onConfirm={seal}
+              onCancel={() => setIsConfirming(false)}
+            />
+          ) : (
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-3 text-xs text-muted-foreground">
+                <span aria-live="polite" className="truncate">
+                  {isDraftSaved
+                    ? "Draft saved on this device ✓"
+                    : isForSomeone && !toEmail
+                      ? "Add their email and a few words"
+                      : "Write a few words to seal it"}
+                </span>
+                {trimmed && (
+                  <Button
+                    type="button"
+                    variant="link"
+                    size="sm"
+                    className="shrink-0 px-0 text-muted-foreground hover:text-destructive"
+                    onClick={startOver}
+                  >
+                    Start over
+                  </Button>
+                )}
+              </div>
+              <Button type="submit" size="lg" className="shrink-0 rounded-full" disabled={!canSeal}>
+                <Lock data-icon="inline-start" />
+                Seal this letter
               </Button>
-            ) : (
-              <span className="text-center text-xs text-muted-foreground sm:text-left">
-                {isForSomeone && !toEmail ? "Add their email and a few words" : "Write a few words to seal your letter"}
-              </span>
-            )}
-            <Button type="submit" size="lg" className="rounded-full" disabled={!canSeal}>
-              <Lock data-icon="inline-start" />
-              Seal this letter
-            </Button>
-          </div>
-        )}
+            </div>
+          )}
+        </div>
       </form>
     </PageShell>
   );

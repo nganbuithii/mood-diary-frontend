@@ -25,7 +25,15 @@ export const metadata: Metadata = {
     default: "Mood Diary",
     template: "%s · Mood Diary",
   },
-  description: "A warm little journal for your everyday feelings.",
+  description: "A warm little journal for how each day feels, and letters to the people you love.",
+  applicationName: "Mood Diary",
+  openGraph: {
+    type: "website",
+    siteName: "Mood Diary",
+    title: "Mood Diary",
+    description: "A warm little journal for how each day feels, and letters to the people you love.",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
