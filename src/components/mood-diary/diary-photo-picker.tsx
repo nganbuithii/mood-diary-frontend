@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { compressImage } from "@/lib/image";
+import { RemoteImage } from "@/components/ui/remote-image";
 
 export const MAX_PHOTOS = 3;
 const MAX_PHOTO_SIZE_BYTES = 5 * 1024 * 1024;
@@ -128,7 +129,7 @@ export function DiaryPhotoPicker({
               key={url}
               className="relative size-16 shrink-0 overflow-hidden rounded-xl border border-border shadow-sm sm:size-20"
             >
-              <img src={url} alt="" className="size-full object-cover" />
+              <RemoteImage src={url} alt="" fill sizes="80px" className="object-cover" />
             </div>
           ))}
 
@@ -137,7 +138,7 @@ export function DiaryPhotoPicker({
             key={previewUrl}
             className="group/photo relative size-16 shrink-0 overflow-hidden rounded-xl border border-border shadow-sm sm:size-20"
           >
-            <img src={previewUrl} alt="" className="size-full object-cover" />
+            <RemoteImage src={previewUrl} alt="" fill sizes="80px" className="object-cover" />
             <Button
               type="button"
               variant="ghost"

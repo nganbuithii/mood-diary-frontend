@@ -3,6 +3,7 @@ import { cn } from "cn";
 import { MoodAvatar } from "@/components/mood-diary/mood-avatar";
 import { MOOD_META } from "@/components/mood-diary/mood.constants";
 import type { Mood } from "@/features/diary/types/mood.types";
+import { RemoteImage } from "@/components/ui/remote-image";
 
 interface MoodPolaroidProps {
   mood: Mood;
@@ -60,7 +61,7 @@ export function MoodPolaroid({
       >
         {photoUrl ? (
           <>
-            <img src={photoUrl} alt="" className="size-full object-cover" />
+            <RemoteImage src={photoUrl} alt="" fill sizes="(min-width: 640px) 220px, 45vw" className="object-cover" />
             <MoodAvatar mood={mood} className="absolute right-1.5 bottom-1.5 size-7 p-0.5 shadow-sm" />
           </>
         ) : (

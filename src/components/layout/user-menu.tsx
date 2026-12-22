@@ -7,6 +7,7 @@ import { cn } from "cn";
 
 import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
 import { useSignOut } from "@/features/auth/hooks/use-sign-out";
+import { RemoteImage } from "@/components/ui/remote-image";
 
 const ITEM_CLASS =
   "flex w-full cursor-default items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-foreground outline-none select-none data-highlighted:bg-primary/10 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground";
@@ -27,9 +28,9 @@ export function UserMenu() {
             aria-hidden
             className="absolute -top-1.5 left-1/2 z-10 h-2.5 w-6 -translate-x-1/2 -rotate-6 rounded-[1px] bg-secondary/70"
           />
-          <span className="flex size-8 items-center justify-center overflow-hidden rounded-[3px] bg-primary/25 font-heading text-xl text-foreground">
+          <span className="relative flex size-8 items-center justify-center overflow-hidden rounded-[3px] bg-primary/25 font-heading text-xl text-foreground">
             {currentUser?.avatarUrl ? (
-              <img src={currentUser.avatarUrl} alt="" className="size-full object-cover" />
+              <RemoteImage src={currentUser.avatarUrl} alt="" fill sizes="32px" className="object-cover" />
             ) : (
               (initial ?? <User className="size-4" />)
             )}

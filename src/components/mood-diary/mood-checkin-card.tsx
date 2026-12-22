@@ -19,6 +19,7 @@ import { useUpsertDiaryEntry } from "@/features/diary/hooks/use-upsert-diary-ent
 import { getErrorMessage } from "@/lib/api/http-error";
 import { useToday } from "@/lib/hooks/use-today";
 import { pluralize } from "@/lib/utils";
+import { RemoteImage } from "@/components/ui/remote-image";
 
 export function MoodCheckinCard() {
   const today = useToday();
@@ -114,10 +115,12 @@ function TodayEntryView({ entry, onEdit }: TodayEntryViewProps) {
             <span className="flex items-center gap-1.5 rounded-full bg-muted/60 py-1 pr-3 pl-1">
               <span className="flex -space-x-2">
                 {entry.photoUrls.map((url) => (
-                  <img
+                  <RemoteImage
                     key={url}
                     src={url}
                     alt=""
+                    width={24}
+                    height={24}
                     className="size-6 rounded-full border-2 border-surface object-cover"
                   />
                 ))}

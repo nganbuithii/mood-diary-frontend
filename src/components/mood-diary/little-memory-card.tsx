@@ -8,6 +8,7 @@ import { formatDate, formatDateKey, parseDateKey } from "@/lib/date";
 import type { LittleMemoryDto } from "@/features/diary/types/little-memory.types";
 import { useDailyMemory } from "@/features/diary/hooks/use-daily-memory";
 import { useToday } from "@/lib/hooks/use-today";
+import { RemoteImage } from "@/components/ui/remote-image";
 
 export function LittleMemoryCard() {
   const today = useToday();
@@ -45,15 +46,17 @@ function LittleMemoryContent({ memory }: LittleMemoryContentProps) {
 
       <div
         className={cn(
-          "flex aspect-4/3 items-center justify-center overflow-hidden rounded-sm",
+          "relative flex aspect-4/3 items-center justify-center overflow-hidden rounded-sm",
           !memory.photoUrl && meta.bgClassMuted,
         )}
       >
         {memory.photoUrl ? (
-          <img
+          <RemoteImage
             src={memory.photoUrl}
             alt={`Photo from ${formattedDate}`}
-            className="size-full object-cover"
+            fill
+            sizes="(min-width: 1024px) 400px, 100vw"
+            className="object-cover"
           />
         ) : (
           <MoodAvatar mood={meta.value} className="size-20 p-1 shadow-sm" />

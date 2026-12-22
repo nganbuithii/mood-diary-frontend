@@ -10,6 +10,7 @@ import { MOOD_META } from "@/components/mood-diary/mood.constants";
 import { SongPreviewButton } from "@/components/songs/song-preview-button";
 import { formatDate, parseDateKey } from "@/lib/date";
 import type { DiaryEntryDto } from "@/features/diary/types/diary-entry.types";
+import { RemoteImage } from "@/components/ui/remote-image";
 
 interface FavoriteCardProps {
   entry: DiaryEntryDto;
@@ -48,10 +49,12 @@ export function FavoriteCard({ entry, featured = false }: FavoriteCardProps) {
       >
         {photoUrl ? (
           <>
-            <img
+            <RemoteImage
               src={photoUrl}
               alt=""
-              className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              fill
+              sizes={featured ? "(min-width: 640px) 66vw, 100vw" : "(min-width: 640px) 33vw, 50vw"}
+              className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
 
             <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/70 via-black/15 to-transparent" />
