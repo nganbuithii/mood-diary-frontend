@@ -87,6 +87,7 @@ const DATE_FORMATS = {
   weekdayDate: { weekday: "short", month: "long", day: "numeric", year: "numeric" },
   fullDate: { weekday: "long", month: "long", day: "numeric", year: "numeric" },
   weekdayMonthDay: { weekday: "long", month: "long", day: "numeric" },
+  time: { hour: "numeric", minute: "2-digit" },
 } satisfies Record<string, Intl.DateTimeFormatOptions>;
 
 export type DateFormat = keyof typeof DATE_FORMATS;

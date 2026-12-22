@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { Music2, PenLine } from "lucide-react";
+import { Music2, PenLine, Stamp } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "cn";
 
@@ -10,17 +10,16 @@ import { Button } from "@/components/ui/button";
 import { ErrorState } from "@/components/ui/empty-state";
 import { RemoteImage } from "@/components/ui/remote-image";
 import { Spinner } from "@/components/ui/spinner";
+import { MoodStamp } from "@/components/notebook/mood-stamp";
 import { Paper, RULED_LINES } from "@/components/notebook/paper";
-import { MoodAvatar } from "@/components/mood-diary/mood-avatar";
 import { DiaryEntryFields, useDiaryEntryForm } from "@/components/mood-diary/diary-entry-fields";
-import { MOOD_META } from "@/components/mood-diary/mood.constants";
 import { SongArtwork } from "@/components/songs/song-artwork";
 import type { DiaryEntryDto } from "@/features/diary/types/diary-entry.types";
 import { useAchievements } from "@/features/achievements/hooks/use-achievements";
 import { useDiaryEntries } from "@/features/diary/hooks/use-diary-entries";
 import { useUpsertDiaryEntry } from "@/features/diary/hooks/use-upsert-diary-entry";
 import { getErrorMessage } from "@/lib/api/http-error";
-import { formatDate, formatDateKey, formatMonthKey } from "@/lib/date";
+import { formatDate, formatDateKey, formatMonthKey, parseDateKey } from "@/lib/date";
 import { useToday } from "@/lib/hooks/use-today";
 
 const PHOTO_TILTS = ["-rotate-2", "rotate-1", "-rotate-1"];
@@ -32,8 +31,27 @@ export function TodayPage() {
   const { data: achievements } = useAchievements();
   const todayEntry = entries?.find((entry) => entry.date === todayKey);
   const [isEditing, setIsEditing] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
+  // Achievements refetch after a save, so the number shown at closing time is kept until then.
+  const [closedPage, setClosedPage] = useState<{ date: string; number: number | null } | null>(null);
   const isViewing = todayEntry !== undefined && !isEditing;
-  const pageNumber = achievements && entries ? achievements.stats.totalPages + (todayEntry ? 0 : 1) : null;
+  const pageNumber =
+    closedPage?.date === todayKey
+      ? closedPage.number
+      : achievements && entries
+        ? achievements.stats.totalPages + (todayEntry ? 0 : 1)
+        : null;
+
+  const handleClosed = () => {
+    setClosedPage({ date: todayKey, number: pageNumber });
+    setIsEditing(false);
+    setIsClosing(true);
+  };
+
+  const handleReopen = () => {
+    setIsClosing(false);
+    setIsEditing(true);
+  };
 
   return (
     <Paper stacked margin className="px-5 py-7 sm:py-9 sm:pr-10 sm:pl-16">
@@ -55,43 +73,51 @@ export function TodayPage() {
             className="py-10"
           />
         ) : isViewing ? (
-          <WrittenPage entry={todayEntry} onEdit={() => setIsEditing(true)} />
+          <WrittenPage entry={todayEntry} pageNumber={pageNumber} isClosing={isClosing} onReopen={handleReopen} />
         ) : (
           <WritingPage
             date={todayKey}
             existingEntry={todayEntry}
-            onSaved={() => setIsEditing(false)}
+            onSaved={handleClosed}
             onCancel={todayEntry ? () => setIsEditing(false) : undefined}
           />
         )}
       </div>
+      <p role="status" className="sr-only">
+        {isClosing ? "Today's page is closed." : ""}
+      </p>
     </Paper>
   );
 }
 
-function WrittenPage({ entry, onEdit }: { entry: DiaryEntryDto; onEdit: () => void }) {
-  const meta = MOOD_META[entry.mood];
+interface WrittenPageProps {
+  entry: DiaryEntryDto;
+  pageNumber: number | null;
+  isClosing: boolean;
+  onReopen: () => void;
+}
 
+function WrittenPage({ entry, pageNumber, isClosing, onReopen }: WrittenPageProps) {
   return (
     <div className="flex flex-col gap-7">
-      <div className="flex items-center gap-4">
-        <span className="-rotate-6 rounded-full border-2 border-primary-hover/40 p-1">
-          <MoodAvatar mood={meta.value} className="size-14 p-1" />
-        </span>
-        <p className="text-base text-muted-foreground">
-          Today I felt <span className="font-heading text-3xl text-foreground">{meta.label}</span>
-        </p>
+      <div className={cn("flow-root", isClosing && "motion-safe:animate-page-dry")}>
+        <MoodStamp
+          mood={entry.mood}
+          date={parseDateKey(entry.date)}
+          pageNumber={pageNumber}
+          pressing={isClosing}
+          className="float-right ml-4 size-24 [shape-outside:circle()] sm:size-32"
+        />
+        {entry.note ? (
+          <p className={cn("min-h-32 text-base leading-8 whitespace-pre-line text-foreground", RULED_LINES)}>
+            {entry.note}
+          </p>
+        ) : (
+          <p className={cn("min-h-32 text-base leading-8 text-muted-foreground italic", RULED_LINES)}>
+            No words today, just a feeling.
+          </p>
+        )}
       </div>
-
-      {entry.note ? (
-        <p className={cn("min-h-32 text-base leading-8 whitespace-pre-line text-foreground", RULED_LINES)}>
-          {entry.note}
-        </p>
-      ) : (
-        <p className={cn("min-h-16 text-base leading-8 text-muted-foreground italic", RULED_LINES)}>
-          No words today, just a feeling.
-        </p>
-      )}
 
       {(entry.photoUrls.length > 0 || entry.song) && (
         <div className="flex flex-wrap items-end gap-5">
@@ -129,11 +155,13 @@ function WrittenPage({ entry, onEdit }: { entry: DiaryEntryDto; onEdit: () => vo
       )}
 
       <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border/50 pt-5">
-        <p className="text-sm text-muted-foreground">Your day is safely tucked away ♡</p>
+        <p className={cn("text-sm text-muted-foreground", isClosing && "motion-safe:animate-settle-in")}>
+          Page closed at {formatDate(new Date(entry.updatedAt), "time")} ♡
+        </p>
         <div className="flex gap-2">
-          <Button type="button" variant="ghost" className="rounded-full" onClick={onEdit}>
+          <Button type="button" variant="ghost" className="rounded-full" onClick={onReopen}>
             <PenLine data-icon="inline-start" />
-            Edit
+            Reopen
           </Button>
           <Button
             variant="outline"
@@ -165,10 +193,7 @@ function WritingPage({ date, existingEntry, onSaved, onCancel }: WritingPageProp
     upsertEntryMutation.mutate(
       { date, ...form.values },
       {
-        onSuccess: () => {
-          toast.success("Saved your day ♡");
-          onSaved();
-        },
+        onSuccess: onSaved,
         onError: (error) => {
           toast.error(getErrorMessage(error, "Couldn't save your day. Please try again."));
         },
@@ -190,6 +215,7 @@ function WritingPage({ date, existingEntry, onSaved, onCancel }: WritingPageProp
       />
 
       <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-border/50 pt-5">
+        <p className="mr-auto text-xs text-muted-foreground">You can reopen it any time.</p>
         {onCancel && (
           <Button type="button" variant="ghost" className="rounded-full" disabled={isSaving} onClick={onCancel}>
             Cancel
@@ -198,10 +224,11 @@ function WritingPage({ date, existingEntry, onSaved, onCancel }: WritingPageProp
         <Button type="submit" size="lg" className="rounded-full px-7" disabled={!form.values || isSaving}>
           {isSaving ? (
             <Spinner size="sm" className="border-primary-foreground border-t-transparent" />
-          ) : existingEntry ? (
-            "Update today's page"
           ) : (
-            "Save my day"
+            <>
+              <Stamp data-icon="inline-start" />
+              {existingEntry ? "Close it again" : "Close today's page"}
+            </>
           )}
         </Button>
       </footer>
