@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { Lock } from "lucide-react";
 import { toast } from "sonner";
-import { cn } from "cn";
 
 import { Button } from "@/components/ui/button";
 import { EmptyState, ErrorState } from "@/components/ui/empty-state";
@@ -11,6 +10,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { PageShell } from "@/components/layout/page-shell";
 import { Countdown, useNow } from "@/components/letters/countdown";
 import { Envelope } from "@/components/letters/envelope";
+import { Tilt } from "@/components/letters/tilt";
 import { JourneyTrack } from "@/components/letters/journey-track";
 import { LetterPaper, LetterPreview } from "@/components/letters/opened-letter";
 import { LETTER_STATUS } from "@/features/letters/constants/letter.constants";
@@ -109,19 +109,18 @@ function ClosedSharedLetter({
         aria-label={isSealed ? "This letter is still sealed" : "Break the seal and open this letter"}
         className="group w-full max-w-sm rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:cursor-default"
       >
-        <Envelope
-          mood={letter.moodAtWriting}
-          isOpen={isOpening}
-          isOpening={isOpening}
-          seal={isOpening ? "broken" : "intact"}
-          address={`From: ${letter.senderName}`}
-          className={cn(
-            "pt-[30%] transition-transform",
-            !isSealed && !isOpening && "group-hover:-rotate-1 motion-reduce:group-hover:rotate-0",
-          )}
-        >
-          <LetterPreview preview={null} />
-        </Envelope>
+        <Tilt disabled={isOpening}>
+          <Envelope
+            mood={letter.moodAtWriting}
+            isOpen={isOpening}
+            isOpening={isOpening}
+            seal={isOpening ? "broken" : "intact"}
+            address={`From: ${letter.senderName}`}
+            className="pt-[30%]"
+          >
+            <LetterPreview preview={null} />
+          </Envelope>
+        </Tilt>
       </button>
 
       {isSealed ? (

@@ -49,7 +49,10 @@ export function LetterCard({ letter, isNew = false }: { letter: LetterSummaryDto
           <Envelope
             mood={letter.moodAtWriting}
             address={envelopeAddress(letter.deliverAt)}
-            className="transition-transform group-hover:-rotate-1 motion-reduce:group-hover:rotate-0"
+            className={cn(
+              "transition-transform group-hover:-rotate-1 motion-reduce:group-hover:rotate-0",
+              isReady && "motion-safe:animate-letter-nudge",
+            )}
           />
         )}
 

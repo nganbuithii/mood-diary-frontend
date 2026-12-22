@@ -1,7 +1,10 @@
+import { useState, type ReactNode } from "react";
 import { cn } from "cn";
 
+import { MoodAvatar } from "@/components/mood-diary/mood-avatar";
 import { MOOD_META } from "@/components/mood-diary/mood.constants";
 import type { Mood } from "@/features/diary/types/mood.types";
+import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion";
 
 const RULED_PAPER =
   "[background-image:repeating-linear-gradient(to_bottom,transparent_0,transparent_calc(var(--line)-1px),color-mix(in_oklch,var(--border),transparent_45%)_calc(var(--line)-1px),color-mix(in_oklch,var(--border),transparent_45%)_var(--line))]";
@@ -24,13 +27,18 @@ export function LetterPreview({ preview }: { preview: string | null }) {
   );
 }
 
-function Crease({ className }: { className: string }) {
+function Fold({ className }: { className: string }) {
   return (
-    <span aria-hidden className={cn("absolute inset-x-0 h-8 -translate-y-1/2", className)}>
-      <span className="absolute inset-0 bg-linear-to-b from-transparent via-foreground/[0.045] to-transparent" />
-      <span className="absolute inset-x-0 top-1/2 h-px bg-foreground/[0.07]" />
+    <span aria-hidden className={cn("pointer-events-none absolute inset-x-0", className)}>
+      <span className="absolute inset-x-0 top-0 h-px bg-foreground/[0.09]" />
+      <span className="absolute inset-x-0 top-px h-px bg-white/70 dark:bg-white/[0.06]" />
     </span>
   );
+}
+
+function splitSignOff(signOff: string) {
+  const comma = signOff.indexOf(", ");
+  return comma === -1 ? [signOff] : [signOff.slice(0, comma + 1), signOff.slice(comma + 2)];
 }
 
 interface LetterPaperProps {
@@ -43,7 +51,101 @@ interface LetterPaperProps {
   signOff?: string;
 }
 
-/** The full letter, as it reads once opened. The creases show where it was folded into the envelope. */
+const PAPER_TONE = "bg-[color-mix(in_oklch,var(--surface),#f4e7cf_22%)] dark:bg-[color-mix(in_oklch,var(--surface),#f4e7cf_6%)]";
+const BACKFACE_HIDDEN = "[backface-visibility:hidden]";
+
+function Sheet({
+  body,
+  writtenOn,
+  greeting,
+  signOff,
+  className,
+}: Pick<LetterPaperProps, "body" | "writtenOn"> & { greeting: string; signOff: string; className?: string }) {
+  const [closing, name] = splitSignOff(signOff);
+
+  return (
+    <div
+      className={cn(
+        "relative min-h-[34rem] overflow-hidden rounded-[2px] px-8 py-12 ring-1 ring-foreground/[0.06] sm:min-h-[44rem] sm:px-14 sm:py-16",
+        PAPER_TONE,
+        className,
+      )}
+    >
+      <span aria-hidden className="pointer-events-none absolute inset-0 paper-grain" />
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-1/3 h-1/3 bg-linear-to-b from-foreground/[0.035] via-transparent to-foreground/[0.02]"
+      />
+      <Fold className="top-1/3" />
+      <Fold className="top-2/3" />
+
+      <div className="relative flex flex-col">
+        <p className="self-end font-hand text-xl text-foreground/70">{writtenOn}</p>
+
+        <p className="mt-8 font-hand text-3xl text-foreground">{greeting}</p>
+        <p className="mt-4 font-heading text-[1.2rem] leading-8 whitespace-pre-wrap text-foreground/90 sm:text-[1.3rem] sm:leading-9">
+          {stripGreeting(body)}
+        </p>
+
+        <p className="mt-10 flex flex-col font-hand text-2xl leading-snug text-foreground/85">
+          <span>{closing}</span>
+          {name && <span className="pl-6">{name}</span>}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+const SHEET_SHADOW =
+  "shadow-[0_1px_1px_rgb(0_0_0/0.04),0_6px_14px_-4px_rgb(60_40_20/0.12),0_24px_48px_-20px_rgb(60_40_20/0.22)]";
+
+/** One third of the sheet, hinged on its fold line, opening from flat against the middle third. */
+function FoldPanel({
+  part,
+  sheet,
+  onOpened,
+}: {
+  part: "top" | "bottom";
+  sheet: ReactNode;
+  onOpened?: () => void;
+}) {
+  const isTop = part === "top";
+  const clip = isTop ? "[clip-path:inset(0_0_66.667%_0)]" : "[clip-path:inset(66.667%_0_0_0)]";
+
+  return (
+    <div
+      aria-hidden
+      onAnimationEnd={(event) => event.target === event.currentTarget && onOpened?.()}
+      className={cn(
+        "absolute inset-0 [transform-style:preserve-3d]",
+        isTop ? "z-20 origin-[50%_33.333%] animate-fold-open-top" : "z-10 origin-[50%_66.667%] animate-fold-open-bottom",
+      )}
+    >
+      <div className={cn("absolute inset-0", clip, BACKFACE_HIDDEN)}>
+        {sheet}
+        <span
+          className={cn(
+            "absolute inset-0 bg-[rgb(40_25_10)]",
+            isTop ? "animate-fold-shade-top" : "animate-fold-shade-bottom",
+          )}
+        />
+      </div>
+      <div
+        className={cn(
+          "absolute inset-x-0 h-1/3 [transform:rotateX(180deg)]",
+          isTop ? "top-0" : "bottom-0",
+          PAPER_TONE,
+          BACKFACE_HIDDEN,
+        )}
+      >
+        <span className="absolute inset-0 paper-grain" />
+        <span className="absolute inset-0 bg-foreground/[0.04]" />
+      </div>
+    </div>
+  );
+}
+
+/** The full letter, as it reads once opened: a tri-folded sheet with the creases still in it. */
 export function LetterPaper({
   body,
   mood,
@@ -53,33 +155,30 @@ export function LetterPaper({
   greeting = "Dear me,",
   signOff = "With love, past you ♡",
 }: LetterPaperProps) {
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const [isOpened, setIsOpened] = useState(!unfold);
+  const isUnfolding = !isOpened && !prefersReducedMotion;
+  const sheetProps = { body, writtenOn, greeting, signOff };
+
   return (
-    <div className={cn("relative mx-auto w-full max-w-xl origin-top", unfold && "motion-safe:animate-letter-unfold")}>
-      <div className="relative overflow-hidden rounded-[3px] bg-surface px-6 pt-10 pb-10 shadow-lg ring-1 ring-foreground/10 sm:px-12 sm:pt-12">
-        <span aria-hidden className="absolute inset-0 paper-grain" />
-        <Crease className="top-1/3" />
-        <Crease className="top-2/3" />
-
-        <div className="relative">
-          <p className="flex flex-col items-end text-sm text-muted-foreground">
-            {writtenOn}
-            <span className="text-xs">{writtenAgo}</span>
-          </p>
-
-          <div className={cn("mt-6 [--line:2rem]", RULED_PAPER)}>
-            <p className="font-hand text-3xl leading-[var(--line)] text-foreground">{greeting}</p>
-            <p className="text-base leading-[var(--line)] whitespace-pre-wrap text-foreground">{stripGreeting(body)}</p>
-            <p className="mt-[var(--line)] text-right font-hand text-2xl leading-[var(--line)] text-primary-hover">
-              {signOff}
-            </p>
-            {mood && (
-              <p className="text-right text-xs leading-[var(--line)] text-muted-foreground">
-                (feeling {MOOD_META[mood].label.toLowerCase()} that day)
-              </p>
-            )}
-          </div>
+    <figure className={cn("m-0 mx-auto flex w-full max-w-xl flex-col gap-4", unfold && "motion-safe:animate-letter-rise")}>
+      {isUnfolding ? (
+        <div className="relative [perspective:1800px]">
+          <Sheet {...sheetProps} className="[clip-path:inset(33.333%_0_33.334%_0)]" />
+          <FoldPanel part="bottom" sheet={<Sheet {...sheetProps} />} onOpened={() => setIsOpened(true)} />
+          <FoldPanel part="top" sheet={<Sheet {...sheetProps} />} />
         </div>
-      </div>
-    </div>
+      ) : (
+        <Sheet {...sheetProps} className={SHEET_SHADOW} />
+      )}
+
+      <figcaption className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
+        {mood && <MoodAvatar mood={mood} className="size-5" />}
+        <span>
+          {writtenAgo}
+          {mood && ` · feeling ${MOOD_META[mood].label.toLowerCase()}`}
+        </span>
+      </figcaption>
+    </figure>
   );
 }

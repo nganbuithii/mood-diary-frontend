@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Lock, PenLine, Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import { cn } from "cn";
 
 import { Button } from "@/components/ui/button";
 import { ConfirmBar } from "@/components/ui/confirm-bar";
@@ -14,6 +13,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { BackLink, PageShell } from "@/components/layout/page-shell";
 import { Countdown, useNow } from "@/components/letters/countdown";
 import { Envelope } from "@/components/letters/envelope";
+import { Tilt } from "@/components/letters/tilt";
 import { JourneyTrack } from "@/components/letters/journey-track";
 import { LetterPaper, LetterPreview } from "@/components/letters/opened-letter";
 import { formatDate, formatRelativeDay } from "@/lib/date";
@@ -163,19 +163,18 @@ function ClosedLetter({
         aria-label={isSealed ? "This letter is still sealed" : wasOpened ? "Read this letter again" : "Break the seal and open this letter"}
         className="group w-full max-w-sm rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:cursor-default"
       >
-        <Envelope
-          mood={summary.moodAtWriting}
-          isOpen={wasOpened || isOpening}
-          isOpening={isOpening && !wasOpened}
-          seal={wasOpened ? "none" : isOpening ? "broken" : "intact"}
-          address={wasOpened ? undefined : envelopeAddress(summary.deliverAt)}
-          className={cn(
-            "pt-[30%] transition-transform",
-            !isSealed && !isOpening && "group-hover:-rotate-1 motion-reduce:group-hover:rotate-0",
-          )}
-        >
-          <LetterPreview preview={summary.preview} />
-        </Envelope>
+        <Tilt disabled={isOpening}>
+          <Envelope
+            mood={summary.moodAtWriting}
+            isOpen={wasOpened || isOpening}
+            isOpening={isOpening && !wasOpened}
+            seal={wasOpened ? "none" : isOpening ? "broken" : "intact"}
+            address={wasOpened ? undefined : envelopeAddress(summary.deliverAt)}
+            className="pt-[30%]"
+          >
+            <LetterPreview preview={summary.preview} />
+          </Envelope>
+        </Tilt>
       </button>
 
       {isSealed ? (
