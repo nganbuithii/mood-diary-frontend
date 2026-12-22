@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Lock, PenLine, Trash2 } from "lucide-react";
@@ -15,7 +15,7 @@ import { BackLink, PageShell } from "@/components/layout/page-shell";
 import { Countdown, useNow } from "@/components/letters/countdown";
 import { Envelope } from "@/components/letters/envelope";
 import { JourneyTrack } from "@/components/letters/journey-track";
-import { LetterPaper } from "@/components/letters/opened-letter";
+import { LetterPaper, LetterPreview } from "@/components/letters/opened-letter";
 import { formatDate, formatRelativeDay } from "@/lib/date";
 import { LETTER_STATUS } from "@/features/letters/constants/letter.constants";
 import {
@@ -26,9 +26,13 @@ import {
   useRefreshLetters,
 } from "@/features/letters/hooks/use-letters";
 import type { LetterSummaryDto } from "@/features/letters/types/letter.types";
-import { formatOpeningTime } from "@/features/letters/utils/letter-dates";
+import { envelopeAddress, formatOpeningTime } from "@/features/letters/utils/letter-dates";
+import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
 import { getErrorMessage } from "@/lib/api/http-error";
+import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion";
 import { useToday } from "@/lib/hooks/use-today";
+
+const OPENING_MS = 1900;
 
 export function LetterDetailView({ id }: { id: string }) {
   const router = useRouter();
@@ -37,14 +41,27 @@ export function LetterDetailView({ id }: { id: string }) {
   const openLetter = useOpenLetter();
   const deleteLetter = useDeleteLetter();
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const [openStage, setOpenStage] = useState<"idle" | "opening" | "done">("idle");
 
   const summary = letters?.find((letter) => letter.id === id);
   const { data: opened } = useOpenedLetter(id);
 
-  const handleOpen = () =>
+  useEffect(() => {
+    if (openStage !== "opening") return;
+    const timer = setTimeout(() => setOpenStage("done"), OPENING_MS);
+    return () => clearTimeout(timer);
+  }, [openStage]);
+
+  const handleOpen = () => {
+    if (!prefersReducedMotion) setOpenStage("opening");
     openLetter.mutate(id, {
-      onError: (error) => toast.error(getErrorMessage(error, "Couldn't open this letter. Please try again.")),
+      onError: (error) => {
+        setOpenStage("idle");
+        toast.error(getErrorMessage(error, "Couldn't open this letter. Please try again."));
+      },
     });
+  };
 
   const handleDelete = () =>
     deleteLetter.mutate(id, {
@@ -71,9 +88,10 @@ export function LetterDetailView({ id }: { id: string }) {
           description="It may have been deleted."
           action={<Button className="rounded-full" render={<Link href="/letters">Back to letterbox</Link>} />}
         />
-      ) : opened ? (
-        <article className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-700">
+      ) : opened && openStage !== "opening" ? (
+        <article>
           <LetterPaper
+            unfold={openStage === "done"}
             body={opened.body}
             mood={opened.moodAtWriting}
             writtenOn={formatDate(new Date(opened.createdAt), "longDate")}
@@ -94,7 +112,7 @@ export function LetterDetailView({ id }: { id: string }) {
           </div>
         </article>
       ) : (
-        <ClosedLetter summary={summary} isOpening={openLetter.isPending} onOpen={handleOpen} />
+        <ClosedLetter summary={summary} isOpening={openStage === "opening" || openLetter.isPending} onOpen={handleOpen} />
       )}
 
       {summary && (
@@ -142,6 +160,7 @@ function ClosedLetter({
 }) {
   const today = useToday();
   const isSealed = summary.status === LETTER_STATUS.SEALED;
+  const wasOpened = summary.status === LETTER_STATUS.OPENED;
 
   return (
     <section className="flex flex-col items-center gap-6 text-center">
@@ -149,19 +168,22 @@ function ClosedLetter({
         type="button"
         onClick={onOpen}
         disabled={isSealed || isOpening}
-        aria-label={isSealed ? "This letter is still sealed" : "Open this letter"}
-        className="group w-full max-w-sm rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:cursor-default"
+        aria-label={isSealed ? "This letter is still sealed" : wasOpened ? "Read this letter again" : "Break the seal and open this letter"}
+        className="group w-full max-w-sm rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:cursor-default"
       >
         <Envelope
-          status={summary.status}
           mood={summary.moodAtWriting}
-          isOpen={isOpening}
+          isOpen={wasOpened || isOpening}
+          isOpening={isOpening && !wasOpened}
+          seal={wasOpened ? "none" : isOpening ? "broken" : "intact"}
+          address={wasOpened ? undefined : envelopeAddress(summary.deliverAt)}
           className={cn(
-            "transition-transform",
-            !isSealed &&
-              "group-hover:-rotate-2 group-hover:scale-[1.02] motion-reduce:group-hover:rotate-0 motion-reduce:group-hover:scale-100",
+            "pt-[30%] transition-transform",
+            !isSealed && !isOpening && "group-hover:-rotate-1 motion-reduce:group-hover:rotate-0",
           )}
-        />
+        >
+          <LetterPreview preview={summary.preview} />
+        </Envelope>
       </button>
 
       {isSealed ? (
@@ -169,7 +191,7 @@ function ClosedLetter({
       ) : (
         <div className="flex flex-col items-center gap-1">
           <p className="font-heading text-xl text-foreground">
-            {summary.status === LETTER_STATUS.READY ? "A letter from your past self" : "You've read this one before"}
+            {wasOpened ? "You've read this one before" : "A letter from your past self"}
           </p>
           <p className="text-sm text-muted-foreground">
             Sealed {formatRelativeDay(new Date(summary.createdAt), today)}, on {formatDate(new Date(summary.createdAt), "longDate")}.
@@ -179,8 +201,10 @@ function ClosedLetter({
               <>
                 <Spinner size="sm" /> Opening…
               </>
+            ) : wasOpened ? (
+              "Read it again"
             ) : (
-              "Tap to open ♡"
+              "Break the seal"
             )}
           </Button>
         </div>
@@ -192,6 +216,7 @@ function ClosedLetter({
 function SealedCountdown({ summary }: { summary: LetterSummaryDto }) {
   const now = useNow();
   const refreshLetters = useRefreshLetters();
+  const email = useCurrentUser().data?.email;
 
   return (
     <div className="flex w-full flex-col items-center gap-5">
@@ -204,6 +229,7 @@ function SealedCountdown({ summary }: { summary: LetterSummaryDto }) {
           It opens on <span className="font-medium text-foreground">{formatDate(new Date(summary.deliverAt), "longDate")}</span> at{" "}
           {formatOpeningTime()}
         </p>
+        {email && <p className="text-xs text-muted-foreground">We&apos;ll send a note to {email} when it arrives.</p>}
       </div>
 
       <Countdown target={summary.deliverAt} now={now} onComplete={refreshLetters} className="w-full" />

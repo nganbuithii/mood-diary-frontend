@@ -7,11 +7,11 @@ import { cn } from "cn";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Envelope } from "@/components/letters/envelope";
-import { OpenedLetterPreview } from "@/components/letters/opened-letter";
+import { LetterPreview } from "@/components/letters/opened-letter";
 import { MOOD_META } from "@/components/mood-diary/mood.constants";
 import { LETTER_STATUS } from "@/features/letters/constants/letter.constants";
 import type { LetterStatus, LetterSummaryDto } from "@/features/letters/types/letter.types";
-import { daysToGo, opensInLabel } from "@/features/letters/utils/letter-dates";
+import { daysToGo, envelopeAddress, opensInLabel } from "@/features/letters/utils/letter-dates";
 import { formatDate } from "@/lib/date";
 import { useToday } from "@/lib/hooks/use-today";
 import { pluralize } from "@/lib/utils";
@@ -22,7 +22,7 @@ const CARD_CLASS =
 
 const CAPTION_BY_STATUS: Record<LetterStatus, (letter: LetterSummaryDto, today: Date) => string> = {
   [LETTER_STATUS.SEALED]: (letter, today) => opensInLabel(letter.deliverAt, today),
-  [LETTER_STATUS.READY]: () => "It's here! ♡",
+  [LETTER_STATUS.READY]: () => "It's here",
   [LETTER_STATUS.OPENED]: (letter) => `Opened · arrived ${formatDate(new Date(letter.deliverAt), "longDate")}`,
 };
 
@@ -42,11 +42,13 @@ export function LetterCard({ letter, isNew = false }: { letter: LetterSummaryDto
     >
       <Card className={cn(CARD_CLASS, isReady && "ring-2 ring-primary-hover/60")}>
         {letter.status === LETTER_STATUS.OPENED ? (
-          <OpenedLetterPreview mood={letter.moodAtWriting} preview={letter.preview} />
+          <Envelope mood={letter.moodAtWriting} isOpen>
+            <LetterPreview preview={letter.preview} />
+          </Envelope>
         ) : (
           <Envelope
-            status={letter.status}
             mood={letter.moodAtWriting}
+            address={envelopeAddress(letter.deliverAt)}
             className="transition-transform group-hover:-rotate-1 motion-reduce:group-hover:rotate-0"
           />
         )}
@@ -58,12 +60,7 @@ export function LetterCard({ letter, isNew = false }: { letter: LetterSummaryDto
             </span>
 
             {isReady && <Badge>Open me</Badge>}
-            
-            {isNew && (
-              <Badge variant="soft" className="-rotate-3">
-                just sealed
-              </Badge>
-            )}
+            {isNew && <Badge variant="soft">Just sealed</Badge>}
           </div>
 
           {letter.status === LETTER_STATUS.SEALED && (
@@ -91,7 +88,7 @@ export function NewLetterTile() {
           "items-center justify-center border-2 border-dashed border-primary/40 bg-surface/60 text-center shadow-none ring-0 group-hover:border-primary group-hover:bg-primary/5",
         )}
       >
-        <span className="flex size-14 items-center justify-center rounded-full bg-primary/20 text-primary-hover transition-transform group-hover:rotate-90 motion-reduce:group-hover:rotate-0">
+        <span className="flex size-14 items-center justify-center rounded-full bg-primary/20 text-primary-hover">
           <Plus aria-hidden className="size-6" />
         </span>
         <span className="font-heading text-xl text-foreground">Write a new letter</span>
@@ -106,7 +103,7 @@ export function NewLetterTile() {
 export function LetterCardSkeleton() {
   return (
     <Card aria-hidden className={cn(CARD_CLASS, "group-hover:translate-y-0")}>
-      <div className="aspect-[4/3] animate-pulse rounded-2xl bg-muted" />
+      <div className="aspect-[10/7] animate-pulse rounded-md bg-muted" />
       <div className="h-4 w-28 animate-pulse rounded-full bg-muted" />
       <div className="h-3 w-40 animate-pulse rounded-full bg-muted" />
     </Card>

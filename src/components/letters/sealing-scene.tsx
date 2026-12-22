@@ -1,0 +1,73 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+import { Envelope } from "@/components/letters/envelope";
+import type { Mood } from "@/features/diary/types/mood.types";
+import { envelopeAddress, deliverAtFor } from "@/features/letters/utils/letter-dates";
+import { formatDate } from "@/lib/date";
+import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion";
+
+type Stage = "folding" | "closing" | "pressing" | "sealed";
+
+const TIMELINE: [Stage, number][] = [
+  ["closing", 800],
+  ["pressing", 1350],
+  ["sealed", 2100],
+];
+const DONE_AT = 2900;
+
+interface SealingSceneProps {
+  mood: Mood | null;
+  deliveryDay: Date;
+  onSealed: () => void;
+}
+
+export function SealingScene({ mood, deliveryDay, onSealed }: SealingSceneProps) {
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const [stage, setStage] = useState<Stage>(prefersReducedMotion ? "sealed" : "folding");
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      onSealed();
+      return;
+    }
+    const timers = [
+      ...TIMELINE.map(([next, at]) => setTimeout(() => setStage(next), at)),
+      setTimeout(onSealed, DONE_AT),
+    ];
+    return () => timers.forEach(clearTimeout);
+  }, [prefersReducedMotion, onSealed]);
+
+  const isSealing = stage === "pressing" || stage === "sealed";
+
+  return (
+    <section aria-labelledby="sealing-title" className="flex flex-col items-center gap-6 py-10 text-center">
+      <h2 id="sealing-title" className="sr-only">
+        Sealing your letter
+      </h2>
+      <Envelope
+        mood={mood}
+        isOpen={stage === "folding"}
+        isLetterRaised={false}
+        seal={isSealing ? "pressing" : "none"}
+        address={envelopeAddress(deliverAtFor(deliveryDay))}
+        letterClassName={stage === "folding" ? "motion-safe:animate-letter-drop" : undefined}
+        className="max-w-sm pt-[30%]"
+      >
+        <p aria-hidden className="px-[9%] pt-[7%] font-hand text-base text-foreground/80">
+          Dear future me,
+        </p>
+      </Envelope>
+
+      <p role="status" className="min-h-12 text-sm text-muted-foreground">
+        {stage === "sealed" && (
+          <span className="flex flex-col items-center gap-1 motion-safe:animate-in motion-safe:fade-in">
+            <span className="font-heading text-2xl text-foreground">Sealed</span>
+            It&apos;ll find you on {formatDate(deliveryDay, "weekdayDate")}.
+          </span>
+        )}
+      </p>
+    </section>
+  );
+}

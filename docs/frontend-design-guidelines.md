@@ -467,6 +467,8 @@ Avoid:
 
 Respect `prefers-reduced-motion`.
 
+Choreographed motion is reserved for three moments: closing the page (the mood stamp lands, its ink spreads, the page dries), turning the notebook, and opening a letter. Everything else stays still. The stamp (`MoodStamp`) uses the `ink-mood-*` tokens, which mix the chart mood colors with `--foreground` so the ink reads on both themes.
+
 ---
 
 ## 19. UX Principle

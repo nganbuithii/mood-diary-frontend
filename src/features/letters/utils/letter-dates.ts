@@ -1,5 +1,5 @@
 import { OPENING_HOUR } from "@/features/letters/constants/letter.constants";
-import { daysBetween } from "@/lib/date";
+import { daysBetween, formatDate } from "@/lib/date";
 
 const relative = new Intl.RelativeTimeFormat("en-US", { numeric: "auto" });
 
@@ -56,4 +56,8 @@ export function journeyProgress(createdAt: string, deliverAt: string, now: Date)
 
 export function daysToGo(deliverAt: string, now: Date) {
   return Math.max(0, daysBetween(now, new Date(deliverAt)));
+}
+
+export function envelopeAddress(deliverAt: string) {
+  return `To: me, in ${formatDate(new Date(deliverAt), "monthYear")}`;
 }
