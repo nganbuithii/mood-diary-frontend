@@ -5,6 +5,7 @@ import { LetterboxCard } from "@/components/letters/letterbox-card";
 import { LittleMemoryCard } from "@/components/mood-diary/little-memory-card";
 import { ThisWeekCard } from "@/components/home/this-week-card";
 import { TodayPage } from "@/components/home/today-page";
+import { YearInPagesCard } from "@/components/year/year-in-pages-card";
 import { RecentMemoriesSection } from "@/components/mood-diary/recent-memories-section";
 import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
 
@@ -33,6 +34,7 @@ export function HomeView() {
 
         <aside className="flex flex-col gap-6">
           <ThisWeekCard />
+          <YearInPagesCard />
           <LittleMemoryCard />
           <LetterboxCard />
         </aside>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -18,7 +19,12 @@ export function CalendarHeader({ month, isCurrentMonth, onPrev, onNext, onToday 
   return (
     <header className="flex flex-wrap items-end justify-between gap-4">
       <div className="flex flex-col">
-        <span className="text-sm font-semibold text-primary-hover tabular-nums">{month.getFullYear()}</span>
+        <Link
+          href={`/year/${month.getFullYear()}`}
+          className="w-fit rounded-full text-sm font-semibold text-primary-hover tabular-nums underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/60"
+        >
+          {month.getFullYear()} <span className="font-normal text-muted-foreground">· See the whole year</span>
+        </Link>
         <h1 className="font-heading text-5xl leading-none text-foreground sm:text-6xl">{formatDate(month, "month")}</h1>
       </div>
 

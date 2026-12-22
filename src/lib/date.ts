@@ -77,6 +77,7 @@ export function daysBetween(from: Date, to: Date): number {
 
 const DATE_FORMATS = {
   month: { month: "long" },
+  shortMonth: { month: "short" },
   monthYear: { month: "long", year: "numeric" },
   weekday: { weekday: "long" },
   monthDay: { month: "long", day: "numeric" },
