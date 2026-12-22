@@ -1,3 +1,4 @@
+import { Music2 } from "lucide-react";
 import { cn } from "cn";
 
 import { MoodAvatar } from "@/components/mood-diary/mood-avatar";
@@ -70,15 +71,15 @@ export function MoodPolaroid({
         {hasSong && (
           <span
             aria-label="Has a song"
-            className="absolute top-1.5 left-1.5 rounded-full bg-surface/85 px-1.5 py-0.5 text-[0.65rem] shadow-sm"
+            className="absolute top-1.5 left-1.5 flex size-5 items-center justify-center rounded-full bg-surface/85 text-foreground shadow-sm"
           >
-            🎵
+            <Music2 aria-hidden className="size-3" />
           </span>
         )}
       </div>
       <div className="flex flex-col gap-0.5 px-1 text-left">
         <span className="font-hand text-base leading-tight text-foreground">
-          {meta.label} <span aria-hidden>♡</span>
+          {meta.label}
         </span>
         <span className="text-xs text-muted-foreground">{date}</span>
         {note && (

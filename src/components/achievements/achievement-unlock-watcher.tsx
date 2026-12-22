@@ -38,7 +38,7 @@ export function AchievementUnlockWatcher() {
     ];
     if (messages.length === 0) return;
 
-    toast(messages.length === 1 ? "New badge unlocked ✦" : `${messages.length} new badges unlocked ✦`, {
+    toast(messages.length === 1 ? "New badge unlocked ♡" : `${messages.length} new badges unlocked ♡`, {
       icon: "🏆",
       description: messages.join(" · "),
       action: { label: "See it", onClick: () => router.push("/achievements") },

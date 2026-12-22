@@ -33,7 +33,7 @@ export function LoadMoreFooter({ errorText, endText, className, ...query }: Load
         </div>
       ) : query.hasNextPage ? (
         <Button type="button" variant="outline" className="rounded-full" onClick={loadMore}>
-          Load more <span aria-hidden>♡</span>
+          Load more
         </Button>
       ) : (
         endText

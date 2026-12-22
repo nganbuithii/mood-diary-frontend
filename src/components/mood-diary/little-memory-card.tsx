@@ -37,7 +37,7 @@ function LittleMemoryContent({ memory }: LittleMemoryContentProps) {
 
       <div className="flex items-center justify-between gap-2 px-1 pt-1">
         <h2 className="font-heading text-xl text-foreground">
-          <span aria-hidden>💌</span> A little memory
+          A little memory
         </h2>
         <span className="shrink-0 rounded-full bg-accent-blue/25 px-2 py-0.5 text-[0.7rem] text-muted-foreground">
           {memory.relativeLabel}
@@ -87,7 +87,7 @@ function LittleMemoryContent({ memory }: LittleMemoryContentProps) {
         className="mx-1 rounded-full"
         render={
           <Link href={`/diary?date=${memory.entryDate}`}>
-            View memory <span aria-hidden>♡</span>
+            View memory
           </Link>
         }
       />

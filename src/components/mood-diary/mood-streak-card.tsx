@@ -69,14 +69,14 @@ export function MoodStreakCard() {
           </h2>
           {longest > 0 && (
             <span className="text-xs text-muted-foreground">
-              Longest: {pluralize(longest, "day")} <span aria-hidden>♡</span>
+              Longest: {pluralize(longest, "day")}
             </span>
           )}
         </div>
         
         {hasStreak && !writtenToday && (
           <p className="text-xs text-muted-foreground">
-            Write today to keep it going <span aria-hidden>♡</span>
+            Write today to keep it going
           </p>
         )}
       </div>

@@ -59,12 +59,7 @@ export function ChangePasswordForm() {
   if (changePasswordMutation.isSuccess) {
     return (
       <AuthResultPanel
-        windowTitle="Password Changed"
-        title={
-          <>
-            All set <span aria-hidden>♡</span>
-          </>
-        }
+        title="All set"
         description="Your password was changed. For your safety, you've been logged out everywhere — please log in again."
       >
         <Button className="w-full" onClick={reloadToLogin}>
@@ -76,7 +71,6 @@ export function ChangePasswordForm() {
 
   return (
     <AuthCard
-      windowTitle="Change Password"
       title="Update your password"
       description="Changing your password will log you out on all devices."
     >

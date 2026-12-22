@@ -101,10 +101,10 @@ function DiaryForm({
 
   return (
     <form onSubmit={handleSubmit} className="flex min-w-0 flex-col">
-      <div className="flex items-center justify-between gap-3 border-b border-border bg-accent-blue/20 px-5 py-3">
+      <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
         <div className="flex flex-col gap-0.5">
-          <DialogTitle className="flex items-center gap-1.5 font-heading text-2xl text-foreground">
-            <span aria-hidden>♡</span> Dear diary
+          <DialogTitle className="font-heading text-2xl text-foreground">
+            Dear diary
           </DialogTitle>
           <DialogDescription>{formattedDate}</DialogDescription>
         </div>
@@ -182,9 +182,7 @@ function DiaryForm({
             {isSavingEntry ? (
               <Spinner size="sm" className="border-primary-foreground border-t-transparent" />
             ) : (
-              <>
-                Save my day <span aria-hidden>♡</span>
-              </>
+              "Save my day"
             )}
           </Button>
         </DialogFooter>

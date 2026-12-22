@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Runs before first paint so a dark-mode user never sees a flash of the light theme. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="flex min-h-full flex-col bg-[url('/images/bg_home.png')] bg-contain bg-top bg-no-repeat lg:bg-cover lg:bg-center lg:bg-fixed dark:bg-none">
+      <body className="flex min-h-full flex-col">
         <Providers>{children}</Providers>
       </body>
     </html>

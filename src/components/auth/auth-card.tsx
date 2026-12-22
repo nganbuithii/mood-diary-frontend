@@ -1,50 +1,49 @@
 import type { ReactNode } from "react";
+import { cn } from "cn";
 
-import { CardDescription, CardTitle } from "@/components/ui/card";
-import { RetroWindow } from "@/components/mood-diary/retro-window";
+import { Card, CardDescription, CardTitle } from "@/components/ui/card";
+
+const PANEL_CLASS = "mx-auto w-full max-w-sm gap-0 rounded-2xl px-6 py-8 sm:px-8";
 
 interface AuthCardProps {
-  windowTitle: string;
   title: ReactNode;
+  className?: string;
   description: ReactNode;
   children: ReactNode;
 }
 
-export function AuthCard({ windowTitle, title, description, children }: AuthCardProps) {
+export function AuthCard({ title, description, className, children }: AuthCardProps) {
   return (
-    <RetroWindow title={windowTitle} className="w-full max-w-sm">
+    <Card className={cn(PANEL_CLASS, className)}>
       <div className="mb-6 flex flex-col gap-1 text-center">
-        <CardTitle className="text-xl">
-          {title} <span aria-hidden>♡</span>
-        </CardTitle>
+        <CardTitle className="font-heading text-3xl font-semibold">{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
       </div>
       {children}
-    </RetroWindow>
+    </Card>
   );
 }
 
 interface AuthResultPanelProps {
-  windowTitle: string;
-  emoji?: string;
+  icon?: ReactNode;
   title: ReactNode;
   description: ReactNode;
   children: ReactNode;
 }
 
-export function AuthResultPanel({ windowTitle, emoji, title, description, children }: AuthResultPanelProps) {
+export function AuthResultPanel({ icon, title, description, children }: AuthResultPanelProps) {
   return (
-    <RetroWindow title={windowTitle} className="w-full max-w-sm">
+    <Card className={PANEL_CLASS}>
       <div className="flex flex-col items-center gap-4 text-center">
-        {emoji && (
-          <span aria-hidden className="text-4xl">
-            {emoji}
+        {icon && (
+          <span aria-hidden className="flex size-12 items-center justify-center rounded-full bg-primary/20 text-primary-hover [&_svg]:size-5">
+            {icon}
           </span>
         )}
-        <CardTitle className="text-xl">{title}</CardTitle>
+        <CardTitle className="font-heading text-3xl font-semibold">{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
         {children}
       </div>
-    </RetroWindow>
+    </Card>
   );
 }

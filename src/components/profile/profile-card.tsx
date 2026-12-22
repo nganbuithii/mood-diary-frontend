@@ -64,7 +64,7 @@ export function ProfileCard() {
             />
           </div>
           <p className="mt-2 font-heading text-2xl text-foreground">
-            {currentUser.displayName} <span aria-hidden>♡</span>
+            {currentUser.displayName}
           </p>
           <p className="text-sm text-muted-foreground">{currentUser.email}</p>
         </div>

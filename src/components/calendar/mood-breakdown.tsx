@@ -20,7 +20,7 @@ export function MoodBreakdown({ stats, monthLabel }: { stats: MoodPeriodStatsDto
   if (total === 0) {
     return (
       <p className="rounded-2xl border border-dashed border-border bg-surface/60 px-4 py-8 text-center text-sm text-muted-foreground">
-        No pages in {monthLabel} yet, so there&apos;s nothing to count. Write a day and it shows up here ♡
+        No pages in {monthLabel} yet, so there&apos;s nothing to count. Write a day and it shows up here.
       </p>
     );
   }
@@ -95,7 +95,7 @@ export function MoodBreakdown({ stats, monthLabel }: { stats: MoodPeriodStatsDto
           </thead>
           <tbody className="tabular-nums">
             {MOOD_OPTIONS.map((mood) => (
-              <tr key={mood.value} className="border-b border-dashed border-border/60">
+              <tr key={mood.value} className="border-b border-border/50">
                 <th scope="row" className="py-1.5 font-normal">{mood.label}</th>
                 <td className="py-1.5 text-right">{stats.moodCounts[mood.value]}</td>
                 <td className="py-1.5 text-right">{percent(stats.moodCounts[mood.value], total)}%</td>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { KeyRound } from "lucide-react";
+import { KeyRound, Link2Off } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup } from "@/components/ui/field";
@@ -62,8 +62,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
   if (!token || isTokenRejected) {
     return (
       <AuthResultPanel
-        windowTitle="Link Expired"
-        emoji="🥀"
+        icon={<Link2Off />}
         title="This link doesn't work anymore"
         description={
           <>
@@ -80,12 +79,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
   if (resetPasswordMutation.isSuccess) {
     return (
       <AuthResultPanel
-        windowTitle="Password Reset"
-        title={
-          <>
-            All set <span aria-hidden>♡</span>
-          </>
-        }
+        title="All set"
         description="Your password was reset. For your safety, you've been logged out everywhere — please log in with your new password."
       >
         <Button className="w-full" render={<Link href="/login">Go to login</Link>} />
@@ -95,7 +89,6 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
 
   return (
     <AuthCard
-      windowTitle="Reset Password"
       title="Choose a new password"
       description="Resetting your password will log you out on all devices."
     >

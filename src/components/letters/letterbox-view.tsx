@@ -35,9 +35,9 @@ export function LetterboxView({ justSealedId }: { justSealedId?: string }) {
   const opened = byStatus(LETTER_STATUS.OPENED);
 
   return (
-    <PageShell glows={["bg-primary/20", "bg-mood-very-happy/20"]}>
+    <PageShell>
       <PageHeader
-        eyebrow="💌 letters to future you"
+        eyebrow="Letters to future you"
         title="Letterbox"
         description={
           letters?.length
@@ -76,14 +76,14 @@ export function LetterboxView({ justSealedId }: { justSealedId?: string }) {
           title="Your letterbox is empty"
           description="Tell future you how today feels: a worry, a hope, a tiny happy thing. It stays sealed until the day you pick."
           action={
-            <Button size="lg" className="rounded-full" render={<Link href="/letters/new">Write your first letter ♡</Link>} />
+            <Button size="lg" className="rounded-full" render={<Link href="/letters/new">Write your first letter</Link>} />
           }
         />
       ) : (
         <>
           {ready.length > 0 && <MailArrivedBanner letters={ready} />}
 
-          <PageSection title="On the way" description="Sealed and travelling to you. No peeking ✦">
+          <PageSection title="On the way" description="Sealed and travelling to you. No peeking.">
             <div className={GRID_CLASS}>
               {sealed.map((letter) => (
                 <LetterCard key={letter.id} letter={letter} isNew={letter.id === justSealedId} />

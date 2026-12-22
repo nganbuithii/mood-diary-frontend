@@ -54,7 +54,7 @@ export function MonthGrid({
               disabled={!isSelectable}
               onClick={() => onSelectDay(date)}
               className={cn(
-                "group relative flex min-h-20 min-w-0 flex-col items-start gap-1.5 overflow-hidden border-r border-b border-dashed border-border/60 p-1.5 text-left transition-colors last:border-r-0 hover:bg-primary/5 focus-visible:z-10 focus-visible:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset disabled:cursor-default disabled:hover:bg-transparent sm:p-2.5 md:min-h-28",
+                "group relative flex min-h-20 min-w-0 flex-col items-start gap-1.5 overflow-hidden border-r border-b border-border/50 p-1.5 text-left transition-colors last:border-r-0 hover:bg-primary/5 focus-visible:z-10 focus-visible:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset disabled:cursor-default disabled:hover:bg-transparent sm:p-2.5 md:min-h-28",
                 !inCurrentMonth && "bg-muted/20 text-muted-foreground/50",
                 inCurrentMonth && !isSelectable && "text-muted-foreground/50",
                 isToday && "bg-primary/5",

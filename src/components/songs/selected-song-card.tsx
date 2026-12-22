@@ -21,12 +21,7 @@ interface SelectedSongCardProps {
 
 export function SelectedSongCard({ song, disabled, onChangeSong, onRemove }: SelectedSongCardProps) {
   return (
-    <div className="relative flex items-center gap-3 rounded-2xl border border-border bg-surface p-3 pt-4 shadow-sm">
-      <span
-        aria-hidden
-        className="absolute -top-1.5 left-6 h-3 w-10 -rotate-3 rounded-[2px] bg-accent-green/60"
-      />
-
+    <div className="relative flex items-center gap-3 rounded-2xl border border-border bg-surface p-3 shadow-sm">
       {song.previewUrl ? (
         <VinylPreviewButton song={song} />
       ) : (

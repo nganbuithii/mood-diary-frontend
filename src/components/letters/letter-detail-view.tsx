@@ -169,7 +169,7 @@ function ClosedLetter({
       ) : (
         <div className="flex flex-col items-center gap-1">
           <p className="font-heading text-xl text-foreground">
-            {summary.status === LETTER_STATUS.READY ? "A letter from your past self ♡" : "You've read this one before"}
+            {summary.status === LETTER_STATUS.READY ? "A letter from your past self" : "You've read this one before"}
           </p>
           <p className="text-sm text-muted-foreground">
             Sealed {formatRelativeDay(new Date(summary.createdAt), today)}, on {formatDate(new Date(summary.createdAt), "longDate")}.

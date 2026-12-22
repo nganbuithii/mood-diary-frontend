@@ -18,7 +18,7 @@ export function LogoMark({ className }: { className?: string }) {
 export function Logo({ className, wordmarkClassName }: { className?: string; wordmarkClassName?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-1.5", className)}>
-      <LogoMark className="shrink-0 transition-transform duration-300 group-hover:-rotate-6 motion-reduce:transition-none" />
+      <LogoMark className="shrink-0" />
       <span className={cn("font-heading text-2xl leading-none whitespace-nowrap text-foreground", wordmarkClassName)}>
         Mood <span className="text-primary-hover">Diary</span>
       </span>

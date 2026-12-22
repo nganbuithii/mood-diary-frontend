@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Mail } from "lucide-react";
 
 import { Chip } from "@/components/ui/chip";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
@@ -118,9 +119,9 @@ export function DeliveryDayPicker({ value, onChange }: DeliveryDayPickerProps) {
       >
         <span
           aria-hidden
-          className="flex size-12 shrink-0 -rotate-6 items-center justify-center rounded-xl bg-surface text-2xl shadow-sm"
+          className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-surface text-primary-hover shadow-sm"
         >
-          ✉️
+          <Mail className="size-5" />
         </span>
         <div className="flex flex-col gap-0.5">
           <span className="text-xs text-muted-foreground">Your letter arrives on</span>

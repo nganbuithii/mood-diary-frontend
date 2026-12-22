@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { Camera, Music2 } from "lucide-react";
 import { cn } from "cn";
 
 import { Button } from "@/components/ui/button";
@@ -81,8 +82,8 @@ export function DiaryEntryFields({
   const [isMusicOpen, setIsMusicOpen] = useState(!collapsibleExtras || form.song !== null);
 
   const toggles = [
-    { label: "Photo", emoji: "📷", isOpen: isPhotoOpen, toggle: () => setIsPhotoOpen((open) => !open) },
-    { label: "Music", emoji: "🎵", isOpen: isMusicOpen, toggle: () => setIsMusicOpen((open) => !open) },
+    { label: "Photo", icon: Camera, isOpen: isPhotoOpen, toggle: () => setIsPhotoOpen((open) => !open) },
+    { label: "Music", icon: Music2, isOpen: isMusicOpen, toggle: () => setIsMusicOpen((open) => !open) },
   ];
 
   return (
@@ -115,7 +116,7 @@ export function DiaryEntryFields({
               onClick={toggle.toggle}
               className={cn("gap-1.5 rounded-full", toggle.isOpen && "border-primary/60 bg-primary/10")}
             >
-              <span aria-hidden>{toggle.emoji}</span>
+              <toggle.icon aria-hidden />
               {toggle.label}
             </Button>
           ))}

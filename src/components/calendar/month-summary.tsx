@@ -93,7 +93,7 @@ export function MonthSummary({ month, today }: MonthSummaryProps) {
 
 function Stat({ label, value, note }: { label: string; value: React.ReactNode; note: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-0.5 border-t border-dashed border-border/60 pt-3 first:border-t-0 first:pt-0 sm:border-t-0 sm:pt-0 lg:border-t lg:pt-3 lg:first:border-t-0 lg:first:pt-0">
+    <div className="flex flex-col gap-0.5 border-t border-border/50 pt-3 first:border-t-0 first:pt-0 sm:border-t-0 sm:pt-0 lg:border-t lg:pt-3 lg:first:border-t-0 lg:first:pt-0">
       <dt className="text-sm text-muted-foreground">{label}</dt>
       <dd className="font-heading text-3xl text-foreground tabular-nums">{value}</dd>
       <dd className="text-xs text-muted-foreground">{note}</dd>

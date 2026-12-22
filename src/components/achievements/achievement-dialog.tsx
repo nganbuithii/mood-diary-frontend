@@ -48,13 +48,13 @@ function AchievementDetail({ achievement }: { achievement: KnownAchievementDto }
         </span>
         <DialogTitle className="text-2xl">{meta.name}</DialogTitle>
         <DialogDescription>
-          {isLocked ? meta.goal(tiers[0]) : meta.done(badgeNumber(achievement))} <span aria-hidden>♡</span>
+          {isLocked ? meta.goal(tiers[0]) : meta.done(badgeNumber(achievement))}
         </DialogDescription>
       </div>
 
       <div className="flex w-full flex-col gap-2 rounded-2xl bg-background/70 p-4 text-left">
         {next === null ? (
-          <p className="text-center text-sm font-semibold text-foreground">You&apos;ve reached the top level ✦</p>
+          <p className="text-center text-sm font-semibold text-foreground">You&apos;ve reached the top level.</p>
         ) : (
           <>
             <div className="flex items-baseline justify-between gap-2 text-sm">

@@ -10,31 +10,15 @@ const WIDTH = {
 
 interface PageShellProps {
   width?: keyof typeof WIDTH;
-  glows?: [string?, string?];
   className?: string;
   children: React.ReactNode;
 }
 
-function PageShell({ width = "wide", glows = ["bg-primary/20"], className, children }: PageShellProps) {
-  const [topGlow, bottomGlow] = glows;
+function PageShell({ width = "wide", className, children }: PageShellProps) {
   return (
-    <div className="relative isolate overflow-hidden">
-      {topGlow && (
-        <div
-          aria-hidden
-          className={cn("pointer-events-none absolute -top-24 right-[-10%] size-72 rounded-full blur-3xl", topGlow)}
-        />
-      )}
-      {bottomGlow && (
-        <div
-          aria-hidden
-          className={cn("pointer-events-none absolute bottom-0 left-[-10%] size-72 rounded-full blur-3xl", bottomGlow)}
-        />
-      )}
-      <main className={cn("relative mx-auto flex w-full flex-col gap-8 px-4 py-8 sm:px-6", WIDTH[width], className)}>
-        {children}
-      </main>
-    </div>
+    <main className={cn("mx-auto flex w-full flex-col gap-8 px-4 py-8 sm:px-6", WIDTH[width], className)}>
+      {children}
+    </main>
   );
 }
 
@@ -50,7 +34,7 @@ function PageHeader({ eyebrow, title, description, actions }: PageHeaderProps) {
     <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="flex flex-col gap-1">
         {eyebrow && (
-          <span className="w-fit -rotate-2 rounded-full bg-surface/80 px-3 py-0.5 text-xs font-semibold text-primary-hover shadow-sm">
+          <span className="text-sm font-semibold text-primary-hover">
             {eyebrow}
           </span>
         )}

@@ -237,9 +237,7 @@ Prefer:
 - Moderate rounded corners
 - Slight visual imperfections where appropriate
 
-Some decorative cards may use a very small rotation: `-1deg`, `0deg`, `+1deg`.
-
-Do NOT randomly rotate functional UI such as forms, dialogs, or navigation.
+Only object cards (polaroids, letters) may use a small rotation: `-1deg`, `0deg`, `+1deg`. See section 12.
 
 ---
 
@@ -255,7 +253,7 @@ Concept:
 │    🌷 ☁️    │
 │             │
 ├─────────────┤
-│ HAPPY ♡     │
+│ Happy       │
 │ Sep 14      │
 ╰─────────────╯
 ```
@@ -321,24 +319,20 @@ Login and registration forms should remain clean and easy to scan.
 
 ## 12. Decorative Elements
 
-Allowed decorative elements:
+Decoration lives on **objects**, never on **interface chrome**.
 
-- ♡ hearts
-- ✦ small stars
-- Flowers
-- Leaves
-- Bows
-- Clouds
-- Moon
-- Tape
-- Stickers
-- Small hand-drawn arrows
+| Objects (may be decorated) | Chrome (stays clean) |
+|---|---|
+| Polaroids, envelopes, letters, the sealed-letter stamp | Headers, page and section titles, buttons, labels, chips, badges, cards, dialogs, forms, page backgrounds |
 
-Use them sparingly.
+On objects, use the motifs that already exist: a strip of washi tape, a tilt of at most `±1deg` (envelopes and letters may tilt more while being handled), the wax-seal heart, handwritten captions in `font-hand`.
 
-Decoration should support the scrapbook identity, not become the main content.
+On chrome:
 
-Prefer CSS/SVG assets over large raster images when practical.
+- No ♡ in titles, buttons or labels. ♡ belongs in toasts, letter sign-offs and at most one line of copy per screen.
+- No emoji. Use Lucide icons for anything that acts as an icon.
+- No rotation, washi tape, floating glyphs (✦ ✿ ୨୧), blurred glow blobs or background images.
+- Dashed borders only mean "empty slot" or "add something here" (photo picker, new letter tile, empty states, upcoming days). Structural lines are solid.
 
 ---
 
@@ -362,20 +356,20 @@ Example dashboard:
 
 ```
 ┌─────────────────────────────────────────┐
-│             Mood Diary ♡                │
+│             Mood Diary                  │
 │          Sunday, September 14           │
 │                                         │
 │      How are you feeling today?         │
 │                                         │
 │    😭     😔     😐     😊     🥰      │
 │                                         │
-│    ┌────── A little note ♡ ────────┐   │
+│    ┌────── A little note ──────────┐   │
 │    │                               │   │
 │    │ Tell me about your day...     │   │
 │    │                               │   │
 │    └───────────────────────────────┘   │
 │                                         │
-│             Save my day ♡               │
+│             Save my day                 │
 │                                         │
 │    Recent memories                      │
 │                                         │

@@ -62,14 +62,13 @@ export function FavoriteCard({ entry, featured = false }: FavoriteCardProps) {
           </>
         ) : (
           <>
-            <Doodles />
             <Caption entry={entry} date={featured ? longDate : shortDate} featured={featured} />
           </>
         )}
 
         {featured && (
-          <span className="absolute top-3 left-3 rotate-[-4deg] rounded-full bg-surface/90 px-3 py-1 text-xs font-semibold text-foreground shadow-sm">
-            ✦ latest treasure
+          <span className="absolute top-3 left-3 rounded-full bg-surface/90 px-3 py-1 text-xs font-semibold text-foreground shadow-sm">
+            Latest treasure
           </span>
         )}
       </Link>
@@ -151,16 +150,6 @@ function Caption({
         </span>
       )}
     </div>
-  );
-}
-
-function Doodles() {
-  return (
-    <span aria-hidden className="pointer-events-none absolute inset-0 text-foreground/15">
-      <span className="absolute top-3 left-4 rotate-12 text-2xl">♡</span>
-      <span className="absolute top-8 left-12 text-sm">✦</span>
-      <span className="absolute right-12 bottom-14 -rotate-12 text-lg">✿</span>
-    </span>
   );
 }
 
