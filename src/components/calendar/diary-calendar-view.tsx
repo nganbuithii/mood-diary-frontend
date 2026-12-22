@@ -93,7 +93,7 @@ export function DiaryCalendarView({ dateParam }: { dateParam?: string | string[]
   };
 
   return (
-    <PageShell glows={["bg-accent-blue/20", "bg-secondary/15"]} className="gap-6">
+    <PageShell className="gap-6">
       <CalendarHeader
         label={monthLabel}
         onPrev={goToPrevMonth}

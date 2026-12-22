@@ -34,13 +34,9 @@ export function AchievementsView() {
   };
 
   return (
-    <PageShell width="medium" glows={["bg-secondary/20", "bg-primary/15"]}>
+    <PageShell width="medium">
       <PageHeader
-        title={
-          <>
-            <span aria-hidden>♡</span> Achievements
-          </>
-        }
+        title="Achievements"
         description="Little badges for little habits. They never go away, so there's no rush ♡"
       />
 
@@ -90,12 +86,12 @@ export function AchievementsView() {
                           toneClass={meta.toneClass}
                           number={badgeNumber(achievement)}
                           isLocked={isLocked}
-                          className="transition-transform duration-200 group-hover:-translate-y-1 group-hover:-rotate-2 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:rotate-0"
+                          className="transition-transform duration-200 group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
                         />
                         {isNew && (
                           <span
                             aria-hidden
-                            className="absolute -top-1 -right-1 rotate-6 rounded-md bg-primary-hover px-1.5 py-0.5 text-[0.65rem] font-black tracking-wide text-primary-foreground uppercase shadow-sm"
+                            className="absolute -top-1 -right-1 rounded-md bg-primary-hover px-1.5 py-0.5 text-[0.65rem] font-black tracking-wide text-primary-foreground uppercase shadow-sm"
                           >
                             New
                           </span>
@@ -153,7 +149,7 @@ function Overview({ stats, streak, badgesEarned }: OverviewProps) {
           <span className="text-sm font-bold">day streak</span>
         </p>
         {!streak ? null : next === null ? (
-          <p className="text-xs text-muted-foreground">You&apos;ve reached the top Warm streak badge ✦</p>
+          <p className="text-xs text-muted-foreground">You&apos;ve reached the top Warm streak badge.</p>
         ) : (
           <div className="flex flex-col gap-1.5">
             <Progress
@@ -162,12 +158,12 @@ function Overview({ stats, streak, badgesEarned }: OverviewProps) {
               className="h-2 bg-surface/70"
             />
             <p className="text-xs text-muted-foreground">
-              {stats.currentStreak} / {pluralize(next, "day")} toward your next Warm streak badge ♡
+              {stats.currentStreak} / {pluralize(next, "day")} toward your next Warm streak badge
             </p>
           </div>
         )}
       </div>
-      <dl className="grid grid-cols-3 divide-x divide-dashed divide-border/50 border-t border-dashed border-border/50 sm:grid-cols-1 sm:divide-x-0 sm:divide-y sm:border-t-0 sm:border-l sm:px-4">
+      <dl className="grid grid-cols-3 divide-x divide-border/50 border-t border-border/50 sm:grid-cols-1 sm:divide-x-0 sm:divide-y sm:border-t-0 sm:border-l sm:px-4">
         <OverviewStat label="Best streak" value={stats.longestStreak} />
         <OverviewStat label="Pages written" value={stats.totalPages} />
         <OverviewStat label="Badges earned" value={badgesEarned} />

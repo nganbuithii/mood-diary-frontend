@@ -8,6 +8,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { useUploadAvatar } from "@/features/profile/hooks/use-upload-avatar";
 import { getErrorMessage } from "@/lib/api/http-error";
 import { compressImage } from "@/lib/image";
+import { RemoteImage } from "@/components/ui/remote-image";
 
 interface AvatarUploadProps {
   initial: string;
@@ -78,12 +79,12 @@ export function AvatarUpload({
       <div className="relative inline-flex">
         <span
           className={cn(
-            "flex items-center justify-center overflow-hidden rounded-full bg-primary/20 font-heading text-foreground ring-4 ring-surface",
+            "relative flex items-center justify-center overflow-hidden rounded-full bg-primary/20 font-heading text-foreground ring-4 ring-surface",
             SIZE_CLASSES[size],
           )}
         >
           {displayUrl ? (
-            <img src={displayUrl} alt="" className="size-full object-cover" />
+            <RemoteImage src={displayUrl} alt="" fill sizes="128px" className="object-cover" />
           ) : (
             initial
           )}

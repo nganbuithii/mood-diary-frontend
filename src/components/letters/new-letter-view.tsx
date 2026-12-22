@@ -83,7 +83,7 @@ function LetterComposer() {
   };
 
   return (
-    <PageShell width="medium" glows={["bg-primary/20", "bg-accent-blue/20"]} className="gap-6">
+    <PageShell width="medium" className="gap-6">
       <div className="flex items-center justify-between gap-3">
         <BackLink href="/letters">Letterbox</BackLink>
         <span aria-live="polite" className="text-xs text-muted-foreground">
@@ -131,7 +131,7 @@ function LetterComposer() {
                 <span className="font-medium">{formatDate(deliveryDay, "weekdayDate")}</span>.
               </>
             }
-            confirmLabel="Seal it ♡"
+            confirmLabel="Seal it"
             cancelLabel="Keep writing"
             pendingLabel="Sealing…"
             isPending={createLetter.isPending}

@@ -25,7 +25,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
   if (error && !isSignedOut) {
     return (
       <div className="flex min-h-svh w-full flex-col items-center justify-center gap-4 px-6 text-center">
-        <span className="font-heading text-2xl text-foreground">♡ Couldn&apos;t open your diary</span>
+        <span className="font-heading text-2xl text-foreground">Couldn&apos;t open your diary</span>
         <p className="max-w-sm text-sm text-muted-foreground">Something went wrong. Please try again.</p>
         <Button onClick={() => refetch()} disabled={isFetching}>
           {isFetching ? "Retrying..." : "Retry"}

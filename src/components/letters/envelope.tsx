@@ -38,7 +38,7 @@ export function Envelope({ status, mood, isOpen = false, className, children }: 
 
       <span
         aria-hidden
-        className="absolute bottom-[8%] left-1/2 z-[5] -translate-x-1/2 font-heading text-[clamp(0.7rem,5.5cqi,1rem)] leading-none whitespace-nowrap text-foreground/60"
+        className="absolute bottom-[8%] left-1/2 z-[5] -translate-x-1/2 font-hand text-[clamp(0.8rem,6cqi,1.15rem)] leading-none whitespace-nowrap text-foreground/60"
       >
         To: future me
       </span>
@@ -61,7 +61,7 @@ export function Envelope({ status, mood, isOpen = false, className, children }: 
       {!flapOpen && (
         <span
           aria-hidden
-          className="absolute top-[56%] left-1/2 z-20 flex aspect-square w-[clamp(2rem,12cqi,3rem)] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary-hover font-heading text-[clamp(0.85rem,5.5cqi,1.25rem)] leading-none text-primary-foreground shadow-md"
+          className="absolute top-[56%] left-1/2 z-20 flex aspect-square w-[clamp(2rem,12cqi,3rem)] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary-hover font-hand text-[clamp(0.85rem,5.5cqi,1.25rem)] leading-none text-primary-foreground shadow-md"
         >
           ♥
         </span>

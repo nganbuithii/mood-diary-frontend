@@ -10,7 +10,7 @@ import { Field, FieldDescription, FieldError, FieldGroup } from "@/components/ui
 import { TextField } from "@/components/ui/form-field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { PasswordField } from "@/components/auth/password-input";
-import { RetroWindow } from "@/components/mood-diary/retro-window";
+import { AuthCard } from "@/components/auth/auth-card";
 import { useRegister } from "@/features/auth/hooks/use-register";
 import {
   registerSchema,
@@ -61,7 +61,11 @@ export function RegisterForm() {
   });
 
   return (
-    <RetroWindow title="Create Your Account" accent className="w-full">
+    <AuthCard
+      title="Create your account"
+      description="A quiet place for the days you want to remember."
+      className="max-w-none"
+    >
       <form onSubmit={onSubmit} noValidate>
         <FieldGroup>
           <TextField
@@ -123,6 +127,6 @@ export function RegisterForm() {
           </Field>
         </FieldGroup>
       </form>
-    </RetroWindow>
+    </AuthCard>
   );
 }

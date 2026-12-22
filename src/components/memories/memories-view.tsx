@@ -73,13 +73,9 @@ export function MemoriesView({ searchParams }: { searchParams: MemoriesSearchPar
   };
 
   return (
-    <PageShell glows={["bg-accent-blue/20", "bg-secondary/15"]}>
+    <PageShell>
       <PageHeader
-        title={
-          <>
-            <span aria-hidden>♡</span> {filters.favorite ? "Favorite memories" : "Memories"}
-          </>
-        }
+        title={filters.favorite ? "Favorite memories" : "Memories"}
         description={
           filters.favorite
             ? "The pages you never want to lose, all in one place."
@@ -105,10 +101,10 @@ export function MemoriesView({ searchParams }: { searchParams: MemoriesSearchPar
           {groups.map((group, groupIndex) => (
             <section key={group.key} aria-labelledby={`month-${group.key}`} className="flex flex-col gap-4">
               <div className="flex items-center gap-3">
-                <h2 id={`month-${group.key}`} className="shrink-0 font-heading text-lg text-foreground sm:text-xl">
-                  ୨୧ {group.label}
+                <h2 id={`month-${group.key}`} className="shrink-0 font-heading text-xl text-foreground sm:text-2xl">
+                  {group.label}
                 </h2>
-                <span aria-hidden className="h-px flex-1 border-t border-dashed border-border" />
+                <span aria-hidden className="h-px flex-1 bg-border/60" />
                 {/* The last month may continue on the next page, so its count isn't final yet. */}
                 {(groupIndex < groups.length - 1 || !hasNextPage) && (
                   <span className="shrink-0 text-xs text-muted-foreground">
@@ -130,7 +126,7 @@ export function MemoriesView({ searchParams }: { searchParams: MemoriesSearchPar
             isFetchNextPageError={isFetchNextPageError}
             fetchNextPage={fetchNextPage}
             errorText="Couldn't load more memories."
-            endText={<p className="text-sm text-muted-foreground">✿ That&apos;s every page so far ✿</p>}
+            endText={<p className="text-sm text-muted-foreground">That&apos;s every page so far.</p>}
           />
         </div>
       )}

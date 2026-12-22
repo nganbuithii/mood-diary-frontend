@@ -1,3 +1,4 @@
+import { Gift } from "lucide-react";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
@@ -25,7 +26,7 @@ export function FavoritesEmptyState({ filtered, onClearFilter }: FavoritesEmptyS
             Show all treasures
           </Button>
         ) : (
-          <Button className="rounded-full" render={<Link href="/memories">Find a memory to keep ♡</Link>} />
+          <Button className="rounded-full" render={<Link href="/memories">Find a memory to keep</Link>} />
         )
       }
     />
@@ -34,10 +35,8 @@ export function FavoritesEmptyState({ filtered, onClearFilter }: FavoritesEmptyS
 
 function GiftIllustration() {
   return (
-    <div aria-hidden className="relative mb-2 flex size-24 items-center justify-center rounded-3xl bg-primary/20">
-      <span className="text-5xl">🎁</span>
-      <span className="absolute -top-2 -right-3 rotate-12 font-heading text-2xl text-primary-hover">♡</span>
-      <span className="absolute -bottom-1 -left-3 -rotate-12 font-heading text-lg text-secondary">✦</span>
+    <div aria-hidden className="mb-2 flex size-24 items-center justify-center rounded-3xl bg-primary/20">
+      <Gift className="size-10 text-primary-hover" />
     </div>
   );
 }

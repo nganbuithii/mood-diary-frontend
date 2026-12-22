@@ -34,7 +34,7 @@ export function Navbar() {
   const isFavoritesPage = pathname === "/favorites";
 
   return (
-    <header className="sticky top-0 z-20 border-b-[1.5px] border-dashed border-primary/50 bg-surface/90 backdrop-blur supports-[backdrop-filter]:bg-surface/75">
+    <header className="sticky top-0 z-20 border-b border-border/60 bg-surface/90 backdrop-blur supports-[backdrop-filter]:bg-surface/75">
       <div className="border-b border-border/30">
         <div className="mx-auto flex h-9 w-full max-w-6xl items-center gap-4 px-4 text-xs sm:px-6 lg:px-10">
           <time dateTime={formatDateKey(today)} className="hidden font-semibold text-muted-foreground sm:inline">
@@ -171,9 +171,9 @@ function NavTabs({ className }: { className?: string }) {
             href={href}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "rounded-sm px-1 font-heading text-xl leading-none whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:text-[1.35rem]",
+              "rounded-sm px-1 text-[0.95rem] leading-none font-semibold whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
               isActive
-                ? "bg-[linear-gradient(to_bottom,transparent_58%,color-mix(in_oklab,var(--color-primary)_55%,transparent)_58%_92%,transparent_92%)] text-foreground"
+                ? "text-foreground underline decoration-primary-hover decoration-2 underline-offset-8"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >

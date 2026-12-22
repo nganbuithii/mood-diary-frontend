@@ -17,8 +17,8 @@ export function CalendarHeader({
 }: CalendarHeaderProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h1 className="font-heading text-2xl text-foreground sm:text-3xl">
-        <span aria-hidden>♡</span> {label}
+      <h1 className="font-heading text-3xl text-foreground sm:text-4xl">
+        {label}
       </h1>
 
       <div className="flex items-center gap-1.5">

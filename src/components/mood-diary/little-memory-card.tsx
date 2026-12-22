@@ -8,6 +8,7 @@ import { formatDate, formatDateKey, parseDateKey } from "@/lib/date";
 import type { LittleMemoryDto } from "@/features/diary/types/little-memory.types";
 import { useDailyMemory } from "@/features/diary/hooks/use-daily-memory";
 import { useToday } from "@/lib/hooks/use-today";
+import { RemoteImage } from "@/components/ui/remote-image";
 
 export function LittleMemoryCard() {
   const today = useToday();
@@ -35,8 +36,8 @@ function LittleMemoryContent({ memory }: LittleMemoryContentProps) {
       />
 
       <div className="flex items-center justify-between gap-2 px-1 pt-1">
-        <h2 className="font-heading text-lg text-foreground">
-          <span aria-hidden>💌</span> A little memory
+        <h2 className="font-heading text-xl text-foreground">
+          A little memory
         </h2>
         <span className="shrink-0 rounded-full bg-accent-blue/25 px-2 py-0.5 text-[0.7rem] text-muted-foreground">
           {memory.relativeLabel}
@@ -45,15 +46,17 @@ function LittleMemoryContent({ memory }: LittleMemoryContentProps) {
 
       <div
         className={cn(
-          "flex aspect-4/3 items-center justify-center overflow-hidden rounded-sm",
+          "relative flex aspect-4/3 items-center justify-center overflow-hidden rounded-sm",
           !memory.photoUrl && meta.bgClassMuted,
         )}
       >
         {memory.photoUrl ? (
-          <img
+          <RemoteImage
             src={memory.photoUrl}
             alt={`Photo from ${formattedDate}`}
-            className="size-full object-cover"
+            fill
+            sizes="(min-width: 1024px) 400px, 100vw"
+            className="object-cover"
           />
         ) : (
           <MoodAvatar mood={meta.value} className="size-20 p-1 shadow-sm" />
@@ -62,7 +65,7 @@ function LittleMemoryContent({ memory }: LittleMemoryContentProps) {
 
       <div className="flex flex-col gap-1.5 px-1">
         <div className="flex items-center justify-between gap-2">
-          <span className="flex min-w-0 items-center gap-1.5 font-heading text-base text-foreground">
+          <span className="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-foreground">
             {memory.photoUrl && (
               <MoodAvatar mood={meta.value} className="size-5" />
             )}
@@ -84,7 +87,7 @@ function LittleMemoryContent({ memory }: LittleMemoryContentProps) {
         className="mx-1 rounded-full"
         render={
           <Link href={`/diary?date=${memory.entryDate}`}>
-            View memory <span aria-hidden>♡</span>
+            View memory
           </Link>
         }
       />

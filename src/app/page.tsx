@@ -43,8 +43,7 @@ export default function LandingPage() {
               </span>
 
               <h1 className="font-heading text-4xl text-foreground sm:text-5xl">
-                A cozy little home for your everyday feelings{" "}
-                <span aria-hidden>♡</span>
+                A cozy little home for your everyday feelings
               </h1>
               <p className="max-w-md text-base text-muted-foreground sm:text-lg">
                 Check in with how you feel, save the small moments, and look
@@ -126,15 +125,15 @@ export default function LandingPage() {
               {STEPS.map(({ icon: Icon, title, description }, index) => (
                 <div
                   key={title}
-                  className="relative flex flex-col items-center gap-2 rounded-xl border border-dashed border-border bg-surface/60 px-5 py-6 text-center"
+                  className="relative flex flex-col items-center gap-2 rounded-xl border border-border/70 bg-surface px-5 py-6 text-center"
                 >
-                  <span className="absolute -top-3 -left-3 flex size-7 items-center justify-center rounded-full bg-primary font-heading text-sm text-primary-foreground shadow-sm">
+                  <span className="absolute -top-3 -left-3 flex size-7 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground shadow-sm">
                     {index + 1}
                   </span>
                   <span className="flex size-11 items-center justify-center rounded-full bg-primary/15 text-primary-hover">
                     <Icon className="size-5" />
                   </span>
-                  <h3 className="font-heading text-lg text-foreground">
+                  <h3 className="font-heading text-xl text-foreground">
                     {title}
                   </h3>
                   <p className="text-sm text-muted-foreground">

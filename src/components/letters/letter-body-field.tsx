@@ -75,7 +75,7 @@ export const LetterBodyField = forwardRef<LetterBodyFieldHandle, LetterBodyField
       >
         <span aria-hidden className="absolute -top-2 left-10 h-4 w-14 -rotate-3 rounded-[2px] bg-accent-green/60" />
         <span aria-hidden className="absolute -top-2 right-10 h-4 w-14 rotate-2 rounded-[2px] bg-secondary/50" />
-        <FieldLabel htmlFor="letter-body" className="font-heading text-2xl text-foreground">
+        <FieldLabel htmlFor="letter-body" className="font-hand text-3xl text-foreground">
           Dear future me,
         </FieldLabel>
         <Textarea
@@ -88,10 +88,10 @@ export const LetterBodyField = forwardRef<LetterBodyFieldHandle, LetterBodyField
           aria-describedby="letter-count"
           placeholder="How are you, really? Today I…"
           onChange={(event) => onChange(event.target.value)}
-          className={`min-h-96 resize-y rounded-none border-0 bg-transparent px-0 py-0 font-heading text-lg leading-8 shadow-none focus-visible:ring-0 md:text-lg dark:bg-transparent ${RULED_LINES}`}
+          className={`min-h-96 resize-y rounded-none border-0 bg-transparent px-0 py-0 text-base leading-8 shadow-none focus-visible:ring-0 md:text-base dark:bg-transparent ${RULED_LINES}`}
         />
         <div className="flex items-center justify-between gap-3">
-          <span aria-hidden className="font-heading text-base text-muted-foreground">
+          <span aria-hidden className="font-hand text-xl text-muted-foreground">
             With love, me ♡
           </span>
           <FieldDescription

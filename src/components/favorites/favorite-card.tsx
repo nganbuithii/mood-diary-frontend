@@ -10,6 +10,7 @@ import { MOOD_META } from "@/components/mood-diary/mood.constants";
 import { SongPreviewButton } from "@/components/songs/song-preview-button";
 import { formatDate, parseDateKey } from "@/lib/date";
 import type { DiaryEntryDto } from "@/features/diary/types/diary-entry.types";
+import { RemoteImage } from "@/components/ui/remote-image";
 
 interface FavoriteCardProps {
   entry: DiaryEntryDto;
@@ -48,10 +49,12 @@ export function FavoriteCard({ entry, featured = false }: FavoriteCardProps) {
       >
         {photoUrl ? (
           <>
-            <img
+            <RemoteImage
               src={photoUrl}
               alt=""
-              className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              fill
+              sizes={featured ? "(min-width: 640px) 66vw, 100vw" : "(min-width: 640px) 33vw, 50vw"}
+              className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
 
             <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/70 via-black/15 to-transparent" />
@@ -59,14 +62,13 @@ export function FavoriteCard({ entry, featured = false }: FavoriteCardProps) {
           </>
         ) : (
           <>
-            <Doodles />
             <Caption entry={entry} date={featured ? longDate : shortDate} featured={featured} />
           </>
         )}
 
         {featured && (
-          <span className="absolute top-3 left-3 rotate-[-4deg] rounded-full bg-surface/90 px-3 py-1 font-heading text-sm text-foreground shadow-sm">
-            ✦ latest treasure
+          <span className="absolute top-3 left-3 rounded-full bg-surface/90 px-3 py-1 text-xs font-semibold text-foreground shadow-sm">
+            Latest treasure
           </span>
         )}
       </Link>
@@ -115,7 +117,7 @@ function Caption({
           )}
         />
         <div className="flex min-w-0 flex-col leading-tight">
-          <span className={cn("font-heading", featured ? "text-lg sm:text-xl" : "text-base")}>{meta.label}</span>
+          <span className={cn("font-semibold", featured ? "text-base sm:text-lg" : "text-sm")}>{meta.label}</span>
           <span className={cn("truncate text-xs", onPhoto ? "text-white/85" : "text-muted-foreground")}>
             {date}
           </span>
@@ -125,7 +127,7 @@ function Caption({
       {entry.note && (
         <p
           className={cn(
-            "font-heading leading-snug",
+            "leading-snug",
             featured ? "line-clamp-3 text-base sm:text-lg" : "line-clamp-2 text-sm",
             onPhoto ? "text-white/95" : "text-foreground/80",
           )}
@@ -148,16 +150,6 @@ function Caption({
         </span>
       )}
     </div>
-  );
-}
-
-function Doodles() {
-  return (
-    <span aria-hidden className="pointer-events-none absolute inset-0 font-heading text-foreground/15">
-      <span className="absolute top-3 left-4 rotate-12 text-2xl">♡</span>
-      <span className="absolute top-8 left-12 text-sm">✦</span>
-      <span className="absolute right-12 bottom-14 -rotate-12 text-lg">✿</span>
-    </span>
   );
 }
 

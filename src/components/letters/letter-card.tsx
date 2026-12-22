@@ -53,7 +53,7 @@ export function LetterCard({ letter, isNew = false }: { letter: LetterSummaryDto
 
         <CardContent className="flex flex-col gap-1.5 px-1">
           <div className="flex items-center justify-between gap-2">
-            <span className={cn("font-heading text-base", isReady ? "text-primary-hover" : "text-foreground")}>
+            <span className={cn("text-sm font-semibold", isReady ? "text-primary-hover" : "text-foreground")}>
               {caption}
             </span>
 
@@ -94,7 +94,7 @@ export function NewLetterTile() {
         <span className="flex size-14 items-center justify-center rounded-full bg-primary/20 text-primary-hover transition-transform group-hover:rotate-90 motion-reduce:group-hover:rotate-0">
           <Plus aria-hidden className="size-6" />
         </span>
-        <span className="font-heading text-lg text-foreground">Write a new letter</span>
+        <span className="font-heading text-xl text-foreground">Write a new letter</span>
         <span className="max-w-[16rem] text-xs text-muted-foreground">
           A few words today can mean so much to the you of tomorrow.
         </span>

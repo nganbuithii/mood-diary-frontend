@@ -13,7 +13,7 @@ export default function NotFound() {
     <main className="flex min-h-svh w-full items-center justify-center px-6 py-10">
       <EmptyState
         className="w-full max-w-md"
-        title="This page wandered off ♡"
+        title="This page wandered off"
         description="The link may be old or mistyped. Let's get you back to your diary."
         action={<Button className="rounded-full" render={<Link href="/home">Back to my diary</Link>} />}
       />

@@ -1,5 +1,6 @@
 "use client";
 
+import { Mail } from "lucide-react";
 import Link from "next/link";
 import { cn } from "cn";
 
@@ -23,10 +24,10 @@ export function LetterboxCard() {
       ? {
           href: ready.length === 1 ? `/letters/${ready[0].id}` : "/letters",
           title: ready.length === 1 ? "A letter from your past self is here" : `${ready.length} letters are waiting for you`,
-          subtitle: "Open it whenever you're ready ♡",
+          subtitle: "Open it whenever you're ready.",
         }
       : nextSealed
-        ? { href: "/letters", title: "A letter is on its way", subtitle: `${opensInLabel(nextSealed.deliverAt, today)} ✦` }
+        ? { href: "/letters", title: "A letter is on its way", subtitle: opensInLabel(nextSealed.deliverAt, today) }
         : { href: "/letters/new", title: "Write to future you", subtitle: "Seal it today, open it on the day you choose." };
 
   return (
@@ -39,9 +40,9 @@ export function LetterboxCard() {
       >
         <span
           aria-hidden
-          className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary/20 text-2xl transition-transform group-hover:-rotate-6"
+          className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary/20 text-primary-hover"
         >
-          💌
+          <Mail className="size-5" />
         </span>
         <span className="flex min-w-0 flex-col">
           <CardTitle className="font-normal text-foreground">{title}</CardTitle>

@@ -93,7 +93,7 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("font-heading text-lg text-foreground", className)}
+      className={cn("font-heading text-2xl text-foreground", className)}
       {...props}
     />
   )

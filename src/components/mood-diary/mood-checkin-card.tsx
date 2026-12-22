@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ErrorState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
-import { RetroWindow } from "@/components/mood-diary/retro-window";
+import { Card } from "@/components/ui/card";
 import { MoodAvatar } from "@/components/mood-diary/mood-avatar";
 import { SongArtwork } from "@/components/songs/song-artwork";
 import { DiaryEntryFields, useDiaryEntryForm } from "@/components/mood-diary/diary-entry-fields";
@@ -19,6 +19,7 @@ import { useUpsertDiaryEntry } from "@/features/diary/hooks/use-upsert-diary-ent
 import { getErrorMessage } from "@/lib/api/http-error";
 import { useToday } from "@/lib/hooks/use-today";
 import { pluralize } from "@/lib/utils";
+import { RemoteImage } from "@/components/ui/remote-image";
 
 export function MoodCheckinCard() {
   const today = useToday();
@@ -31,17 +32,13 @@ export function MoodCheckinCard() {
   const formattedDate = formatDate(today, "longDate");
 
   return (
-    <RetroWindow title="Dear Diary" accent className="w-full">
+    <Card className="w-full gap-0 rounded-2xl px-6 py-8 sm:px-10">
       <div className="flex flex-col items-center gap-6 text-center">
         <div className="flex flex-col items-center gap-1.5">
-          <span className="text-xs tracking-[0.2em] text-muted-foreground uppercase">
-            ୨୧ {formattedDate} ୨୧
-          </span>
-          <h1 className="font-heading text-2xl text-foreground sm:text-3xl">
+          <span className="text-sm text-muted-foreground">{formattedDate}</span>
+          <h1 className="font-heading text-3xl text-foreground sm:text-4xl">
             {isViewing ? (
-              <>
-                Today&apos;s diary <span aria-hidden>♡</span>
-              </>
+              "Today's diary"
             ) : (
               "Dear diary,"
             )}
@@ -72,7 +69,7 @@ export function MoodCheckinCard() {
           />
         )}
       </div>
-    </RetroWindow>
+    </Card>
   );
 }
 
@@ -88,22 +85,18 @@ function TodayEntryView({ entry, onEdit }: TodayEntryViewProps) {
   return (
     <div className="flex w-full flex-col items-center gap-5">
       <div className="flex flex-col items-center gap-2">
-        <MoodAvatar mood={meta.value} className="size-24 -rotate-3 p-1.5 shadow-sm sm:size-28" />
-        <span className="font-heading text-xl text-foreground">{meta.label}</span>
+        <MoodAvatar mood={meta.value} className="size-24 p-1.5 shadow-sm sm:size-28" />
+        <span className="font-heading text-2xl text-foreground">{meta.label}</span>
       </div>
 
-      <div className="relative w-full rotate-[0.5deg] rounded-md border border-dashed border-border bg-surface px-5 pt-6 pb-5 text-left shadow-sm">
-        <span
-          aria-hidden
-          className="absolute -top-1.5 left-1/2 h-3 w-14 -translate-x-1/2 -rotate-2 rounded-[2px] bg-secondary/50"
-        />
+      <div className="w-full rounded-xl bg-muted/40 px-5 py-5 text-left">
         {entry.note ? (
           <p className="text-sm leading-relaxed whitespace-pre-line text-foreground/90 sm:text-base">
             {entry.note}
           </p>
         ) : (
           <p className="text-center text-sm text-muted-foreground italic">
-            No words today — just a feeling <span aria-hidden>♡</span>
+            No words today, just a feeling.
           </p>
         )}
       </div>
@@ -114,10 +107,12 @@ function TodayEntryView({ entry, onEdit }: TodayEntryViewProps) {
             <span className="flex items-center gap-1.5 rounded-full bg-muted/60 py-1 pr-3 pl-1">
               <span className="flex -space-x-2">
                 {entry.photoUrls.map((url) => (
-                  <img
+                  <RemoteImage
                     key={url}
                     src={url}
                     alt=""
+                    width={24}
+                    height={24}
                     className="size-6 rounded-full border-2 border-surface object-cover"
                   />
                 ))}
@@ -140,12 +135,12 @@ function TodayEntryView({ entry, onEdit }: TodayEntryViewProps) {
       )}
 
       <p className="text-xs text-muted-foreground">
-        <span aria-hidden>♡</span> Your day is safely tucked away <span aria-hidden>♡</span>
+        Your day is safely tucked away ♡
       </p>
 
       <div className="flex flex-wrap items-center justify-center gap-2">
         <Button type="button" variant="outline" size="lg" className="rounded-full px-6" onClick={onEdit}>
-          Edit <span aria-hidden>♡</span>
+          Edit
         </Button>
         <Button
           size="lg"
@@ -199,11 +194,11 @@ function CheckinForm({ date, existingEntry, onSaved, onCancel }: CheckinFormProp
         noteId="note"
         noteLabel={
           <>
-            What&apos;s on your mind today? <span aria-hidden>♡</span>
+            What&apos;s on your mind today?
           </>
         }
         notePlaceholder="Tell me about your day..."
-        noteLabelClassName="font-heading text-base"
+        noteLabelClassName="text-sm font-semibold"
         collapsibleExtras
       />
 
@@ -218,7 +213,7 @@ function CheckinForm({ date, existingEntry, onSaved, onCancel }: CheckinFormProp
             <Spinner size="sm" className="border-primary-foreground border-t-transparent" />
           ) : (
             <>
-              {existingEntry ? "Update my day" : "Save my day"} <span aria-hidden>♡</span>
+              {existingEntry ? "Update my day" : "Save my day"}
             </>
           )}
         </Button>

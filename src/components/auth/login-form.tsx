@@ -10,7 +10,7 @@ import { Field, FieldDescription, FieldError, FieldGroup } from "@/components/ui
 import { TextField } from "@/components/ui/form-field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { PasswordField } from "@/components/auth/password-input";
-import { RetroWindow } from "@/components/mood-diary/retro-window";
+import { AuthCard } from "@/components/auth/auth-card";
 import { useLogin } from "@/features/auth/hooks/use-login";
 import {
   loginSchema,
@@ -50,7 +50,7 @@ export function LoginForm({ returnTo }: { returnTo?: string }) {
   });
 
   return (
-    <RetroWindow title="Welcome Back" accent className="w-full">
+    <AuthCard title="Welcome back" description="Log in to keep writing your story." className="max-w-none">
       <form onSubmit={onSubmit} noValidate>
         <FieldGroup>
           <TextField
@@ -96,6 +96,6 @@ export function LoginForm({ returnTo }: { returnTo?: string }) {
           </Field>
         </FieldGroup>
       </form>
-    </RetroWindow>
+    </AuthCard>
   );
 }

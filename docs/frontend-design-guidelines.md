@@ -204,61 +204,20 @@ If shadcn/ui is already configured, map these values into the existing shadcn se
 
 ## 7. Typography
 
-Use two font families only.
+Three families, each with one job. All load through `next/font/google` with the `vietnamese` subset, because users write in Vietnamese.
 
-### Decorative / Heading Font — Patrick Hand
+| Token | Font | Use for |
+|---|---|---|
+| `font-heading` | Cormorant Garamond (600 by default) | Logo, page titles, section titles, dialog titles, large numbers |
+| `font-sans` (default) | Manrope | Everything else: body, buttons, inputs, navigation, labels, badges, card titles, calendar dates |
+| `font-hand` | Dancing Script | Small "handwritten" touches only: letter greeting and sign-off, envelope address, polaroid captions |
 
-Use for:
+### Rules
 
-- App logo
-- Major page titles
-- Journal headings
-- Dates where appropriate
-- Small decorative labels
-
-Examples:
-
-- Mood Diary ♡
-- How are you feeling today?
-- September
-- My little journal
-
-### UI / Body Font — Nunito
-
-Use for:
-
-- Buttons
-- Inputs
-- Forms
-- Navigation
-- Body text
-- Error messages
-- Tables
-- Dialogs
-- Normal UI labels
-
-### Rule
-
-Do NOT use the handwritten font for long paragraphs, forms, or important functional UI.
-
-The handwritten font is decorative, not the primary application font.
-
-Recommended hierarchy:
-
-| Element | Font |
-|---|---|
-| Logo | Patrick Hand |
-| Page title | Patrick Hand |
-| Decorative heading | Patrick Hand |
-| Body | Nunito |
-| Button | Nunito |
-| Input | Nunito |
-| Navigation | Nunito |
-| Validation | Nunito |
-
-Load fonts through `next/font/google` when possible.
-
----
+- Cormorant gets thin and small below about `text-xl`. Use it at `text-xl` and up; a smaller title uses Manrope `font-semibold`.
+- Navigation, dates in the calendar, chips, badges and numbers inside small UI stay in Manrope.
+- Dancing Script is never used for paragraphs, forms or functional UI. Long text written by the user (diary notes, letter body) is Manrope.
+- At most one `font-hand` element per card or screen section.
 
 ## 8. Component Style
 
@@ -278,9 +237,7 @@ Prefer:
 - Moderate rounded corners
 - Slight visual imperfections where appropriate
 
-Some decorative cards may use a very small rotation: `-1deg`, `0deg`, `+1deg`.
-
-Do NOT randomly rotate functional UI such as forms, dialogs, or navigation.
+Only object cards (polaroids, letters) may use a small rotation: `-1deg`, `0deg`, `+1deg`. See section 12.
 
 ---
 
@@ -296,7 +253,7 @@ Concept:
 │    🌷 ☁️    │
 │             │
 ├─────────────┤
-│ HAPPY ♡     │
+│ Happy       │
 │ Sep 14      │
 ╰─────────────╯
 ```
@@ -349,7 +306,7 @@ Use:
 - Paper-white background
 - Warm border
 - Soft focus ring
-- Nunito for entered text
+- Manrope for entered text
 - Clear validation states
 
 Textarea is especially important for mood notes.
@@ -362,24 +319,20 @@ Login and registration forms should remain clean and easy to scan.
 
 ## 12. Decorative Elements
 
-Allowed decorative elements:
+Decoration lives on **objects**, never on **interface chrome**.
 
-- ♡ hearts
-- ✦ small stars
-- Flowers
-- Leaves
-- Bows
-- Clouds
-- Moon
-- Tape
-- Stickers
-- Small hand-drawn arrows
+| Objects (may be decorated) | Chrome (stays clean) |
+|---|---|
+| Polaroids, envelopes, letters, the sealed-letter stamp | Headers, page and section titles, buttons, labels, chips, badges, cards, dialogs, forms, page backgrounds |
 
-Use them sparingly.
+On objects, use the motifs that already exist: a strip of washi tape, a tilt of at most `±1deg` (envelopes and letters may tilt more while being handled), the wax-seal heart, handwritten captions in `font-hand`.
 
-Decoration should support the scrapbook identity, not become the main content.
+On chrome:
 
-Prefer CSS/SVG assets over large raster images when practical.
+- No ♡ in titles, buttons or labels. ♡ belongs in toasts, letter sign-offs and at most one line of copy per screen.
+- No emoji. Use Lucide icons for anything that acts as an icon.
+- No rotation, washi tape, floating glyphs (✦ ✿ ୨୧), blurred glow blobs or background images.
+- Dashed borders only mean "empty slot" or "add something here" (photo picker, new letter tile, empty states, upcoming days). Structural lines are solid.
 
 ---
 
@@ -403,20 +356,20 @@ Example dashboard:
 
 ```
 ┌─────────────────────────────────────────┐
-│             Mood Diary ♡                │
+│             Mood Diary                  │
 │          Sunday, September 14           │
 │                                         │
 │      How are you feeling today?         │
 │                                         │
 │    😭     😔     😐     😊     🥰      │
 │                                         │
-│    ┌────── A little note ♡ ────────┐   │
+│    ┌────── A little note ──────────┐   │
 │    │                               │   │
 │    │ Tell me about your day...     │   │
 │    │                               │   │
 │    └───────────────────────────────┘   │
 │                                         │
-│             Save my day ♡               │
+│             Save my day                 │
 │                                         │
 │    Recent memories                      │
 │                                         │
@@ -542,8 +495,8 @@ When implementing Mood Diary UI:
 - Reuse existing components where appropriate.
 - Use global semantic design tokens.
 - Do not hardcode palette colors repeatedly.
-- Use Patrick Hand only for decorative typography.
-- Use Nunito for functional UI.
+- Use Cormorant Garamond for titles at `text-xl` and up, Dancing Script only for small handwritten touches.
+- Use Manrope for functional UI.
 - Keep shadcn components accessible.
 - Customize shadcn instead of introducing unnecessary UI libraries.
 - Keep components responsive.
@@ -564,7 +517,7 @@ When implementing Mood Diary UI:
 | Primary color | `#EFA6B5` — Dusty Pink |
 | Background | `#FFF9F0` — Warm Cream |
 | Primary text | `#38302E` — Soft Black |
-| Fonts | Patrick Hand → decorative/headings · Nunito → body/UI |
+| Fonts | Cormorant Garamond → headings · Manrope → body/UI · Dancing Script → handwritten touches |
 | Component foundation | shadcn/ui + Tailwind CSS |
 | Visual keywords | warm, handmade, cozy, personal, soft, journal, scrapbook, stationery, polaroid |
 

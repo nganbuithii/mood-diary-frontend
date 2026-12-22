@@ -24,7 +24,7 @@ export function MonthSummary({ month, today }: MonthSummaryProps) {
       aria-labelledby="month-summary-title"
       className="flex flex-col gap-4 rounded-3xl bg-surface/90 p-5 shadow-sm ring-1 ring-foreground/5"
     >
-      <h2 id="month-summary-title" className="font-heading text-xl text-foreground">
+      <h2 id="month-summary-title" className="font-heading text-2xl text-foreground">
         {monthName} at a glance
       </h2>
 
@@ -82,7 +82,7 @@ export function MonthSummary({ month, today }: MonthSummaryProps) {
           </dl>
 
           <div className="flex flex-col gap-2">
-            <h3 className="font-heading text-base text-muted-foreground">Mood mix</h3>
+            <h3 className="text-sm font-semibold text-muted-foreground">Mood mix</h3>
             <MoodBreakdown stats={stats} monthLabel={monthName} />
           </div>
         </>
@@ -93,9 +93,9 @@ export function MonthSummary({ month, today }: MonthSummaryProps) {
 
 function Stat({ label, value, note }: { label: string; value: React.ReactNode; note: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-0.5 border-t border-dashed border-border/60 pt-3 first:border-t-0 first:pt-0 sm:border-t-0 sm:pt-0 lg:border-t lg:pt-3 lg:first:border-t-0 lg:first:pt-0">
-      <dt className="font-heading text-sm text-muted-foreground">{label}</dt>
-      <dd className="font-heading text-2xl text-foreground tabular-nums">{value}</dd>
+    <div className="flex flex-col gap-0.5 border-t border-border/50 pt-3 first:border-t-0 first:pt-0 sm:border-t-0 sm:pt-0 lg:border-t lg:pt-3 lg:first:border-t-0 lg:first:pt-0">
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd className="font-heading text-3xl text-foreground tabular-nums">{value}</dd>
       <dd className="text-xs text-muted-foreground">{note}</dd>
     </div>
   );

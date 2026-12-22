@@ -40,7 +40,7 @@ export function MemoriesEmptyState({ filters, onClearFilters }: MemoriesEmptySta
       illustration={<Emoji>📔</Emoji>}
       title="Your scrapbook is still empty"
       description="Write about your day and it'll show up here as a little polaroid."
-      action={<Button className="rounded-full" render={<Link href="/home">Write today&apos;s page ♡</Link>} />}
+      action={<Button className="rounded-full" render={<Link href="/home">Write today&apos;s page</Link>} />}
     />
   );
 }

@@ -19,12 +19,11 @@ export function HomeView() {
   const greeting = getGreeting(new Date().getHours());
 
   return (
-    <PageShell glows={["bg-accent-blue/20", "bg-secondary/15"]} className="gap-10 py-10">
+    <PageShell className="gap-10 py-10">
       <section className="flex flex-col items-center gap-2 text-center">
-        <h1 className="font-heading text-3xl text-foreground sm:text-4xl">
+        <h1 className="font-heading text-4xl text-foreground sm:text-5xl">
           {greeting}
-          {currentUser ? `, ${currentUser.displayName}` : ""}{" "}
-          <span aria-hidden>♡</span>
+          {currentUser ? `, ${currentUser.displayName}` : ""}
         </h1>
         <p className="text-sm text-muted-foreground sm:text-base">
           Every feeling deserves a little space.

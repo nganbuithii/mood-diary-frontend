@@ -22,7 +22,7 @@ export function ServerWakeUpGate({ children }: { children: ReactNode }) {
     return (
       <div className="flex min-h-svh w-full flex-col items-center justify-center gap-4 px-6 text-center">
         <span className="font-heading text-2xl text-foreground">
-          ♡ Couldn&apos;t reach your diary
+          Couldn&apos;t reach your diary
         </span>
         <p className="max-w-sm text-sm text-muted-foreground">
           The server didn&apos;t wake up in time. Please try again.
@@ -38,7 +38,7 @@ export function ServerWakeUpGate({ children }: { children: ReactNode }) {
     <div className="flex min-h-svh w-full flex-col items-center justify-center gap-4 px-6 text-center">
       <Spinner size="lg" />
       <span className="font-heading text-2xl text-foreground">
-        ♡ Waking up your diary...
+        Waking up your diary...
       </span>
       <p className="max-w-sm text-sm text-muted-foreground">
         This may take up to a minute.

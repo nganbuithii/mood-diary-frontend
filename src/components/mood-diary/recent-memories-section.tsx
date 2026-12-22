@@ -13,8 +13,8 @@ const RECENT_LIMIT = 4;
 type FeedTab = "mine" | "friends";
 
 const TABS: { id: FeedTab; label: string }[] = [
-  { id: "mine", label: "♡ My little world" },
-  { id: "friends", label: "୨୧ Friends' moments" },
+  { id: "mine", label: "My little world" },
+  { id: "friends", label: "Friends' moments" },
 ];
 
 export function RecentMemoriesSection() {
@@ -24,8 +24,8 @@ export function RecentMemoriesSection() {
     <section className="flex flex-col gap-5">
       <div className="flex items-center gap-3">
         <span aria-hidden className="h-px flex-1 bg-border" />
-        <h2 className="shrink-0 font-heading text-lg text-foreground sm:text-xl">
-          <span aria-hidden>♡</span> Recent memories <span aria-hidden>♡</span>
+        <h2 className="shrink-0 font-heading text-xl text-foreground sm:text-2xl">
+          Recent memories
         </h2>
         <span aria-hidden className="h-px flex-1 bg-border" />
       </div>
@@ -62,7 +62,6 @@ export function RecentMemoriesSection() {
       ) : (
         <EmptyState
           className="py-10"
-          illustration={<span aria-hidden className="text-2xl">✿</span>}
           title="Friends' moments are coming soon"
           description="Once you add friends, their little diary pages will show up here."
         />

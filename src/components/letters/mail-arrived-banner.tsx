@@ -29,7 +29,7 @@ export function MailArrivedBanner({ letters }: { letters: LetterSummaryDto[] }) 
 
         <div className="flex flex-col items-center gap-2 text-center sm:items-start sm:text-left">
           <h2 id="mail-arrived" className="font-heading text-2xl text-foreground sm:text-3xl">
-            You&apos;ve got mail! 💌
+            You&apos;ve got mail
           </h2>
           <p className="text-sm text-foreground/75">
             {letters.length === 1
@@ -37,7 +37,7 @@ export function MailArrivedBanner({ letters }: { letters: LetterSummaryDto[] }) 
               : `${letters.length} letters from your past self have arrived.`}
           </p>
           <div className="mt-2 flex flex-wrap justify-center gap-2 sm:justify-start">
-            <Button size="lg" className="rounded-full" render={<Link href={`/letters/${first.id}`}>Open it now ♡</Link>} />
+            <Button size="lg" className="rounded-full" render={<Link href={`/letters/${first.id}`}>Open it now</Link>} />
             {rest.map((letter, index) => (
               <Button
                 key={letter.id}

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { Mail } from "lucide-react";
+import { Mail, MailCheck } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldError, FieldGroup } from "@/components/ui/field";
@@ -46,13 +46,8 @@ export function ForgotPasswordForm() {
   if (forgotPasswordMutation.isSuccess) {
     return (
       <AuthResultPanel
-        windowTitle="Check Your Inbox"
-        emoji="💌"
-        title={
-          <>
-            Check your inbox <span aria-hidden>♡</span>
-          </>
-        }
+        icon={<MailCheck />}
+        title="Check your inbox"
         description={
           <>
             If an account exists for{" "}
@@ -77,7 +72,6 @@ export function ForgotPasswordForm() {
 
   return (
     <AuthCard
-      windowTitle="Forgot Password"
       title="Forgot your password?"
       description="Enter your email and we'll send you a link to reset it."
     >

@@ -63,20 +63,20 @@ export function MoodStreakCard() {
     <Card className="rounded-lg px-5">
       <div className="flex flex-col gap-1">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 className="flex items-center gap-1.5 font-heading text-xl text-foreground">
+          <h2 className="flex items-center gap-1.5 font-heading text-2xl text-foreground">
             <span aria-hidden>{hasStreak ? "🔥" : "🌱"}</span>
             {hasStreak ? `${current}-day streak` : "Start your streak today"}
           </h2>
           {longest > 0 && (
             <span className="text-xs text-muted-foreground">
-              Longest: {pluralize(longest, "day")} <span aria-hidden>♡</span>
+              Longest: {pluralize(longest, "day")}
             </span>
           )}
         </div>
         
         {hasStreak && !writtenToday && (
           <p className="text-xs text-muted-foreground">
-            Write today to keep it going <span aria-hidden>♡</span>
+            Write today to keep it going
           </p>
         )}
       </div>

@@ -59,7 +59,7 @@ export function FavoritesView() {
   const stats = data && !mood ? getStats(entries, hasNextPage) : undefined;
 
   return (
-    <PageShell glows={[]}>
+    <PageShell>
       <FavoritesHero stats={stats} />
 
       <VibeFilter value={mood} onChange={setMood} />
@@ -89,7 +89,7 @@ export function FavoritesView() {
             isFetchNextPageError={isFetchNextPageError}
             fetchNextPage={fetchNextPage}
             errorText="Couldn't load more treasures."
-            endText={<p className="font-heading text-base text-muted-foreground">♡ ✦ that&apos;s the whole box ✦ ♡</p>}
+            endText={<p className="text-sm text-muted-foreground">That&apos;s the whole box.</p>}
           />
         </>
       )}
@@ -103,7 +103,7 @@ function VibeFilter({ value, onChange }: { value?: Mood; onChange: (mood?: Mood)
 
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-      <span className="font-heading text-lg text-foreground">Filter by vibe</span>
+      <span className="font-heading text-xl text-foreground">Filter by vibe</span>
       <div
         role="radiogroup"
         aria-label="Filter favorites by mood"
@@ -122,7 +122,7 @@ function VibeFilter({ value, onChange }: { value?: Mood; onChange: (mood?: Mood)
               : "bg-surface text-muted-foreground ring-1 ring-border/60 hover:text-foreground",
           )}
         >
-          All ♡
+          All
         </button>
         {MOOD_OPTIONS.map((option) => {
           const isSelected = value === option.value;

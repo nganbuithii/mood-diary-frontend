@@ -12,7 +12,7 @@ export function ErrorFallback({ error, reset }: { error: Error & { digest?: stri
 
   return (
     <div role="alert" className="flex min-h-[60svh] w-full flex-col items-center justify-center gap-4 px-6 text-center">
-      <span className="font-heading text-2xl text-foreground">♡ Oops, this page tripped over</span>
+      <span className="font-heading text-2xl text-foreground">Oops, this page tripped over</span>
       <p className="max-w-sm text-sm text-muted-foreground">
         Something went wrong while showing this page. Your diary is safe, so give it another try.
       </p>
