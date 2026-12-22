@@ -37,7 +37,7 @@ export function MoodCheckinCard() {
           <span className="text-xs tracking-[0.2em] text-muted-foreground uppercase">
             ୨୧ {formattedDate} ୨୧
           </span>
-          <h1 className="font-heading text-2xl text-foreground sm:text-3xl">
+          <h1 className="font-heading text-3xl text-foreground sm:text-4xl">
             {isViewing ? (
               <>
                 Today&apos;s diary <span aria-hidden>♡</span>
@@ -89,7 +89,7 @@ function TodayEntryView({ entry, onEdit }: TodayEntryViewProps) {
     <div className="flex w-full flex-col items-center gap-5">
       <div className="flex flex-col items-center gap-2">
         <MoodAvatar mood={meta.value} className="size-24 -rotate-3 p-1.5 shadow-sm sm:size-28" />
-        <span className="font-heading text-xl text-foreground">{meta.label}</span>
+        <span className="font-heading text-2xl text-foreground">{meta.label}</span>
       </div>
 
       <div className="relative w-full rotate-[0.5deg] rounded-md border border-dashed border-border bg-surface px-5 pt-6 pb-5 text-left shadow-sm">
@@ -203,7 +203,7 @@ function CheckinForm({ date, existingEntry, onSaved, onCancel }: CheckinFormProp
           </>
         }
         notePlaceholder="Tell me about your day..."
-        noteLabelClassName="font-heading text-base"
+        noteLabelClassName="text-sm font-semibold"
         collapsibleExtras
       />
 

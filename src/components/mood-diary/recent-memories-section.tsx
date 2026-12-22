@@ -24,7 +24,7 @@ export function RecentMemoriesSection() {
     <section className="flex flex-col gap-5">
       <div className="flex items-center gap-3">
         <span aria-hidden className="h-px flex-1 bg-border" />
-        <h2 className="shrink-0 font-heading text-lg text-foreground sm:text-xl">
+        <h2 className="shrink-0 font-heading text-xl text-foreground sm:text-2xl">
           <span aria-hidden>♡</span> Recent memories <span aria-hidden>♡</span>
         </h2>
         <span aria-hidden className="h-px flex-1 bg-border" />

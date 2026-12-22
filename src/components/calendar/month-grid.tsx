@@ -62,7 +62,7 @@ export function MonthGrid({
             >
               <span
                 className={cn(
-                  "flex size-7 shrink-0 items-center justify-center rounded-full font-heading text-base transition-colors",
+                  "flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-semibold tabular-nums transition-colors",
                   isToday
                     ? "bg-primary-hover text-primary-foreground shadow-sm"
                     : isSelectable

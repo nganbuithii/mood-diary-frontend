@@ -171,7 +171,7 @@ function NavTabs({ className }: { className?: string }) {
             href={href}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "rounded-sm px-1 font-heading text-xl leading-none whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:text-[1.35rem]",
+              "rounded-sm px-1 text-[0.95rem] leading-none font-semibold whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
               isActive
                 ? "bg-[linear-gradient(to_bottom,transparent_58%,color-mix(in_oklab,var(--color-primary)_55%,transparent)_58%_92%,transparent_92%)] text-foreground"
                 : "text-muted-foreground hover:text-foreground",

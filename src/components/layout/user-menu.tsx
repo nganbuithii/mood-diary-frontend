@@ -27,7 +27,7 @@ export function UserMenu() {
             aria-hidden
             className="absolute -top-1.5 left-1/2 z-10 h-2.5 w-6 -translate-x-1/2 -rotate-6 rounded-[1px] bg-secondary/70"
           />
-          <span className="flex size-8 items-center justify-center overflow-hidden rounded-[3px] bg-primary/25 font-heading text-lg text-foreground">
+          <span className="flex size-8 items-center justify-center overflow-hidden rounded-[3px] bg-primary/25 font-heading text-xl text-foreground">
             {currentUser?.avatarUrl ? (
               <img src={currentUser.avatarUrl} alt="" className="size-full object-cover" />
             ) : (
@@ -56,7 +56,7 @@ export function UserMenu() {
           >
             {currentUser && (
               <div className="flex flex-col px-2.5 pt-1.5 pb-2">
-                <span className="truncate font-heading text-lg leading-tight text-foreground">
+                <span className="truncate text-base leading-tight font-semibold text-foreground">
                   {currentUser.displayName}
                 </span>
                 <span className="truncate text-xs text-muted-foreground">{currentUser.email}</span>

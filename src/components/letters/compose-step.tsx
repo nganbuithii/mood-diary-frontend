@@ -18,7 +18,7 @@ export function ComposeStep({ number, title, hint, children }: ComposeStepProps)
       <CardHeader className="flex items-center gap-3 px-5 sm:px-6">
         <span
           aria-hidden
-          className="flex size-8 shrink-0 -rotate-6 items-center justify-center rounded-full bg-primary font-heading text-base text-primary-foreground shadow-sm"
+          className="flex size-8 shrink-0 -rotate-6 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground shadow-sm"
         >
           {number}
         </span>

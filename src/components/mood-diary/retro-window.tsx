@@ -20,7 +20,7 @@ export function RetroWindow({
   return (
     <Card className={cn("gap-0 rounded-lg p-0", className)}>
       <div className="flex items-center justify-between gap-3 border-b border-border bg-accent-blue/20 px-3 py-2">
-        <span className="flex items-center gap-1.5 font-heading text-base text-foreground">
+        <span className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
           <span aria-hidden>♡</span>
           {title}
         </span>

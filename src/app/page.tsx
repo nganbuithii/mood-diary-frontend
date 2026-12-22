@@ -128,13 +128,13 @@ export default function LandingPage() {
                   key={title}
                   className="relative flex flex-col items-center gap-2 rounded-xl border border-dashed border-border bg-surface/60 px-5 py-6 text-center"
                 >
-                  <span className="absolute -top-3 -left-3 flex size-7 items-center justify-center rounded-full bg-primary font-heading text-sm text-primary-foreground shadow-sm">
+                  <span className="absolute -top-3 -left-3 flex size-7 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground shadow-sm">
                     {index + 1}
                   </span>
                   <span className="flex size-11 items-center justify-center rounded-full bg-primary/15 text-primary-hover">
                     <Icon className="size-5" />
                   </span>
-                  <h3 className="font-heading text-lg text-foreground">
+                  <h3 className="font-heading text-xl text-foreground">
                     {title}
                   </h3>
                   <p className="text-sm text-muted-foreground">

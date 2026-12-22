@@ -21,10 +21,10 @@ export function FavoritesHero({ stats }: { stats?: FavoritesStats }) {
 
       <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col gap-2">
-          <span className="w-fit rotate-[-3deg] rounded-full bg-surface/80 px-3 py-0.5 font-heading text-sm text-primary-hover shadow-sm">
+          <span className="w-fit rotate-[-3deg] rounded-full bg-surface/80 px-3 py-0.5 text-xs font-semibold text-primary-hover shadow-sm">
             ♡ your treasure box
           </span>
-          <h1 className="font-heading text-3xl text-foreground sm:text-4xl">Little treasures</h1>
+          <h1 className="font-heading text-4xl text-foreground sm:text-5xl">Little treasures</h1>
           <p className="max-w-sm text-sm text-foreground/75">
             The days you wanted to keep forever, all tucked in one cozy box.
           </p>
@@ -39,7 +39,7 @@ export function FavoritesHero({ stats }: { stats?: FavoritesStats }) {
                 <MoodAvatar mood={stats.topMood} className="size-9 p-0.5" />
                 <div className="flex flex-col leading-tight">
                   <dt className="text-xs text-muted-foreground">top vibe</dt>
-                  <dd className="font-heading text-base text-foreground">{MOOD_META[stats.topMood].label}</dd>
+                  <dd className="text-base font-semibold text-foreground">{MOOD_META[stats.topMood].label}</dd>
                 </div>
               </div>
             )}
@@ -60,14 +60,14 @@ function StatBubble({ label, value, tilt }: { label: string; value: string; tilt
       )}
     >
       <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="font-heading text-2xl text-foreground tabular-nums">{value}</dd>
+      <dd className="font-heading text-3xl text-foreground tabular-nums">{value}</dd>
     </div>
   );
 }
 
 function Stickers() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 font-heading">
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
       <span className="absolute -top-6 -right-6 size-32 rounded-full bg-surface/30 blur-2xl" />
       <span className="absolute -bottom-10 left-1/3 size-40 rounded-full bg-primary/30 blur-3xl" />
       <span className="absolute top-5 right-[38%] rotate-12 text-3xl text-primary-hover/40">♡</span>

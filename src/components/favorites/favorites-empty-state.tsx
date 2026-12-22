@@ -36,8 +36,8 @@ function GiftIllustration() {
   return (
     <div aria-hidden className="relative mb-2 flex size-24 items-center justify-center rounded-3xl bg-primary/20">
       <span className="text-5xl">🎁</span>
-      <span className="absolute -top-2 -right-3 rotate-12 font-heading text-2xl text-primary-hover">♡</span>
-      <span className="absolute -bottom-1 -left-3 -rotate-12 font-heading text-lg text-secondary">✦</span>
+      <span className="absolute -top-2 -right-3 rotate-12 text-2xl text-primary-hover">♡</span>
+      <span className="absolute -bottom-1 -left-3 -rotate-12 text-lg text-secondary">✦</span>
     </div>
   );
 }

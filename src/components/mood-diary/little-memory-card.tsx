@@ -35,7 +35,7 @@ function LittleMemoryContent({ memory }: LittleMemoryContentProps) {
       />
 
       <div className="flex items-center justify-between gap-2 px-1 pt-1">
-        <h2 className="font-heading text-lg text-foreground">
+        <h2 className="font-heading text-xl text-foreground">
           <span aria-hidden>💌</span> A little memory
         </h2>
         <span className="shrink-0 rounded-full bg-accent-blue/25 px-2 py-0.5 text-[0.7rem] text-muted-foreground">
@@ -62,7 +62,7 @@ function LittleMemoryContent({ memory }: LittleMemoryContentProps) {
 
       <div className="flex flex-col gap-1.5 px-1">
         <div className="flex items-center justify-between gap-2">
-          <span className="flex min-w-0 items-center gap-1.5 font-heading text-base text-foreground">
+          <span className="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-foreground">
             {memory.photoUrl && (
               <MoodAvatar mood={meta.value} className="size-5" />
             )}

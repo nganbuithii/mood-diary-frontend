@@ -50,11 +50,11 @@ function PageHeader({ eyebrow, title, description, actions }: PageHeaderProps) {
     <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="flex flex-col gap-1">
         {eyebrow && (
-          <span className="w-fit -rotate-2 rounded-full bg-surface/80 px-3 py-0.5 font-heading text-sm text-primary-hover shadow-sm">
+          <span className="w-fit -rotate-2 rounded-full bg-surface/80 px-3 py-0.5 text-xs font-semibold text-primary-hover shadow-sm">
             {eyebrow}
           </span>
         )}
-        <h1 className="font-heading text-3xl text-foreground sm:text-4xl">{title}</h1>
+        <h1 className="font-heading text-4xl text-foreground sm:text-5xl">{title}</h1>
         {description && <p className="max-w-md text-sm text-muted-foreground">{description}</p>}
       </div>
       {actions && <div className="flex shrink-0 gap-2 self-start sm:self-auto">{actions}</div>}
@@ -74,7 +74,7 @@ function PageSection({
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-col gap-0.5">
-        <h2 className="font-heading text-xl text-foreground">{title}</h2>
+        <h2 className="font-heading text-2xl text-foreground">{title}</h2>
         {description && <p className="text-sm text-muted-foreground">{description}</p>}
       </div>
       {children}

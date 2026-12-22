@@ -105,7 +105,7 @@ export function MemoriesView({ searchParams }: { searchParams: MemoriesSearchPar
           {groups.map((group, groupIndex) => (
             <section key={group.key} aria-labelledby={`month-${group.key}`} className="flex flex-col gap-4">
               <div className="flex items-center gap-3">
-                <h2 id={`month-${group.key}`} className="shrink-0 font-heading text-lg text-foreground sm:text-xl">
+                <h2 id={`month-${group.key}`} className="shrink-0 font-heading text-xl text-foreground sm:text-2xl">
                   ୨୧ {group.label}
                 </h2>
                 <span aria-hidden className="h-px flex-1 border-t border-dashed border-border" />

@@ -204,61 +204,20 @@ If shadcn/ui is already configured, map these values into the existing shadcn se
 
 ## 7. Typography
 
-Use two font families only.
+Three families, each with one job. All load through `next/font/google` with the `vietnamese` subset, because users write in Vietnamese.
 
-### Decorative / Heading Font — Patrick Hand
+| Token | Font | Use for |
+|---|---|---|
+| `font-heading` | Cormorant Garamond (600 by default) | Logo, page titles, section titles, dialog titles, large numbers |
+| `font-sans` (default) | Manrope | Everything else: body, buttons, inputs, navigation, labels, badges, card titles, calendar dates |
+| `font-hand` | Dancing Script | Small "handwritten" touches only: letter greeting and sign-off, envelope address, polaroid captions |
 
-Use for:
+### Rules
 
-- App logo
-- Major page titles
-- Journal headings
-- Dates where appropriate
-- Small decorative labels
-
-Examples:
-
-- Mood Diary ♡
-- How are you feeling today?
-- September
-- My little journal
-
-### UI / Body Font — Nunito
-
-Use for:
-
-- Buttons
-- Inputs
-- Forms
-- Navigation
-- Body text
-- Error messages
-- Tables
-- Dialogs
-- Normal UI labels
-
-### Rule
-
-Do NOT use the handwritten font for long paragraphs, forms, or important functional UI.
-
-The handwritten font is decorative, not the primary application font.
-
-Recommended hierarchy:
-
-| Element | Font |
-|---|---|
-| Logo | Patrick Hand |
-| Page title | Patrick Hand |
-| Decorative heading | Patrick Hand |
-| Body | Nunito |
-| Button | Nunito |
-| Input | Nunito |
-| Navigation | Nunito |
-| Validation | Nunito |
-
-Load fonts through `next/font/google` when possible.
-
----
+- Cormorant gets thin and small below about `text-xl`. Use it at `text-xl` and up; a smaller title uses Manrope `font-semibold`.
+- Navigation, dates in the calendar, chips, badges and numbers inside small UI stay in Manrope.
+- Dancing Script is never used for paragraphs, forms or functional UI. Long text written by the user (diary notes, letter body) is Manrope.
+- At most one `font-hand` element per card or screen section.
 
 ## 8. Component Style
 
@@ -349,7 +308,7 @@ Use:
 - Paper-white background
 - Warm border
 - Soft focus ring
-- Nunito for entered text
+- Manrope for entered text
 - Clear validation states
 
 Textarea is especially important for mood notes.
@@ -542,8 +501,8 @@ When implementing Mood Diary UI:
 - Reuse existing components where appropriate.
 - Use global semantic design tokens.
 - Do not hardcode palette colors repeatedly.
-- Use Patrick Hand only for decorative typography.
-- Use Nunito for functional UI.
+- Use Cormorant Garamond for titles at `text-xl` and up, Dancing Script only for small handwritten touches.
+- Use Manrope for functional UI.
 - Keep shadcn components accessible.
 - Customize shadcn instead of introducing unnecessary UI libraries.
 - Keep components responsive.
@@ -564,7 +523,7 @@ When implementing Mood Diary UI:
 | Primary color | `#EFA6B5` — Dusty Pink |
 | Background | `#FFF9F0` — Warm Cream |
 | Primary text | `#38302E` — Soft Black |
-| Fonts | Patrick Hand → decorative/headings · Nunito → body/UI |
+| Fonts | Cormorant Garamond → headings · Manrope → body/UI · Dancing Script → handwritten touches |
 | Component foundation | shadcn/ui + Tailwind CSS |
 | Visual keywords | warm, handmade, cozy, personal, soft, journal, scrapbook, stationery, polaroid |
 

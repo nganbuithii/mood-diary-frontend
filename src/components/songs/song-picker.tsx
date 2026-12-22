@@ -112,7 +112,7 @@ export function SongPicker({ value, onChange, disabled = false }: SongPickerProp
                 )}
               >
                 {isShowingTrending && (
-                  <span className="w-5 shrink-0 text-center font-heading text-sm text-muted-foreground">
+                  <span className="w-5 shrink-0 text-center text-sm font-medium text-muted-foreground tabular-nums">
                     {index + 1}
                   </span>
                 )}

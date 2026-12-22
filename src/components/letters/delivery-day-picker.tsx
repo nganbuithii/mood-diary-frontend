@@ -124,7 +124,7 @@ export function DeliveryDayPicker({ value, onChange }: DeliveryDayPickerProps) {
         </span>
         <div className="flex flex-col gap-0.5">
           <span className="text-xs text-muted-foreground">Your letter arrives on</span>
-          <span className="font-heading text-lg leading-tight text-foreground">{formatDate(value, "weekdayDate")}</span>
+          <span className="font-heading text-xl leading-tight text-foreground">{formatDate(value, "weekdayDate")}</span>
           <span className="text-xs text-muted-foreground">
             at {formatOpeningTime()} · {timeUntilLabel(deliverAtFor(value), today)}
           </span>

@@ -36,7 +36,7 @@ export function SelectedSongCard({ song, disabled, onChangeSong, onRemove }: Sel
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <span className="font-heading text-[0.7rem] tracking-wide text-muted-foreground uppercase">
+        <span className="text-[0.7rem] font-semibold tracking-wide text-muted-foreground uppercase">
           Song of the day
         </span>
         <span className="truncate text-sm font-medium text-foreground">{song.title}</span>

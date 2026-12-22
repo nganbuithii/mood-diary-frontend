@@ -76,7 +76,7 @@ export function MoodPolaroid({
         )}
       </div>
       <div className="flex flex-col gap-0.5 px-1 text-left">
-        <span className="font-heading text-sm text-foreground">
+        <span className="font-hand text-base leading-tight text-foreground">
           {meta.label} <span aria-hidden>♡</span>
         </span>
         <span className="text-xs text-muted-foreground">{date}</span>
