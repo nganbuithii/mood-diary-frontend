@@ -21,9 +21,19 @@ interface SealingSceneProps {
   mood: Mood | null;
   deliveryDay: Date;
   onSealed: () => void;
+  address?: string;
+  greeting?: string;
+  recipient?: string;
 }
 
-export function SealingScene({ mood, deliveryDay, onSealed }: SealingSceneProps) {
+export function SealingScene({
+  mood,
+  deliveryDay,
+  onSealed,
+  address,
+  greeting = "Dear future me,",
+  recipient = "you",
+}: SealingSceneProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [stage, setStage] = useState<Stage>(prefersReducedMotion ? "sealed" : "folding");
 
@@ -51,12 +61,12 @@ export function SealingScene({ mood, deliveryDay, onSealed }: SealingSceneProps)
         isOpen={stage === "folding"}
         isLetterRaised={false}
         seal={isSealing ? "pressing" : "none"}
-        address={envelopeAddress(deliverAtFor(deliveryDay))}
+        address={address ?? envelopeAddress(deliverAtFor(deliveryDay))}
         letterClassName={stage === "folding" ? "motion-safe:animate-letter-drop" : undefined}
         className="max-w-sm pt-[30%]"
       >
         <p aria-hidden className="px-[9%] pt-[7%] font-hand text-base text-foreground/80">
-          Dear future me,
+          {greeting}
         </p>
       </Envelope>
 
@@ -64,7 +74,7 @@ export function SealingScene({ mood, deliveryDay, onSealed }: SealingSceneProps)
         {stage === "sealed" && (
           <span className="flex flex-col items-center gap-1 motion-safe:animate-in motion-safe:fade-in">
             <span className="font-heading text-2xl text-foreground">Sealed</span>
-            It&apos;ll find you on {formatDate(deliveryDay, "weekdayDate")}.
+            It&apos;ll find {recipient} on {formatDate(deliveryDay, "weekdayDate")}.
           </span>
         )}
       </p>

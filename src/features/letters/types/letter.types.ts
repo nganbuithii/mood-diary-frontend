@@ -27,4 +27,37 @@ export interface CreateLetterRequest {
   moodAtWriting?: Mood;
 }
 
+export type SentLetterStatus = "sealed" | "delivered" | "opened";
+
+export interface SentLetterDto {
+  id: string;
+  recipientEmail: string;
+  recipientName: string | null;
+  deliverAt: string;
+  createdAt: string;
+  status: SentLetterStatus;
+  moodAtWriting: Mood | null;
+  cancellableUntil: string;
+}
+
+export interface SendLetterRequest extends CreateLetterRequest {
+  recipientEmail: string;
+  recipientName?: string;
+}
+
+export interface SharedLetterDto {
+  senderName: string;
+  recipientName: string | null;
+  deliverAt: string;
+  createdAt: string;
+  status: LetterStatus;
+  moodAtWriting: Mood | null;
+}
+
+export interface OpenedSharedLetterDto extends SharedLetterDto {
+  body: string;
+  openedAt: string;
+}
+
 export const MAX_LETTER_LENGTH = 5000;
+export const MAX_RECIPIENT_NAME_LENGTH = 60;

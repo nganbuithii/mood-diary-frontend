@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Write a letter",
 };
 
-export default function NewLetterPage() {
-  return <NewLetterView />;
+export default async function NewLetterPage({ searchParams }: PageProps<"/letters/new">) {
+  const { to } = await searchParams;
+  return <NewLetterView recipient={to === "someone" ? "someone" : "me"} />;
 }

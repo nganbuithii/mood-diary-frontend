@@ -6,6 +6,11 @@ export const metadata: Metadata = {
 };
 
 export default async function LettersPage({ searchParams }: PageProps<"/letters">) {
-  const { sealed } = await searchParams;
-  return <LetterboxView justSealedId={typeof sealed === "string" ? sealed : undefined} />;
+  const { sealed, sent } = await searchParams;
+  return (
+    <LetterboxView
+      justSealedId={typeof sealed === "string" ? sealed : undefined}
+      justSentId={typeof sent === "string" ? sent : undefined}
+    />
+  );
 }

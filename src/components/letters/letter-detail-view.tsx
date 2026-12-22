@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Lock, PenLine, Trash2 } from "lucide-react";
@@ -28,11 +28,9 @@ import {
 import type { LetterSummaryDto } from "@/features/letters/types/letter.types";
 import { envelopeAddress, formatOpeningTime } from "@/features/letters/utils/letter-dates";
 import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
+import { useLetterOpening } from "@/features/letters/hooks/use-letter-opening";
 import { getErrorMessage } from "@/lib/api/http-error";
-import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion";
 import { useToday } from "@/lib/hooks/use-today";
-
-const OPENING_MS = 1900;
 
 export function LetterDetailView({ id }: { id: string }) {
   const router = useRouter();
@@ -41,23 +39,17 @@ export function LetterDetailView({ id }: { id: string }) {
   const openLetter = useOpenLetter();
   const deleteLetter = useDeleteLetter();
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
-  const prefersReducedMotion = usePrefersReducedMotion();
-  const [openStage, setOpenStage] = useState<"idle" | "opening" | "done">("idle");
+  const opening = useLetterOpening();
+  const openStage = opening.stage;
 
   const summary = letters?.find((letter) => letter.id === id);
   const { data: opened } = useOpenedLetter(id);
 
-  useEffect(() => {
-    if (openStage !== "opening") return;
-    const timer = setTimeout(() => setOpenStage("done"), OPENING_MS);
-    return () => clearTimeout(timer);
-  }, [openStage]);
-
   const handleOpen = () => {
-    if (!prefersReducedMotion) setOpenStage("opening");
+    opening.start();
     openLetter.mutate(id, {
       onError: (error) => {
-        setOpenStage("idle");
+        opening.reset();
         toast.error(getErrorMessage(error, "Couldn't open this letter. Please try again."));
       },
     });

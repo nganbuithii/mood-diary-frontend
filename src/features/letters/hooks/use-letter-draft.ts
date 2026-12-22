@@ -7,60 +7,72 @@ import {
 } from "@/features/letters/utils/letter-dates";
 import { formatDateKey, tryParseDateKey } from "@/lib/date";
 
-const DRAFT_KEY = "moodiary-letter-draft";
+export type LetterRecipient = "me" | "someone";
+
+const DRAFT_KEYS: Record<LetterRecipient, string> = {
+  me: "moodiary-letter-draft",
+  someone: "moodiary-letter-draft-someone",
+};
 const SAVE_DELAY_MS = 600;
 
 export interface LetterDraft {
   body: string;
   mood: Mood | null;
   deliveryDay: Date;
+  recipientName?: string;
+  recipientEmail?: string;
 }
 
-interface StoredDraft {
-  body: string;
-  mood: Mood | null;
+interface StoredDraft extends Omit<LetterDraft, "deliveryDay"> {
   deliveryDay: string;
 }
 
-export function readLetterDraft(today: Date): LetterDraft | null {
+export function readLetterDraft(today: Date, recipient: LetterRecipient): LetterDraft | null {
   try {
-    const raw = localStorage.getItem(DRAFT_KEY);
+    const raw = localStorage.getItem(DRAFT_KEYS[recipient]);
     if (!raw) return null;
     const stored = JSON.parse(raw) as StoredDraft;
     if (!stored.body?.trim()) return null;
     const day = tryParseDateKey(stored.deliveryDay);
     const isValidDay = day && day >= earliestDeliveryDay(today) && day <= latestDeliveryDay(today);
-    return { body: stored.body, mood: stored.mood, deliveryDay: isValidDay ? day : defaultDeliveryDay(today) };
+    return { ...stored, deliveryDay: isValidDay ? day : defaultDeliveryDay(today) };
   } catch {
     return null;
   }
 }
 
-export function clearLetterDraft() {
+export function clearLetterDraft(recipient: LetterRecipient) {
   try {
-    localStorage.removeItem(DRAFT_KEY);
+    localStorage.removeItem(DRAFT_KEYS[recipient]);
   } catch {
     // storage blocked: nothing to clear
   }
 }
 
-export function useAutosaveLetterDraft(current: LetterDraft, { paused = false } = {}) {
+export function useAutosaveLetterDraft(
+  current: LetterDraft,
+  { recipient, paused = false }: { recipient: LetterRecipient; paused?: boolean },
+) {
   const [isSaved, setIsSaved] = useState(false);
+  const { body, mood, deliveryDay, recipientName, recipientEmail } = current;
 
   useEffect(() => {
     if (paused) return;
+    const key = DRAFT_KEYS[recipient];
     const timer = setTimeout(() => {
       try {
-        if (current.body.trim()) {
+        if (body.trim()) {
           const stored: StoredDraft = {
-            body: current.body,
-            mood: current.mood,
-            deliveryDay: formatDateKey(current.deliveryDay),
+            body,
+            mood,
+            deliveryDay: formatDateKey(deliveryDay),
+            recipientName,
+            recipientEmail,
           };
-          localStorage.setItem(DRAFT_KEY, JSON.stringify(stored));
+          localStorage.setItem(key, JSON.stringify(stored));
           setIsSaved(true);
         } else {
-          localStorage.removeItem(DRAFT_KEY);
+          localStorage.removeItem(key);
           setIsSaved(false);
         }
       } catch {
@@ -68,7 +80,7 @@ export function useAutosaveLetterDraft(current: LetterDraft, { paused = false } 
       }
     }, SAVE_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [current.body, current.mood, current.deliveryDay, paused]);
+  }, [body, mood, deliveryDay, recipientName, recipientEmail, recipient, paused]);
 
   return isSaved;
 }

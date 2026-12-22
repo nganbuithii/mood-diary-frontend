@@ -39,10 +39,20 @@ interface LetterPaperProps {
   writtenOn: string;
   writtenAgo: string;
   unfold?: boolean;
+  greeting?: string;
+  signOff?: string;
 }
 
 /** The full letter, as it reads once opened. The creases show where it was folded into the envelope. */
-export function LetterPaper({ body, mood, writtenOn, writtenAgo, unfold = false }: LetterPaperProps) {
+export function LetterPaper({
+  body,
+  mood,
+  writtenOn,
+  writtenAgo,
+  unfold = false,
+  greeting = "Dear me,",
+  signOff = "With love, past you ♡",
+}: LetterPaperProps) {
   return (
     <div className={cn("relative mx-auto w-full max-w-xl origin-top", unfold && "motion-safe:animate-letter-unfold")}>
       <div className="relative overflow-hidden rounded-[3px] bg-surface px-6 pt-10 pb-10 shadow-lg ring-1 ring-foreground/10 sm:px-12 sm:pt-12">
@@ -57,10 +67,10 @@ export function LetterPaper({ body, mood, writtenOn, writtenAgo, unfold = false 
           </p>
 
           <div className={cn("mt-6 [--line:2rem]", RULED_PAPER)}>
-            <p className="font-hand text-3xl leading-[var(--line)] text-foreground">Dear me,</p>
+            <p className="font-hand text-3xl leading-[var(--line)] text-foreground">{greeting}</p>
             <p className="text-base leading-[var(--line)] whitespace-pre-wrap text-foreground">{stripGreeting(body)}</p>
             <p className="mt-[var(--line)] text-right font-hand text-2xl leading-[var(--line)] text-primary-hover">
-              With love, past you ♡
+              {signOff}
             </p>
             {mood && (
               <p className="text-right text-xs leading-[var(--line)] text-muted-foreground">

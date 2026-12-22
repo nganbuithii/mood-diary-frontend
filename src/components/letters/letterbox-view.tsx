@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { PenLine } from "lucide-react";
+import { PenLine, Send } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { EmptyState, ErrorState } from "@/components/ui/empty-state";
@@ -9,8 +9,10 @@ import { PageHeader, PageSection, PageShell } from "@/components/layout/page-she
 import { Envelope } from "@/components/letters/envelope";
 import { LetterCard, LetterCardSkeleton, NewLetterTile } from "@/components/letters/letter-card";
 import { MailArrivedBanner } from "@/components/letters/mail-arrived-banner";
+import { SentLetterCard } from "@/components/letters/sent-letter-card";
 import { LETTER_STATUS } from "@/features/letters/constants/letter.constants";
 import { useLetters } from "@/features/letters/hooks/use-letters";
+import { useSentLetters } from "@/features/letters/hooks/use-sent-letters";
 import type { LetterSummaryDto } from "@/features/letters/types/letter.types";
 import { pluralize } from "@/lib/utils";
 
@@ -26,8 +28,14 @@ function summaryLine(ready: number, sealed: number, opened: number) {
     .join(" · ");
 }
 
-export function LetterboxView({ justSealedId }: { justSealedId?: string }) {
+interface LetterboxViewProps {
+  justSealedId?: string;
+  justSentId?: string;
+}
+
+export function LetterboxView({ justSealedId, justSentId }: LetterboxViewProps) {
   const { data: letters, isPending, isError, refetch } = useLetters();
+  const { data: sentLetters } = useSentLetters();
 
   const byStatus = (status: LetterSummaryDto["status"]) => letters?.filter((letter) => letter.status === status) ?? [];
   const ready = byStatus(LETTER_STATUS.READY);
@@ -45,16 +53,29 @@ export function LetterboxView({ justSealedId }: { justSealedId?: string }) {
             : "Write to yourself today, seal it, and let it find you on the day you choose."
         }
         actions={
-          <Button
-            size="lg"
-            className="rounded-full"
-            render={
-              <Link href="/letters/new">
-                <PenLine data-icon="inline-start" />
-                Write a letter
-              </Link>
-            }
-          />
+          <div className="flex flex-wrap gap-2">
+            <Button
+              size="lg"
+              variant="outline"
+              className="rounded-full"
+              render={
+                <Link href="/letters/new?to=someone">
+                  <Send data-icon="inline-start" />
+                  Write to someone
+                </Link>
+              }
+            />
+            <Button
+              size="lg"
+              className="rounded-full"
+              render={
+                <Link href="/letters/new">
+                  <PenLine data-icon="inline-start" />
+                  Write a letter
+                </Link>
+              }
+            />
+          </div>
         }
       />
 
@@ -102,6 +123,19 @@ export function LetterboxView({ justSealedId }: { justSealedId?: string }) {
             </PageSection>
           )}
         </>
+      )}
+
+      {!!sentLetters?.length && (
+        <PageSection
+          title="Sent to others"
+          description="Letters on their way to someone dear. We'll show when they've been opened."
+        >
+          <div className={GRID_CLASS}>
+            {sentLetters.map((letter) => (
+              <SentLetterCard key={letter.id} letter={letter} isNew={letter.id === justSentId} />
+            ))}
+          </div>
+        </PageSection>
       )}
     </PageShell>
   );

@@ -9,7 +9,7 @@ import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
 import { MAX_LETTER_LENGTH } from "@/features/letters/types/letter.types";
 
-const PROMPTS = [
+const PROMPTS_FOR_ME = [
   "Right now, my days look like…",
   "Something I'm worried about is…",
   "I really hope that by now…",
@@ -18,10 +18,22 @@ const PROMPTS = [
   "Dear me, I'm proud of you for…",
 ];
 
+export const PROMPTS_FOR_SOMEONE = [
+  "I've been meaning to tell you…",
+  "Remember when we…",
+  "Something I admire about you is…",
+  "Thank you for…",
+  "On the day you read this, I hope…",
+];
+
 interface LetterBodyFieldProps {
   value: string;
   disabled?: boolean;
   onChange: (value: string) => void;
+  greeting?: string;
+  signOff?: string;
+  placeholder?: string;
+  prompts?: string[];
 }
 
 export interface LetterBodyFieldHandle {
@@ -29,7 +41,15 @@ export interface LetterBodyFieldHandle {
 }
 
 export const LetterBodyField = forwardRef<LetterBodyFieldHandle, LetterBodyFieldProps>(function LetterBodyField(
-  { value, disabled = false, onChange },
+  {
+    value,
+    disabled = false,
+    onChange,
+    greeting = "Dear future me,",
+    signOff = "With love, me ♡",
+    placeholder = "How are you, really? Today I…",
+    prompts = PROMPTS_FOR_ME,
+  },
   ref,
 ) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -59,7 +79,7 @@ export const LetterBodyField = forwardRef<LetterBodyFieldHandle, LetterBodyField
           <Sparkles aria-hidden className="size-3.5 text-primary-hover" /> Stuck? Start with one of these
         </span>
         <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap">
-          {PROMPTS.map((prompt) => (
+          {prompts.map((prompt) => (
             <Chip key={prompt} variant="dashed" disabled={disabled} onClick={() => insertPrompt(prompt)}>
               {prompt}
             </Chip>
@@ -73,7 +93,7 @@ export const LetterBodyField = forwardRef<LetterBodyFieldHandle, LetterBodyField
       >
         <span aria-hidden className="pointer-events-none absolute inset-0 paper-grain" />
         <FieldLabel htmlFor="letter-body" className="font-hand text-3xl text-foreground">
-          Dear future me,
+          {greeting}
         </FieldLabel>
         <Textarea
           ref={textareaRef}
@@ -83,13 +103,13 @@ export const LetterBodyField = forwardRef<LetterBodyFieldHandle, LetterBodyField
           rows={12}
           aria-invalid={isTooLong || undefined}
           aria-describedby="letter-count"
-          placeholder="How are you, really? Today I…"
+          placeholder={placeholder}
           onChange={(event) => onChange(event.target.value)}
           className={`min-h-96 resize-y rounded-none border-0 bg-transparent px-0 py-0 text-base leading-8 shadow-none focus-visible:ring-0 md:text-base dark:bg-transparent ${RULED_LINES}`}
         />
         <div className="flex items-center justify-between gap-3">
           <span aria-hidden className="font-hand text-xl text-muted-foreground">
-            With love, me ♡
+            {signOff}
           </span>
           <FieldDescription
             id="letter-count"
