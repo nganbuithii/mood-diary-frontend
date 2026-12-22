@@ -12,7 +12,6 @@ import { Spinner } from "@/components/ui/spinner";
 import { PageShell } from "@/components/layout/page-shell";
 import {
   canOpenDay,
-  formatDate,
   formatDateKey,
   formatMonthKey,
   getMonthGrid,
@@ -59,7 +58,6 @@ export function DiaryCalendarView({ dateParam }: { dateParam?: string | string[]
       : null;
 
   const days = getMonthGrid(viewDate.getFullYear(), viewDate.getMonth());
-  const monthLabel = formatDate(viewDate, "monthYear");
 
   const goToPrevMonth = () => setViewDate((current) => startOfMonth(current, -1));
   const goToNextMonth = () => setViewDate((current) => startOfMonth(current, 1));
@@ -93,15 +91,16 @@ export function DiaryCalendarView({ dateParam }: { dateParam?: string | string[]
   };
 
   return (
-    <PageShell className="gap-6">
+    <PageShell className="gap-8">
       <CalendarHeader
-        label={monthLabel}
+        month={viewDate}
+        isCurrentMonth={monthKey === formatMonthKey(today)}
         onPrev={goToPrevMonth}
         onNext={goToNextMonth}
         onToday={goToToday}
       />
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
         {isError ? (
           <ErrorState message="Couldn't load your diary. Please try again." onRetry={() => refetch()} />
         ) : (
@@ -116,7 +115,7 @@ export function DiaryCalendarView({ dateParam }: { dateParam?: string | string[]
               }
             />
             {isFetching && !entryList && (
-              <div className="absolute inset-0 flex items-center justify-center rounded-3xl bg-surface/60">
+              <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-surface/60">
                 <Spinner />
               </div>
             )}

@@ -5,6 +5,7 @@ export interface MoodMeta {
   label: string;
   bgClass: string;
   bgClassMuted: string;
+  bgClassSoft: string;
   chartBgClass: string;
 }
 
@@ -14,6 +15,7 @@ export const MOOD_OPTIONS: MoodMeta[] = [
     label: "Terrible",
     bgClass: "bg-mood-very-sad",
     bgClassMuted: "bg-mood-very-sad/60",
+    bgClassSoft: "bg-mood-very-sad/30",
     chartBgClass: "bg-chart-mood-very-sad",
   },
   {
@@ -21,6 +23,7 @@ export const MOOD_OPTIONS: MoodMeta[] = [
     label: "Blue",
     bgClass: "bg-mood-sad",
     bgClassMuted: "bg-mood-sad/60",
+    bgClassSoft: "bg-mood-sad/30",
     chartBgClass: "bg-chart-mood-sad",
   },
   {
@@ -28,6 +31,7 @@ export const MOOD_OPTIONS: MoodMeta[] = [
     label: "Okay",
     bgClass: "bg-mood-neutral",
     bgClassMuted: "bg-mood-neutral/60",
+    bgClassSoft: "bg-mood-neutral/30",
     chartBgClass: "bg-chart-mood-neutral",
   },
   {
@@ -35,6 +39,7 @@ export const MOOD_OPTIONS: MoodMeta[] = [
     label: "Happy",
     bgClass: "bg-mood-happy",
     bgClassMuted: "bg-mood-happy/60",
+    bgClassSoft: "bg-mood-happy/30",
     chartBgClass: "bg-chart-mood-happy",
   },
   {
@@ -42,6 +47,7 @@ export const MOOD_OPTIONS: MoodMeta[] = [
     label: "Loved",
     bgClass: "bg-mood-very-happy",
     bgClassMuted: "bg-mood-very-happy/60",
+    bgClassSoft: "bg-mood-very-happy/30",
     chartBgClass: "bg-chart-mood-very-happy",
   },
 ];

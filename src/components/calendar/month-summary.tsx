@@ -3,6 +3,7 @@
 import { Minus, TrendingDown, TrendingUp } from "lucide-react";
 
 import { ErrorState } from "@/components/ui/empty-state";
+import { Paper } from "@/components/notebook/paper";
 import { MoodBreakdown } from "@/components/calendar/mood-breakdown";
 import { MOOD_META } from "@/components/mood-diary/mood.constants";
 import { useMoodStats } from "@/features/diary/hooks/use-mood-stats";
@@ -20,10 +21,7 @@ export function MonthSummary({ month, today }: MonthSummaryProps) {
   const previousMonthLabel = formatDate(startOfMonth(month, -1), "month");
 
   return (
-    <section
-      aria-labelledby="month-summary-title"
-      className="flex flex-col gap-4 rounded-3xl bg-surface/90 p-5 shadow-sm ring-1 ring-foreground/5"
-    >
+    <Paper aria-labelledby="month-summary-title" role="region" className="flex flex-col gap-4 p-5">
       <h2 id="month-summary-title" className="font-heading text-2xl text-foreground">
         {monthName} at a glance
       </h2>
@@ -87,7 +85,7 @@ export function MonthSummary({ month, today }: MonthSummaryProps) {
           </div>
         </>
       )}
-    </section>
+    </Paper>
   );
 }
 

@@ -3,8 +3,8 @@
 import { PageShell } from "@/components/layout/page-shell";
 import { LetterboxCard } from "@/components/letters/letterbox-card";
 import { LittleMemoryCard } from "@/components/mood-diary/little-memory-card";
-import { MoodCheckinCard } from "@/components/mood-diary/mood-checkin-card";
-import { MoodStreakCard } from "@/components/mood-diary/mood-streak-card";
+import { ThisWeekCard } from "@/components/home/this-week-card";
+import { TodayPage } from "@/components/home/today-page";
 import { RecentMemoriesSection } from "@/components/mood-diary/recent-memories-section";
 import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
 
@@ -20,21 +20,19 @@ export function HomeView() {
 
   return (
     <PageShell className="gap-10 py-10">
-      <section className="flex flex-col items-center gap-2 text-center">
+      <section className="flex flex-col gap-1">
         <h1 className="font-heading text-4xl text-foreground sm:text-5xl">
           {greeting}
           {currentUser ? `, ${currentUser.displayName}` : ""}
         </h1>
-        <p className="text-sm text-muted-foreground sm:text-base">
-          Every feeling deserves a little space.
-        </p>
+        <p className="text-sm text-muted-foreground sm:text-base">Every feeling deserves a little space.</p>
       </section>
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-8">
-        <MoodCheckinCard />
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-10">
+        <TodayPage />
 
-        <aside className="flex flex-col gap-6 lg:gap-8">
-          <MoodStreakCard />
+        <aside className="flex flex-col gap-6">
+          <ThisWeekCard />
           <LittleMemoryCard />
           <LetterboxCard />
         </aside>

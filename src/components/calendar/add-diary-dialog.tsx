@@ -46,7 +46,7 @@ export function AddDiaryDialog({
     <Dialog open={date !== null} onOpenChange={(open) => !isSaving && !isDeleting && onOpenChange(open)}>
       <DialogContent
         showCloseButton={false}
-        className="gap-0 overflow-hidden rounded-2xl p-0 sm:max-w-md"
+        className="gap-0 overflow-hidden rounded-xl p-0 sm:max-w-lg"
       >
         {date && (
           <DiaryForm
@@ -103,9 +103,7 @@ function DiaryForm({
     <form onSubmit={handleSubmit} className="flex min-w-0 flex-col">
       <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
         <div className="flex flex-col gap-0.5">
-          <DialogTitle className="font-heading text-2xl text-foreground">
-            Dear diary
-          </DialogTitle>
+          <DialogTitle className="font-hand text-3xl font-normal text-foreground">Dear diary,</DialogTitle>
           <DialogDescription>{formattedDate}</DialogDescription>
         </div>
 
@@ -131,9 +129,11 @@ function DiaryForm({
         <DiaryEntryFields
           form={form}
           disabled={isSaving}
+          variant="paper"
+          moodLabel={isPastDay ? "That day I was feeling…" : "Today I'm feeling…"}
           noteId="diary-note"
           noteLabel="What happened that day?"
-          notePlaceholder="Tell me about it..."
+          notePlaceholder="Tell me about it…"
         />
       </div>
 
