@@ -18,9 +18,19 @@ interface SongPickerProps {
   value: Song | null;
   onChange: (song: Song | null) => void;
   disabled?: boolean;
+  label?: string;
+  prompt?: string;
+  hint?: string;
 }
 
-export function SongPicker({ value, onChange, disabled = false }: SongPickerProps) {
+export function SongPicker({
+  value,
+  onChange,
+  disabled = false,
+  label = "Song of the day",
+  prompt = "Add a song for today",
+  hint = "A little tune that sounds like your day",
+}: SongPickerProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const search = useSearchSongs(query);
@@ -43,6 +53,7 @@ export function SongPicker({ value, onChange, disabled = false }: SongPickerProp
     return (
       <SelectedSongCard
         song={value}
+        label={label}
         disabled={disabled}
         onChangeSong={() => setIsOpen(true)}
         onRemove={() => onChange(null)}
@@ -62,10 +73,8 @@ export function SongPicker({ value, onChange, disabled = false }: SongPickerProp
           <Music2 className="size-5" />
         </span>
         <span className="flex min-w-0 flex-col">
-          <span className="text-sm font-medium text-foreground">Add a song for today</span>
-          <span className="text-xs text-muted-foreground">
-            A little tune that sounds like your day
-          </span>
+          <span className="text-sm font-medium text-foreground">{prompt}</span>
+          <span className="text-xs text-muted-foreground">{hint}</span>
         </span>
       </button>
     );
@@ -144,6 +153,9 @@ export function SongPicker({ value, onChange, disabled = false }: SongPickerProp
             value={query}
             disabled={disabled}
             onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") event.preventDefault();
+            }}
             placeholder="Search a song or artist..."
             aria-label="Search songs"
             className="pr-8 pl-8"

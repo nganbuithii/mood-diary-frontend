@@ -23,14 +23,14 @@ Trang đó sẽ tìm lại bạn sau một tháng, một năm, hoặc vào một
 | Lịch diary theo tháng, tạo/sửa/xoá entry (mood, note, tối đa 3 ảnh) | `/diary` | ✅ Nối API |
 | Today, mỗi màn một việc: đọc lại trang đã hẹn → viết trả lời → viết và lưu trang hôm nay, có thể hẹn ngày đọc lại | `/home` | ✅ Nối API |
 | "You left something for a day like this": chọn Terrible/Blue thì được mời mở trang đã để dành cho ngày khó khăn | `/home` | ✅ Nối API (chưa có email khi trang trở về) |
-| Chọn bài hát cho ngày (Song of the day), tìm qua iTunes | trong modal diary | ✅ Nối API (chưa có nút nghe thử) |
+| Chọn bài hát cho ngày (Song of the day), tìm qua iTunes | trong modal diary | ✅ Nối API, nghe thử được |
 | Quên / đặt lại mật khẩu | `/forgot-password`, `/reset-password` | ✅ Nối API |
 | Đăng nhập Google | — | ⬜ Chưa làm (đã bỏ nút giả ở `/login`, `/register`) |
 | Memories: xem lại theo tháng, lọc theo mood / tháng / favorite | `/memories` | ✅ Nối API |
 | Favorites: thả ♡ ở mọi trang và trong modal diary, xem lại bằng bộ lọc Favorites trong Memories | `/memories?favorite=true` (`/favorites` chuyển hướng về đây) | ✅ Nối API |
 | Thống kê mood theo tháng (trong My Diary), so với tháng trước | `/diary` | ✅ Nối API |
 | Dark mode (light / dark / theo thiết bị) | `/profile` | ✅ Xong |
-| Thư gửi tương lai: viết, niêm phong, mở đúng ngày, email báo; tab Letters hiện số thư chờ mở | `/letters` | ✅ Nối API |
+| Thư gửi tương lai: viết, kèm một bài hát, niêm phong, mở đúng ngày, email báo; tab Letters hiện số thư chờ mở | `/letters` | ✅ Nối API |
 | Friends | `/friends` | ⬜ Chưa có page (đã ẩn khỏi navbar) |
 | Thông báo | — | ⬜ Chưa làm |
 

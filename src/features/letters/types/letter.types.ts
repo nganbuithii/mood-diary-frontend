@@ -1,4 +1,5 @@
 import type { Mood } from "@/features/diary/types/mood.types";
+import type { Song } from "@/features/songs/types/song.types";
 import type { LETTER_STATUS } from "@/features/letters/constants/letter.constants";
 
 export type LetterStatus = (typeof LETTER_STATUS)[keyof typeof LETTER_STATUS];
@@ -19,12 +20,14 @@ export interface OpenedLetterDto {
   deliverAt: string;
   createdAt: string;
   openedAt: string;
+  song: Song | null;
 }
 
 export interface CreateLetterRequest {
   body: string;
   deliverAt: string;
   moodAtWriting?: Mood;
+  songId?: string;
 }
 
 export type SentLetterStatus = "sealed" | "delivered" | "opened";
@@ -57,6 +60,7 @@ export interface SharedLetterDto {
 export interface OpenedSharedLetterDto extends SharedLetterDto {
   body: string;
   openedAt: string;
+  song: Song | null;
 }
 
 export const MAX_LETTER_LENGTH = 5000;

@@ -19,9 +19,11 @@ import {
   type LetterBodyFieldHandle,
 } from "@/components/letters/letter-body-field";
 import { SealingScene } from "@/components/letters/sealing-scene";
+import { SongPicker } from "@/components/songs/song-picker";
 import { MoodSelector } from "@/components/mood-diary/mood-selector";
 import { MOOD_META } from "@/components/mood-diary/mood.constants";
 import type { Mood } from "@/features/diary/types/mood.types";
+import type { Song } from "@/features/songs/types/song.types";
 import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
 import {
   clearLetterDraft,
@@ -92,6 +94,7 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
   const [restoredDraft] = useState(() => readLetterDraft(today, recipient));
   const [body, setBody] = useState(restoredDraft?.body ?? "");
   const [mood, setMood] = useState<Mood | null>(restoredDraft?.mood ?? null);
+  const [song, setSong] = useState<Song | null>(restoredDraft?.song ?? null);
   const [deliveryDay, setDeliveryDay] = useState(() => restoredDraft?.deliveryDay ?? defaultDeliveryDay(today));
   const [recipientName, setRecipientName] = useState(restoredDraft?.recipientName ?? "");
   const [recipientEmail, setRecipientEmail] = useState(restoredDraft?.recipientEmail ?? "");
@@ -103,7 +106,7 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
 
   const isPending = createLetter.isPending || sendLetter.isPending;
   const isDraftSaved = useAutosaveLetterDraft(
-    isForSomeone ? { body, mood, deliveryDay, recipientName, recipientEmail } : { body, mood, deliveryDay },
+    isForSomeone ? { body, mood, song, deliveryDay, recipientName, recipientEmail } : { body, mood, song, deliveryDay },
     { recipient, paused: createLetter.isSuccess || sendLetter.isSuccess },
   );
 
@@ -128,6 +131,7 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
   const startOver = () => {
     setBody("");
     setMood(null);
+    setSong(null);
     setIsConfirming(false);
     clearLetterDraft(recipient);
     bodyRef.current?.focus();
@@ -145,7 +149,12 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
   const seal = () => {
     setIsSealing(true);
     setIsSceneDone(false);
-    const letter = { body: trimmed, deliverAt: deliverAtFor(deliveryDay), moodAtWriting: mood ?? undefined };
+    const letter = {
+      body: trimmed,
+      deliverAt: deliverAtFor(deliveryDay),
+      moodAtWriting: mood ?? undefined,
+      songId: song?.id,
+    };
     const callbacks = {
       onSuccess: () => clearLetterDraft(recipient),
       onError: (error: Error) => {
@@ -243,6 +252,27 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
           placeholder={isForSomeone ? "There's something I want you to know…" : undefined}
           prompts={isForSomeone ? PROMPTS_FOR_SOMEONE : undefined}
         />
+
+        <section aria-labelledby="song-title" className="flex flex-col gap-3">
+          <div className="flex flex-col gap-0.5">
+            <h2 id="song-title" className="font-heading text-2xl text-foreground">
+              Tuck in a song
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              Optional. {isForSomeone ? "They" : "You"} can play it while reading, once the letter is open.
+            </p>
+          </div>
+          <div className="max-w-md">
+            <SongPicker
+              value={song}
+              onChange={setSong}
+              disabled={isPending}
+              label="Goes with this letter"
+              prompt="Choose a song"
+              hint="Something that sounds like these words"
+            />
+          </div>
+        </section>
 
         <section aria-labelledby="envelope-title" className="flex flex-col gap-6">
           <div className="flex flex-col gap-0.5">

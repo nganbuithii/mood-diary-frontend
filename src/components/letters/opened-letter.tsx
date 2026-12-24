@@ -1,10 +1,12 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "cn";
 
+import { LetterSong } from "@/components/letters/letter-song";
 import { SheetShadow } from "@/components/letters/sheet-shadow";
 import { WaxSeal } from "@/components/mood-diary/wax-seal";
 import { MOOD_META } from "@/components/mood-diary/mood.constants";
 import type { Mood } from "@/features/diary/types/mood.types";
+import type { Song } from "@/features/songs/types/song.types";
 import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion";
 
 function stripGreeting(body: string) {
@@ -54,6 +56,7 @@ interface LetterPaperProps {
   mood: Mood | null;
   writtenOn: string;
   writtenAgo: string;
+  song?: Song | null;
   unfold?: boolean;
   greeting?: string;
   signOff?: string;
@@ -159,6 +162,7 @@ export function LetterPaper({
   mood,
   writtenOn,
   writtenAgo,
+  song,
   unfold = false,
   greeting = "Dear me,",
   signOff = "With love, past you ♡",
@@ -191,6 +195,17 @@ export function LetterPaper({
             creases={unfold && !prefersReducedMotion ? <Creases className="animate-crease-fade" /> : undefined}
           />
         </div>
+      )}
+
+      {song && (
+        <LetterSong
+          song={song}
+          className={
+            unfold
+              ? "motion-safe:animate-in motion-safe:fade-in motion-safe:fill-mode-backwards motion-safe:delay-[1950ms] motion-safe:duration-700"
+              : undefined
+          }
+        />
       )}
 
       <figcaption className="flex items-center justify-center gap-2 text-xs text-muted-foreground">

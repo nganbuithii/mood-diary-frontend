@@ -65,6 +65,7 @@ export function SharedLetterView({ token }: { token: string }) {
             unfold={opening.stage === "done"}
             body={opened.body}
             mood={opened.moodAtWriting}
+            song={opened.song}
             greeting={`Dear ${opened.recipientName ?? "you"},`}
             signOff={`With love, ${opened.senderName} ♡`}
             writtenOn={formatDate(new Date(opened.createdAt), "longDate")}

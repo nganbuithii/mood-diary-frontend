@@ -5,6 +5,7 @@ import {
   earliestDeliveryDay,
   latestDeliveryDay,
 } from "@/features/letters/utils/letter-dates";
+import type { Song } from "@/features/songs/types/song.types";
 import { formatDateKey, tryParseDateKey } from "@/lib/date";
 
 export type LetterRecipient = "me" | "someone";
@@ -18,6 +19,7 @@ const SAVE_DELAY_MS = 600;
 export interface LetterDraft {
   body: string;
   mood: Mood | null;
+  song?: Song | null;
   deliveryDay: Date;
   recipientName?: string;
   recipientEmail?: string;
@@ -54,7 +56,7 @@ export function useAutosaveLetterDraft(
   { recipient, paused = false }: { recipient: LetterRecipient; paused?: boolean },
 ) {
   const [isSaved, setIsSaved] = useState(false);
-  const { body, mood, deliveryDay, recipientName, recipientEmail } = current;
+  const { body, mood, song, deliveryDay, recipientName, recipientEmail } = current;
 
   useEffect(() => {
     if (paused) return;
@@ -65,6 +67,7 @@ export function useAutosaveLetterDraft(
           const stored: StoredDraft = {
             body,
             mood,
+            song,
             deliveryDay: formatDateKey(deliveryDay),
             recipientName,
             recipientEmail,
@@ -80,7 +83,7 @@ export function useAutosaveLetterDraft(
       }
     }, SAVE_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [body, mood, deliveryDay, recipientName, recipientEmail, recipient, paused]);
+  }, [body, mood, song, deliveryDay, recipientName, recipientEmail, recipient, paused]);
 
   return isSaved;
 }

@@ -86,6 +86,7 @@ export function LetterDetailView({ id }: { id: string }) {
             unfold={openStage === "done"}
             body={opened.body}
             mood={opened.moodAtWriting}
+            song={opened.song}
             writtenOn={formatDate(new Date(opened.createdAt), "longDate")}
             writtenAgo={`Written ${formatRelativeDay(new Date(opened.createdAt), today)}`}
           />
