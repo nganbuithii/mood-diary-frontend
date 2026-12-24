@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     default: "Mood Diary",
     template: "%s · Mood Diary",
   },
-  description: "Write a page today and seal it. One day, when you need it, it finds you again.",
+  description: "A private diary for how each day feels. When you need them, your own words come back to you.",
   applicationName: "Mood Diary",
   openGraph: {
     type: "website",
     siteName: "Mood Diary",
     title: "Mood Diary",
-    description: "Write a page today and seal it. One day, when you need it, it finds you again.",
+    description: "A private diary for how each day feels. When you need them, your own words come back to you.",
   },
   twitter: { card: "summary_large_image" },
 };

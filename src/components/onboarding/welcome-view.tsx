@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BellRing, BookHeart, Lock, Mail } from "lucide-react";
+import { BellRing, BookHeart, Lock, History } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "cn";
 
@@ -98,8 +98,8 @@ function StepHeading({
 }
 
 const PROMISES = [
-  { icon: BookHeart, title: "A page, then a seal", text: "A few words, maybe a photo or a song. Then choose the seal that fits the day." },
-  { icon: Mail, title: "It finds you again", text: "In a month, in a year, or on a hard day. You can write back to who you were." },
+  { icon: BookHeart, title: "A page for today", text: "A few words, maybe a photo or a song. Then choose how the day felt." },
+  { icon: History, title: "Read it again, if you like", text: "Ask for a page back in a month, in a year, or on a hard day. You can write back to who you were." },
   { icon: Lock, title: "Just for you", text: "No followers, no likes. Only you can read your pages." },
 ];
 

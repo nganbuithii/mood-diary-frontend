@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { SampleLetter } from "@/components/landing/sample-letter";
+import { SamplePage } from "@/components/landing/sample-page";
 import { Footer } from "@/components/layout/footer";
 import { PublicHeader } from "@/components/layout/public-header";
 import { ServerWarmUp } from "@/components/layout/server-wake-up-gate";
@@ -32,12 +32,12 @@ export default function LandingPage() {
           <div className="flex flex-col items-start gap-6">
             <h1 className="font-heading text-[2.5rem] leading-[1.08] sm:text-6xl lg:text-[4.25rem]">The diary that writes back</h1>
             <p className="max-w-[34ch] text-lg text-muted-foreground">
-              Write a page today and seal it. One day, when you need it, it finds you again.
+              A private diary for how each day feels. When you need them, your own words come back to you.
             </p>
             <Button size="xl" className="px-6" render={<Link href="/register">Write your first page</Link>} />
           </div>
           <div aria-live="polite">
-            <SampleLetter />
+            <SamplePage />
           </div>
         </section>
 
