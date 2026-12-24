@@ -11,7 +11,7 @@
 - Nothing is scored. No streaks, mood averages, countdown pressure or guilt. An empty day is just a day.
 - The hard-day page is offered, never forced: "You left something for a day like this."
 
-Avoid polaroids, washi tape, stickers, handwriting fonts, emoji, gradients, blurred glows, tilted cards and dashboard-style stat grids.
+Avoid polaroids, washi tape, stickers, handwriting fonts outside letters, emoji, gradients, blurred glows, tilted cards and dashboard-style stat grids.
 
 ## 2. Color
 
@@ -45,7 +45,8 @@ Literata and Manrope load through `next/font/google` with the `vietnamese` subse
 | Token | Font | Use for |
 |---|---|---|
 | `font-heading` | Literata | Titles |
-| `font-serif` | Literata | Anything a person wrote: pages, letters, replies, the address on an envelope |
+| `font-serif` | Literata | Anything a person wrote: pages, replies, the address on an envelope |
+| `font-hand` | Playwrite VN | Words on letter paper only, like a letter written by hand. Covers Vietnamese |
 | `font-signature` | Herr Von Muellerhoff | The logo only, signed like the end of a letter |
 | `font-sans` (default) | Manrope | Buttons, labels, navigation, dates, captions |
 
@@ -54,7 +55,7 @@ Text a person wrote is at least `text-lg` where it is read or written in full.
 ## 4. Objects
 
 - `Paper` (`components/notebook/paper.tsx`): a flat sheet with a solid bottom edge. No blur shadow.
-- Letters are the one place that looks real: paper grain (`letter-paper`, `paper-grain`), soft shadows (`SheetShadow`), wax with relief (`hasRelief`). A letter shows creases only while it unfolds; the sheet people read is flat.
+- Letters are the one place that looks real: paper grain (`letter-paper`, `paper-grain`), soft shadows (`SheetShadow`), wax with relief (`hasRelief`). A letter shows creases only while it unfolds; the sheet people read is flat. `letter-paper` is aged cream with blue ink in every theme (gray in Mono) and remaps the color tokens for anything placed on it.
 - `Envelope` (`components/letters/envelope.tsx`): sealed, opening or open. When it opens, leave room above for the flap.
 - `WaxSeal` (`components/mood-diary/wax-seal.tsx`): intact, pressing or broken.
 - `MonthSeals` (`components/mood-diary/month-seals.tsx`): a month as seals. Empty days show only their number.

@@ -199,7 +199,7 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
   }
 
   const nameGreeting = (
-    <div className="flex items-baseline font-heading text-3xl text-foreground">
+    <div className="flex items-baseline font-hand text-2xl leading-relaxed">
       <label htmlFor="recipient-name">Dear</label>
       <input
         id="recipient-name"
@@ -209,7 +209,7 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
         autoComplete="off"
         placeholder="their name"
         onChange={(event) => setRecipientName(event.target.value)}
-        style={{ width: `${Math.max(recipientName.length, 9) * 0.5 + 0.75}em` }}
+        style={{ width: `${Math.max(recipientName.length, 9) * 0.72 + 0.75}em` }}
         className="mx-2 min-w-0 max-w-[60vw] border-b border-dashed border-foreground/25 bg-transparent px-0.5 text-foreground outline-none placeholder:text-muted-foreground/60 focus-visible:border-primary-hover"
       />
       <span aria-hidden>,</span>

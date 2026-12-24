@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Herr_Von_Muellerhoff, Literata, Manrope } from "next/font/google";
+import { Herr_Von_Muellerhoff, Literata, Manrope, Playwrite_VN } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
@@ -18,6 +18,10 @@ const signature = Herr_Von_Muellerhoff({
   variable: "--font-herr-von-muellerhoff",
   weight: "400",
   subsets: ["latin"],
+});
+
+const handwriting = Playwrite_VN({
+  variable: "--font-playwrite-vn",
 });
 
 export const metadata: Metadata = {
@@ -43,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${manrope.variable} ${literata.variable} ${signature.variable} h-full antialiased`}
+      className={`${manrope.variable} ${literata.variable} ${signature.variable} ${handwriting.variable} h-full antialiased`}
     >
       <head>
         {/* Runs before first paint so a dark-mode user never sees a flash of the light theme. */}

@@ -15,9 +15,9 @@ function stripGreeting(body: string) {
 export function LetterPreview({ preview }: { preview: string | null }) {
   return (
     <div aria-hidden className="px-[9%] pt-[7%]">
-      <p className="font-heading text-base leading-5 text-foreground/80">Dear me,</p>
+      <p className="font-hand text-sm leading-6 text-foreground/85">Dear me,</p>
       {preview && (
-        <p className="line-clamp-2 text-xs leading-5 whitespace-pre-line text-foreground/65">
+        <p className="line-clamp-2 font-hand text-[0.6875rem] leading-6 whitespace-pre-line text-foreground/75">
           {stripGreeting(preview)}
         </p>
       )}
@@ -39,7 +39,7 @@ function Fold({ className }: { className: string }) {
   return (
     <span aria-hidden className={cn("pointer-events-none absolute inset-x-0", className)}>
       <span className="absolute inset-x-0 top-0 h-px bg-foreground/[0.09]" />
-      <span className="absolute inset-x-0 top-px h-px bg-white/70 dark:bg-white/[0.06]" />
+      <span className="absolute inset-x-0 top-px h-px bg-white/45" />
     </span>
   );
 }
@@ -93,14 +93,14 @@ function Sheet({
       {creases}
 
       <div className="relative flex flex-col">
-        <p className="self-end font-heading text-xl text-foreground/70">{writtenOn}</p>
+        <p className="self-end font-hand text-sm leading-8 text-foreground/80 sm:text-base">{writtenOn}</p>
 
-        <p className="mt-8 font-heading text-3xl text-foreground">{greeting}</p>
-        <p className="mt-4 font-serif text-lg leading-8 whitespace-pre-wrap text-foreground sm:text-xl sm:leading-9">
+        <p className="mt-6 font-hand text-2xl leading-relaxed">{greeting}</p>
+        <p className="mt-3 font-hand text-base leading-9 break-words whitespace-pre-wrap sm:text-lg sm:leading-10">
           {stripGreeting(body)}
         </p>
 
-        <p className="mt-10 flex flex-col font-heading text-2xl leading-snug text-foreground/85">
+        <p className="mt-10 flex flex-col font-hand text-lg leading-10 sm:text-xl">
           <span>{closing}</span>
           {name && <span className="pl-6">{name}</span>}
         </p>
@@ -134,7 +134,7 @@ function FoldPanel({
         {sheet}
         <span
           className={cn(
-            "absolute inset-0 bg-[rgb(30_8_16)]",
+            "absolute inset-0 bg-[rgb(45_28_10)]",
             isTop ? "animate-fold-shade-top" : "animate-fold-shade-bottom",
           )}
         />
