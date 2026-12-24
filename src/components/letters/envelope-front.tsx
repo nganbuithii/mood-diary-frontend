@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { cn } from "cn";
 
+import { getProvinceStamp } from "@/components/letters/province-stamps";
 import { getMoodWax } from "@/components/mood-diary/wax-seal";
 import type { Mood } from "@/features/diary/types/mood.types";
 import { formatDate } from "@/lib/date";
@@ -43,13 +44,37 @@ function Stamp({ mood }: { mood: Mood | null }) {
   );
 }
 
+function PlaceStamp({ place }: { place: string }) {
+  const stamp = getProvinceStamp(place);
+  if (!stamp) return null;
+
+  return (
+    <g transform="rotate(-2 703 156)">
+      <rect x="632" y="70" width="142" height="172" fill="#fbf5e6" className="[filter:drop-shadow(0_3px_3px_var(--shade-strong))]" />
+      <rect x="632" y="70" width="142" height="172" fill="none" stroke="var(--envelope)" strokeWidth="9" strokeDasharray="0 15.7" strokeLinecap="round" />
+      <g
+        transform="translate(646 82) scale(1.14 1.2)"
+        color={stamp.ink}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      >
+        {stamp.drawing}
+      </g>
+    </g>
+  );
+}
+
 function Postmark({ date, place }: { date: Date; place?: string | null }) {
   const id = useId();
+  const besideTwoStamps = getProvinceStamp(place) !== undefined;
 
   return (
     <g fill="none" stroke="var(--postmark)" strokeWidth="4" transform="rotate(-9 690 170)">
       <path d="M778 132q22-14 44 0t44 0 44 0M784 160q22-14 44 0t44 0 44 0M784 188q22-14 44 0t44 0 44 0M776 216q22-14 44 0t44 0 44 0" />
-      <g transform="translate(667 170) scale(1.3)">
+      <g transform={`translate(${besideTwoStamps ? 533 : 667} 170) scale(1.3)`}>
         <circle r="82" strokeWidth="3.2" />
         <circle r="51" strokeWidth="2" />
         <path id={id} d="M-47.5 38.6a60 60 0 1 1 95 0" stroke="none" />
@@ -109,12 +134,18 @@ export function EnvelopeFront({ mood, address, from, postedOn, postedFrom }: Env
           Mood Diary
         </text>
         <Stamp mood={mood} />
+        {postedFrom && <PlaceStamp place={postedFrom} />}
         {postedOn && <Postmark date={postedOn} place={postedFrom} />}
         <AirmailLabel />
       </svg>
 
       {from && (
-        <span className="absolute top-[32%] left-[6.6%] max-w-[48%] truncate font-hand text-[3.6cqi] leading-[2] text-foreground">
+        <span
+          className={cn(
+            "absolute top-[32%] left-[6.6%] truncate font-hand text-[3.6cqi] leading-[2] text-foreground",
+            getProvinceStamp(postedFrom) ? "max-w-[36%]" : "max-w-[48%]",
+          )}
+        >
           {from}
         </span>
       )}
