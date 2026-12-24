@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Dancing_Script, Manrope } from "next/font/google";
+import { Literata, Manrope } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
@@ -9,14 +9,8 @@ const manrope = Manrope({
   subsets: ["latin", "vietnamese"],
 });
 
-const cormorant = Cormorant_Garamond({
-  weight: ["500", "600", "700"],
-  variable: "--font-cormorant",
-  subsets: ["latin", "vietnamese"],
-});
-
-const dancingScript = Dancing_Script({
-  variable: "--font-dancing-script",
+const literata = Literata({
+  variable: "--font-literata",
   subsets: ["latin", "vietnamese"],
 });
 
@@ -25,13 +19,13 @@ export const metadata: Metadata = {
     default: "Mood Diary",
     template: "%s · Mood Diary",
   },
-  description: "A warm little journal for how each day feels, and letters to the people you love.",
+  description: "Write a page today and seal it. One day, when you need it, it finds you again.",
   applicationName: "Mood Diary",
   openGraph: {
     type: "website",
     siteName: "Mood Diary",
     title: "Mood Diary",
-    description: "A warm little journal for how each day feels, and letters to the people you love.",
+    description: "Write a page today and seal it. One day, when you need it, it finds you again.",
   },
   twitter: { card: "summary_large_image" },
 };
@@ -43,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${manrope.variable} ${cormorant.variable} ${dancingScript.variable} h-full antialiased`}
+      className={`${manrope.variable} ${literata.variable} h-full antialiased`}
     >
       <head>
         {/* Runs before first paint so a dark-mode user never sees a flash of the light theme. */}

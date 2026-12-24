@@ -9,6 +9,11 @@ export interface DiaryEntryDto {
   photoUrls: string[];
   song: Song | null;
   isFavorite: boolean;
+  returnOn: string | null;
+  returnOnHardDay: boolean;
+  returnedAt: string | null;
+  reply: string | null;
+  repliedAt: string | null;
   createdAt: string;
   updatedAt: string;
 }

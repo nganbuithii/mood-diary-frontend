@@ -7,9 +7,7 @@ export const diaryKeys = {
   feed: (filters: DiaryFeedFilters & { limit: number }) => [...diaryKeys.feeds(), filters] as const,
   allStats: () => [...diaryKeys.all, "stats"] as const,
   stats: (month: string) => [...diaryKeys.allStats(), month] as const,
-  streaks: () => [...diaryKeys.all, "streak"] as const,
-  streak: (date: string) => [...diaryKeys.streaks(), date] as const,
-  memories: () => [...diaryKeys.all, "memory"] as const,
-  memory: (date: string) => [...diaryKeys.memories(), date] as const,
+  waiting: () => [...diaryKeys.all, "waiting"] as const,
+  waitingOn: (date: string) => [...diaryKeys.waiting(), date] as const,
   setFavorite: () => [...diaryKeys.all, "set-favorite"] as const,
 };

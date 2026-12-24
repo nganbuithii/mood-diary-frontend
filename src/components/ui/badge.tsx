@@ -5,7 +5,7 @@ const badgeVariants = cva("inline-flex shrink-0 items-center rounded-full px-2.5
   variants: {
     variant: {
       default: "bg-primary font-medium text-primary-foreground",
-      soft: "bg-accent-green/40 font-semibold text-foreground",
+      soft: "bg-secondary font-semibold text-foreground",
       muted: "bg-muted font-medium text-muted-foreground",
     },
   },

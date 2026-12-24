@@ -22,14 +22,14 @@ function isActivePath(pathname: string, href: string) {
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-20 border-b border-border/60 bg-surface/90 backdrop-blur supports-[backdrop-filter]:bg-surface/75">
+    <header className="sticky top-0 z-20 bg-background">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-8 px-4 sm:px-6 lg:px-10">
         <Link
           href="/home"
           aria-label="Mood Diary home"
           className="group shrink-0 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
         >
-          <Logo className="[&_svg]:size-10" wordmarkClassName="text-[1.9rem]" />
+          <Logo />
         </Link>
 
         <NavTabs className="hidden md:flex" />
@@ -66,13 +66,13 @@ function NavTabs({ className }: { className?: string }) {
               isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
-            <span className={cn(isActive && "underline decoration-primary-hover decoration-2 underline-offset-8")}>
+            <span className={cn(isActive && "underline decoration-primary decoration-2 underline-offset-8")}>
               {label}
             </span>
             {badge > 0 && (
               <span
                 aria-hidden
-                className="flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-primary-hover px-1 text-[0.65rem] font-bold text-primary-foreground"
+                className="flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-primary px-1 text-[0.65rem] font-bold text-primary-foreground"
               >
                 {badge}
               </span>

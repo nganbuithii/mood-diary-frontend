@@ -15,7 +15,7 @@ function EmptyState({ illustration, title, description, action, className }: Emp
     <div
       data-slot="empty-state"
       className={cn(
-        "flex flex-col items-center gap-3 rounded-[2rem] bg-surface/70 px-6 py-14 text-center ring-1 ring-foreground/5",
+        "flex flex-col items-center gap-3 rounded-lg bg-surface/70 px-6 py-14 text-center ring-1 ring-foreground/5",
         className,
       )}
     >
@@ -33,12 +33,12 @@ function ErrorState({ message, onRetry, className }: { message: string; onRetry:
       role="alert"
       data-slot="error-state"
       className={cn(
-        "flex flex-col items-center gap-3 rounded-3xl border border-dashed border-border bg-surface/60 px-6 py-16 text-center",
+        "flex flex-col items-center gap-3 rounded-lg border border-dashed border-border bg-surface/60 px-6 py-16 text-center",
         className,
       )}
     >
       <p className="text-sm text-muted-foreground">{message}</p>
-      <Button type="button" variant="outline" className="rounded-full" onClick={onRetry}>
+      <Button type="button" variant="outline" onClick={onRetry}>
         Retry
       </Button>
     </div>

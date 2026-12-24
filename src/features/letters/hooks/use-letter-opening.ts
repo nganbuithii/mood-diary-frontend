@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion";
 
-const OPENING_MS = 1900;
+export const OPENING_MS = 1900;
 
 export type OpeningStage = "idle" | "opening" | "done";
 

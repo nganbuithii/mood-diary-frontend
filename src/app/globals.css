@@ -11,26 +11,20 @@
   --color-surface: var(--surface);
   --color-primary-hover: var(--primary-hover);
   --color-success: var(--success);
-  --color-accent-green: var(--accent-green);
-  --color-accent-blue: var(--accent-blue);
-  --color-mood-very-sad: var(--mood-very-sad);
-  --color-mood-sad: var(--mood-sad);
-  --color-mood-neutral: var(--mood-neutral);
-  --color-mood-happy: var(--mood-happy);
-  --color-mood-very-happy: var(--mood-very-happy);
+  --color-envelope: var(--envelope);
+  --color-envelope-shade: var(--envelope-shade);
+  --color-envelope-deep: var(--envelope-deep);
+  --color-edge: var(--edge);
+  --color-deep: var(--deep);
+  --color-on-deep: var(--on-deep);
   --color-chart-mood-very-sad: var(--chart-mood-very-sad);
   --color-chart-mood-sad: var(--chart-mood-sad);
   --color-chart-mood-neutral: var(--chart-mood-neutral);
   --color-chart-mood-happy: var(--chart-mood-happy);
   --color-chart-mood-very-happy: var(--chart-mood-very-happy);
-  --color-ink-mood-very-sad: color-mix(in oklch, var(--chart-mood-very-sad), var(--foreground) 35%);
-  --color-ink-mood-sad: color-mix(in oklch, var(--chart-mood-sad), var(--foreground) 35%);
-  --color-ink-mood-neutral: color-mix(in oklch, var(--chart-mood-neutral), var(--foreground) 35%);
-  --color-ink-mood-happy: color-mix(in oklch, var(--chart-mood-happy), var(--foreground) 35%);
-  --color-ink-mood-very-happy: color-mix(in oklch, var(--chart-mood-very-happy), var(--foreground) 35%);
   --font-sans: var(--font-manrope);
-  --font-heading: var(--font-cormorant);
-  --font-hand: var(--font-dancing-script);
+  --font-heading: var(--font-literata);
+  --font-serif: var(--font-literata);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -70,59 +64,57 @@
 }
 
 :root {
-  /* Base */
-  --background: #fff9f0;
-  --surface: #fffcf7;
-  --foreground: #38302e;
+  color-scheme: light;
 
-  /* Brand */
-  --primary: #efa6b5;
-  --primary-hover: #d9788e;
-  --secondary: #c9b8e4;
+  /* Base: rose field, paper sheets, plum ink */
+  --background: #e9adb6;
+  --surface: #fffafa;
+  --foreground: #32101d;
 
-  /* Accent */
-  --accent-green: #a9bfa3;
-  --accent-blue: #b8d4e3;
+  /* Brand: wax red */
+  --primary: #8f1f35;
+  --primary-hover: #761428;
+  --primary-foreground: #ffffff;
+  --secondary: #f8dcde;
+
+  /* Paper goods */
+  --envelope: #f8dcde;
+  --envelope-shade: #f1ccd0;
+  --envelope-deep: #d9a3ac;
+  --edge: #cf8b97;
+  --deep: #4b1428;
+  --on-deep: #fbe9ea;
 
   /* Semantic */
-  --destructive: #c85c6c;
-  --success: #7e9f78;
-  --border: #b9a9a1;
+  --destructive: #a01414;
+  --success: #3f6b4e;
+  --border: #cf8f9a;
 
-  /* Mood */
-  --mood-very-sad: #afc8dc;
-  --mood-sad: #b8c7a8;
-  --mood-neutral: #e7d8b5;
-  --mood-happy: #f2c5cf;
-  --mood-very-happy: #d2bde8;
-
-  /* Mood colors for charts: the same hues as above, stepped so all five stay apart side by side,
-     including for color-blind readers (checked pairwise against --surface). The pastels above
-     are too light for chart marks; keep using them for UI. */
-  --chart-mood-very-sad: #4489bb;
-  --chart-mood-sad: #94b866;
-  --chart-mood-neutral: #846715;
-  --chart-mood-happy: #bb6d81;
-  --chart-mood-very-happy: #c29ee6;
+  /* Chart marks follow the wax seal hues. "Terrible" is slate on purpose, so it is kept apart
+     from the others by lightness; every pair passes the color-blind check against --surface. */
+  --chart-mood-very-sad: #524b60;
+  --chart-mood-sad: #2f7fc4;
+  --chart-mood-neutral: #b8860b;
+  --chart-mood-happy: #c23f5a;
+  --chart-mood-very-happy: #9a6fd0;
 
   --card: var(--surface);
   --card-foreground: var(--foreground);
   --popover: var(--surface);
   --popover-foreground: var(--foreground);
-  --primary-foreground: var(--foreground);
   --secondary-foreground: var(--foreground);
   --muted: color-mix(in oklch, var(--surface), var(--border) 18%);
-  --muted-foreground: #766b67;
+  --muted-foreground: #69323f;
   --accent: color-mix(in oklch, var(--surface), var(--secondary) 20%);
   --accent-foreground: var(--foreground);
-  --input: var(--border);
-  --ring: var(--primary-hover);
+  --input: #b3707d;
+  --ring: var(--primary);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
+  --radius: 0.375rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -133,49 +125,37 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
-/* A warm "late-night journal" take on the light palette, not a plain inverted gray.
-   Tokens derived from these in :root (--card, --muted, --accent, --input, --ring, ...)
-   follow along automatically, so only the base colors are redefined here. */
+/* Only the base colors are redefined; --card, --muted, --accent and --ring derive from them. */
 .dark {
   color-scheme: dark;
 
-  /* Base */
-  --background: #1d1719;
-  --surface: #282023;
-  --foreground: #f4e9e4;
+  --background: #2c101b;
+  --surface: #432430;
+  --foreground: #f8e6e7;
 
-  /* Brand */
-  --primary: #d98a9c;
-  --primary-hover: #f0a6b6;
-  --secondary: #9f8cc4;
+  --primary: #f3b5bf;
+  --primary-hover: #ffd0d6;
+  --primary-foreground: #32101d;
+  --secondary: #6d3546;
 
-  /* Accent */
-  --accent-green: #7f9878;
-  --accent-blue: #7d9fb3;
+  --envelope: #6d3546;
+  --envelope-shade: #5e2b3b;
+  --envelope-deep: #421a28;
+  --edge: #1c0911;
+  --deep: #1b0810;
+  --on-deep: #fbe9ea;
 
-  /* Semantic */
-  --destructive: #e57f8e;
-  --success: #9cbf95;
-  --border: #5c4d4f;
+  --destructive: #ffa3a3;
+  --success: #a8cfa0;
+  --border: #6b4450;
+  --input: #a57683;
+  --muted-foreground: #d9b2b9;
 
-  /* Mood: deeper versions, so the light ink of MoodFace and labels stays readable on them */
-  --mood-very-sad: #526a83;
-  --mood-sad: #5e6d53;
-  --mood-neutral: #756848;
-  --mood-happy: #905866;
-  --mood-very-happy: #74608e;
-
-  /* Re-stepped against the dark --surface, not just inverted */
-  --chart-mood-very-sad: #438dc2;
-  --chart-mood-sad: #506e23;
-  --chart-mood-neutral: #ac8825;
-  --chart-mood-happy: #cb6e88;
-  --chart-mood-very-happy: #735092;
-
-  /* Text on the pink/lilac buttons stays dark, like in the light theme */
-  --primary-foreground: #2a1f22;
-  --secondary-foreground: #2a1f22;
-  --muted-foreground: #b9aaa5;
+  --chart-mood-very-sad: #c4bdcf;
+  --chart-mood-sad: #3f87d6;
+  --chart-mood-neutral: #b98a22;
+  --chart-mood-happy: #e8708a;
+  --chart-mood-very-happy: #8f66cc;
 
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
@@ -187,44 +167,47 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
-/* Mono style: black and white UI; mood colors stay so moods remain readable at a glance. */
+/* Mono style: black and white UI; the seals keep their colors so moods stay readable at a glance. */
 .mono {
-  --background: #fafafa;
+  --background: #ececec;
   --surface: #ffffff;
   --foreground: #111111;
   --primary: #111111;
   --primary-hover: #000000;
   --primary-foreground: #ffffff;
-  --secondary: #e5e5e5;
-  --secondary-foreground: #111111;
-  --accent-green: #d4d4d4;
-  --accent-blue: #e5e5e5;
-  --border: #d4d4d4;
-  --muted-foreground: #6b6b6b;
+  --secondary: #e0e0e0;
+  --envelope: #f7f7f7;
+  --envelope-shade: #e6e6e6;
+  --envelope-deep: #bdbdbd;
+  --edge: #c4c4c4;
+  --deep: #161616;
+  --on-deep: #f5f5f5;
+  --border: #c9c9c9;
+  --input: #8a8a8a;
+  --muted-foreground: #555555;
 }
 
 .mono.dark {
   --background: #0d0d0d;
-  --surface: #171717;
+  --surface: #1c1c1c;
   --foreground: #f2f2f2;
   --primary: #f2f2f2;
   --primary-hover: #ffffff;
   --primary-foreground: #0d0d0d;
-  --secondary: #2e2e2e;
-  --secondary-foreground: #f2f2f2;
-  --accent-green: #3a3a3a;
-  --accent-blue: #2e2e2e;
+  --secondary: #333333;
+  --envelope: #3a3a3a;
+  --envelope-shade: #303030;
+  --envelope-deep: #202020;
+  --edge: #000000;
+  --deep: #050505;
   --border: #383838;
-  --muted-foreground: #a3a3a3;
+  --input: #7a7a7a;
+  --muted-foreground: #a8a8a8;
 }
 
-/* The close-the-page ritual: the stamp lands, its ink spreads, then the page dries. */
 @theme {
   --animate-stamp-press: stamp-press 560ms cubic-bezier(0.2, 0.8, 0.2, 1) 150ms both;
-  --animate-ink-bleed: ink-bleed 1300ms ease-out 450ms both;
-  --animate-ink-dry: ink-dry 1500ms ease-out 550ms both;
-  --animate-page-dry: page-dry 1600ms ease-out both;
-  --animate-settle-in: settle-in 500ms ease-out 1500ms both;
+  --animate-rise: rise 550ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-seal-break-left: seal-break-left 900ms ease-in both;
   --animate-seal-break-right: seal-break-right 900ms ease-in both;
   --animate-letter-drop: letter-drop 700ms cubic-bezier(0.4, 0, 0.2, 1) both;
@@ -252,35 +235,10 @@
       transform: none;
     }
   }
-  @keyframes ink-bleed {
-    0% {
-      opacity: 0;
-      transform: scale(0.7);
-    }
-    30% {
-      opacity: 0.4;
-    }
-    100% {
-      opacity: 0;
-      transform: scale(1.3);
-    }
-  }
-  @keyframes ink-dry {
+  @keyframes rise {
     from {
-      filter: saturate(1.6) brightness(0.8);
-    }
-    to {
-      filter: none;
-    }
-  }
-  @keyframes page-dry {
-    from {
-      opacity: 0.5;
-      filter: blur(0.6px);
-    }
-    to {
-      opacity: 1;
-      filter: none;
+      opacity: 0;
+      transform: translateY(28px);
     }
   }
   @keyframes seal-break-left {
@@ -354,20 +312,6 @@
       transform: translateY(-2px) rotate(-0.6deg);
     }
   }
-  @keyframes settle-in {
-    from {
-      opacity: 0;
-      transform: translateY(4px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-}
-
-@utility paper-grain {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.22  0 0 0 0.1 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
 }
 
 @layer base {
@@ -381,8 +325,9 @@
     @apply font-sans;
   }
   .font-heading {
-    font-weight: 600;
-    letter-spacing: -0.005em;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
     --tw-numeric-figure: lining-nums;
     font-variant-numeric: lining-nums;
   }

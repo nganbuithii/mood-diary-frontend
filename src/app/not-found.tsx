@@ -15,7 +15,7 @@ export default function NotFound() {
         className="w-full max-w-md"
         title="This page wandered off"
         description="The link may be old or mistyped. Let's get you back to your diary."
-        action={<Button className="rounded-full" render={<Link href="/home">Back to my diary</Link>} />}
+        action={<Button render={<Link href="/home">Back to my diary</Link>} />}
       />
     </main>
   );

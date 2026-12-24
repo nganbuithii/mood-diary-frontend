@@ -79,7 +79,7 @@ export function AvatarUpload({
       <div className="relative inline-flex">
         <span
           className={cn(
-            "relative flex items-center justify-center overflow-hidden rounded-full bg-primary/20 font-heading text-foreground ring-4 ring-surface",
+            "relative flex items-center justify-center overflow-hidden rounded-full bg-envelope-deep font-heading text-foreground ring-4 ring-surface",
             SIZE_CLASSES[size],
           )}
         >

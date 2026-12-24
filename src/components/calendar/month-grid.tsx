@@ -4,7 +4,7 @@ import { Plus } from "lucide-react";
 import { cn } from "cn";
 
 import { Paper } from "@/components/notebook/paper";
-import { MoodAvatar } from "@/components/mood-diary/mood-avatar";
+import { WaxSeal } from "@/components/mood-diary/wax-seal";
 import { MOOD_META } from "@/components/mood-diary/mood.constants";
 import { canOpenDay, formatDate, formatDateKey, isSameDay } from "@/lib/date";
 import type { DiaryEntryDto } from "@/features/diary/types/diary-entry.types";
@@ -21,7 +21,7 @@ interface MonthGridProps {
 
 export function MonthGrid({ days, currentMonth, today, entries, onSelectDay }: MonthGridProps) {
   return (
-    <Paper stacked className="overflow-hidden">
+    <Paper className="overflow-hidden">
       <div className="grid grid-cols-7 border-b border-border/60">
         {WEEKDAY_LABELS.map((label) => (
           <div key={label} className="px-2 py-3 text-center text-xs font-semibold text-muted-foreground">
@@ -56,7 +56,6 @@ export function MonthGrid({ days, currentMonth, today, entries, onSelectDay }: M
               onClick={() => onSelectDay(date)}
               className={cn(
                 "group relative flex min-h-20 min-w-0 flex-col gap-1 border-r border-b border-border/40 p-1.5 text-left transition-colors outline-none nth-[7n]:border-r-0 focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset disabled:cursor-default sm:p-2 md:min-h-28",
-                meta && inCurrentMonth && meta.bgClassSoft,
                 !meta && isSelectable && "hover:bg-primary/5",
                 !inCurrentMonth && "text-muted-foreground/40",
                 inCurrentMonth && !isSelectable && "text-muted-foreground/50",
@@ -80,9 +79,9 @@ export function MonthGrid({ days, currentMonth, today, entries, onSelectDay }: M
 
               {meta && inCurrentMonth ? (
                 <span className="flex min-w-0 flex-1 flex-col items-center gap-1 md:items-start">
-                  <MoodAvatar
+                  <WaxSeal
                     mood={meta.value}
-                    className="size-7 transition-transform group-hover:-translate-y-0.5 sm:size-8"
+                    className="w-full max-w-9 transition-transform group-hover:-translate-y-0.5 md:max-w-12"
                   />
                   {entry?.note && (
                     <span className="hidden text-[0.7rem] leading-snug text-foreground/70 md:line-clamp-2">

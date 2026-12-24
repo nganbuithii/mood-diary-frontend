@@ -1,13 +1,10 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "cn";
 
-import { MoodAvatar } from "@/components/mood-diary/mood-avatar";
+import { WaxSeal } from "@/components/mood-diary/wax-seal";
 import { MOOD_META } from "@/components/mood-diary/mood.constants";
 import type { Mood } from "@/features/diary/types/mood.types";
 import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion";
-
-const RULED_PAPER =
-  "[background-image:repeating-linear-gradient(to_bottom,transparent_0,transparent_calc(var(--line)-1px),color-mix(in_oklch,var(--border),transparent_45%)_calc(var(--line)-1px),color-mix(in_oklch,var(--border),transparent_45%)_var(--line))]";
 
 function stripGreeting(body: string) {
   return body.replace(/^dear (future )?me,?\s*/i, "");
@@ -16,10 +13,10 @@ function stripGreeting(body: string) {
 /** The first lines of a read letter, peeking out of its envelope. */
 export function LetterPreview({ preview }: { preview: string | null }) {
   return (
-    <div aria-hidden className={cn("px-[9%] pt-[7%] [--line:1.2rem]", RULED_PAPER)}>
-      <p className="font-hand text-base leading-[var(--line)] text-foreground/80">Dear me,</p>
+    <div aria-hidden className={"px-[9%] pt-[7%]"}>
+      <p className="font-heading text-base leading-5 text-foreground/80">Dear me,</p>
       {preview && (
-        <p className="line-clamp-2 text-xs leading-[var(--line)] whitespace-pre-line text-foreground/65">
+        <p className="line-clamp-2 text-xs leading-5 whitespace-pre-line text-foreground/65">
           {stripGreeting(preview)}
         </p>
       )}
@@ -31,7 +28,6 @@ export function LetterPreview({ preview }: { preview: string | null }) {
 export function FoldedLetter() {
   return (
     <div aria-hidden className={cn("absolute inset-0", PAPER_TONE)}>
-      <span className="absolute inset-0 paper-grain" />
       <span className="absolute inset-x-0 top-[38%] h-px bg-foreground/[0.08]" />
       <span className="absolute inset-x-0 top-[38%] h-[62%] bg-linear-to-b from-foreground/[0.04] to-transparent" />
     </div>
@@ -62,7 +58,7 @@ interface LetterPaperProps {
   signOff?: string;
 }
 
-const PAPER_TONE = "bg-[color-mix(in_oklch,var(--surface),#f4e7cf_22%)] dark:bg-[color-mix(in_oklch,var(--surface),#f4e7cf_6%)]";
+const PAPER_TONE = "bg-surface";
 const BACKFACE_HIDDEN = "[backface-visibility:hidden]";
 
 function Sheet({
@@ -77,12 +73,11 @@ function Sheet({
   return (
     <div
       className={cn(
-        "relative min-h-[26rem] overflow-hidden rounded-[2px] px-8 py-12 ring-1 ring-foreground/[0.06] sm:min-h-[32rem] sm:px-14 sm:py-14",
+        "relative min-h-[26rem] overflow-hidden rounded-[2px] px-8 py-12 sm:min-h-[32rem] sm:px-14 sm:py-14",
         PAPER_TONE,
         className,
       )}
     >
-      <span aria-hidden className="pointer-events-none absolute inset-0 paper-grain" />
       <span
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-1/3 h-1/3 bg-linear-to-b from-foreground/[0.035] via-transparent to-foreground/[0.02]"
@@ -91,14 +86,14 @@ function Sheet({
       <Fold className="top-2/3" />
 
       <div className="relative flex flex-col">
-        <p className="self-end font-hand text-xl text-foreground/70">{writtenOn}</p>
+        <p className="self-end font-heading text-xl text-foreground/70">{writtenOn}</p>
 
-        <p className="mt-8 font-hand text-3xl text-foreground">{greeting}</p>
-        <p className="mt-4 font-heading text-[1.2rem] leading-8 whitespace-pre-wrap text-foreground/90 sm:text-[1.3rem] sm:leading-9">
+        <p className="mt-8 font-heading text-3xl text-foreground">{greeting}</p>
+        <p className="mt-4 font-serif text-lg leading-8 whitespace-pre-wrap text-foreground sm:text-xl sm:leading-9">
           {stripGreeting(body)}
         </p>
 
-        <p className="mt-10 flex flex-col font-hand text-2xl leading-snug text-foreground/85">
+        <p className="mt-10 flex flex-col font-heading text-2xl leading-snug text-foreground/85">
           <span>{closing}</span>
           {name && <span className="pl-6">{name}</span>}
         </p>
@@ -110,7 +105,7 @@ function Sheet({
 const UNFOLD_MS = 1950;
 
 const SHEET_SHADOW =
-  "shadow-[0_1px_1px_rgb(0_0_0/0.04),0_6px_14px_-4px_rgb(60_40_20/0.12),0_24px_48px_-20px_rgb(60_40_20/0.22)]";
+  "shadow-[0_14px_0_var(--edge)]";
 
 /** One third of the sheet, hinged on its fold line, opening from flat against the middle third. */
 function FoldPanel({
@@ -148,7 +143,6 @@ function FoldPanel({
           BACKFACE_HIDDEN,
         )}
       >
-        <span className="absolute inset-0 paper-grain" />
         <span className="absolute inset-0 bg-foreground/[0.04]" />
       </div>
     </div>
@@ -189,7 +183,7 @@ export function LetterPaper({
       )}
 
       <figcaption className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
-        {mood && <MoodAvatar mood={mood} className="size-5" />}
+        {mood && <WaxSeal mood={mood} className="size-5" />}
         <span>
           {writtenAgo}
           {mood && ` · feeling ${MOOD_META[mood].label.toLowerCase()}`}

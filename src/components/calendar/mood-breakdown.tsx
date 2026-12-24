@@ -3,7 +3,7 @@
 import { cn } from "cn";
 
 import { ChartTooltip, useMarkTooltip } from "@/components/calendar/chart-tooltip";
-import { MoodAvatar } from "@/components/mood-diary/mood-avatar";
+import { WaxSeal } from "@/components/mood-diary/wax-seal";
 import { MOOD_OPTIONS } from "@/components/mood-diary/mood.constants";
 import type { MoodPeriodStatsDto } from "@/features/diary/types/mood-stats.types";
 import { pluralize } from "@/lib/utils";
@@ -68,7 +68,7 @@ export function MoodBreakdown({ stats, monthLabel }: { stats: MoodPeriodStatsDto
           return (
             <li key={mood.value} className={cn("flex items-center gap-2", count === 0 && "opacity-50")}>
               <span aria-hidden className={cn("h-3 w-3 shrink-0 rounded-[3px]", mood.chartBgClass)} />
-              <MoodAvatar aria-hidden mood={mood.value} className="size-6 p-0.5" />
+              <WaxSeal mood={mood.value} className="size-6" />
               <span className="flex min-w-0 flex-col leading-tight">
                 <span className="text-sm text-foreground">{mood.label}</span>
                 <span className="text-xs text-muted-foreground tabular-nums">

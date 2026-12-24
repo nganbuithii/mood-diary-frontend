@@ -42,13 +42,13 @@ function ConfirmBar({
         <div>{message}</div>
       </div>
       <div className="flex shrink-0 gap-2 self-end sm:self-auto">
-        <Button type="button" variant="outline" className="rounded-full" disabled={isPending} onClick={onCancel}>
+        <Button type="button" variant="outline" disabled={isPending} onClick={onCancel}>
           {cancelLabel}
         </Button>
         <Button
           type="button"
           variant={tone === "destructive" ? "destructive" : "default"}
-          className="min-w-24 rounded-full"
+          className="min-w-24"
           disabled={isPending}
           onClick={onConfirm}
         >

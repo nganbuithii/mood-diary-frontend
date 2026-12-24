@@ -6,9 +6,12 @@ import type {
   UpsertDiaryEntryRequest,
 } from "@/features/diary/types/diary-entry.types";
 import type { DiaryFeedPageDto, DiaryFeedQuery } from "@/features/diary/types/diary-feed.types";
-import type { DailyMemoryResponseDto, LittleMemoryDto } from "@/features/diary/types/little-memory.types";
+import type {
+  ReplyToPageRequest,
+  SchedulePageReturnRequest,
+  WaitingPagesDto,
+} from "@/features/diary/types/page-return.types";
 import type { MoodStatsDto } from "@/features/diary/types/mood-stats.types";
-import type { MoodStreakDto } from "@/features/diary/types/mood-streak.types";
 
 const UPSERT_WITH_PHOTOS_TIMEOUT_MS = 90 * SECOND_MS;
 
@@ -30,14 +33,24 @@ export async function getMoodStats(month: string): Promise<MoodStatsDto> {
   return data;
 }
 
-export async function getMoodStreak(date: string): Promise<MoodStreakDto> {
-  const { data } = await apiClient.get<MoodStreakDto>("/diaries/streak", { params: { date } });
+export async function getWaitingPages(date: string): Promise<WaitingPagesDto> {
+  const { data } = await apiClient.get<WaitingPagesDto>("/diaries/returns", { params: { date } });
   return data;
 }
 
-export async function getDailyMemory(date: string): Promise<LittleMemoryDto | null> {
-  const { data } = await apiClient.get<DailyMemoryResponseDto>("/diaries/memory/today", { params: { date } });
-  return data.memory;
+export async function schedulePageReturn({ date, ...plan }: SchedulePageReturnRequest): Promise<DiaryEntryDto> {
+  const { data } = await apiClient.put<DiaryEntryDto>(`/diaries/${date}/return`, plan);
+  return data;
+}
+
+export async function openReturnedPage(date: string): Promise<DiaryEntryDto> {
+  const { data } = await apiClient.post<DiaryEntryDto>(`/diaries/${date}/return/open`);
+  return data;
+}
+
+export async function replyToPage({ date, reply }: ReplyToPageRequest): Promise<DiaryEntryDto> {
+  const { data } = await apiClient.put<DiaryEntryDto>(`/diaries/${date}/reply`, { reply });
+  return data;
 }
 
 export async function upsertDiaryEntry({

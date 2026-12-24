@@ -1,7 +1,7 @@
 # Mood Diary — Frontend
 
-Ứng dụng nhật ký cảm xúc: mỗi ngày chọn một mood, viết vài dòng, đính kèm ảnh và xem lại
-theo lịch tháng. Repo này là phần frontend (Next.js App Router).
+Nhật ký biết hồi âm: mỗi ngày viết một trang, chọn con dấu sáp hợp với tâm trạng rồi niêm phong.
+Trang đó sẽ tìm lại bạn sau một tháng, một năm, hoặc vào một ngày khó khăn, và bạn có thể viết trả lời. Repo này là phần frontend (Next.js App Router).
 
 - Backend: repo `mood-diary-backend` (NestJS + PostgreSQL + Prisma). Kiến trúc, DB schema và
   roadmap nằm trong `docs/architecture.md` của repo đó.
@@ -21,18 +21,17 @@ theo lịch tháng. Repo này là phần frontend (Next.js App Router).
 | Xoá tài khoản (dialog có link tải bản sao dữ liệu JSON) | `/profile` | ✅ Nối API |
 | Email nhắc check-in hằng ngày (bật/tắt, chọn giờ) | `/profile` | ✅ Nối API |
 | Lịch diary theo tháng, tạo/sửa/xoá entry (mood, note, tối đa 3 ảnh) | `/diary` | ✅ Nối API |
-| Today (tab đầu navbar): check-in mood, little memory, recent memories | `/home` | ✅ Nối API |
+| Today, mỗi màn một việc: mở trang vừa trở về → viết trả lời → viết trang hôm nay → chọn ngày trở về → đóng dấu | `/home` | ✅ Nối API |
+| "You left something for a day like this": chọn Terrible/Blue thì được mời mở trang đã để dành cho ngày khó khăn | `/home` | ✅ Nối API (chưa có email khi trang trở về) |
 | Chọn bài hát cho ngày (Song of the day), tìm qua iTunes | trong modal diary | ✅ Nối API (chưa có nút nghe thử) |
 | Quên / đặt lại mật khẩu | `/forgot-password`, `/reset-password` | ✅ Nối API |
 | Đăng nhập Google | — | ⬜ Chưa làm (đã bỏ nút giả ở `/login`, `/register`) |
-| Memories: scrapbook, lọc theo mood / tháng / favorite | `/memories` | ✅ Nối API |
-| Favorites: thả ♡ ở mọi polaroid và trong modal diary, xem lại bằng bộ lọc Favorites trong Memories | `/memories?favorite=true` (`/favorites` chuyển hướng về đây) | ✅ Nối API |
+| Memories: xem lại theo tháng, lọc theo mood / tháng / favorite | `/memories` | ✅ Nối API |
+| Favorites: thả ♡ ở mọi trang và trong modal diary, xem lại bằng bộ lọc Favorites trong Memories | `/memories?favorite=true` (`/favorites` chuyển hướng về đây) | ✅ Nối API |
 | Thống kê mood theo tháng (trong My Diary), so với tháng trước | `/diary` | ✅ Nối API |
 | Dark mode (light / dark / theo thiết bị) | `/profile` | ✅ Xong |
 | Thư gửi tương lai: viết, niêm phong, mở đúng ngày, email báo; tab Letters hiện số thư chờ mở | `/letters` | ✅ Nối API |
 | Friends | `/friends` | ⬜ Chưa có page (đã ẩn khỏi navbar) |
-| Streak | card ở `/home` (không hiện trên navbar) | ✅ Nối API |
-| Thành tích: tổng quan, huy hiệu tháng (10 trang/tháng), huy hiệu nhiều cấp có tag New | `/achievements`, mở từ menu tài khoản (chấm trên avatar khi có huy hiệu mới) | ✅ Nối API |
 | Thông báo | — | ⬜ Chưa làm |
 
 ## Tech stack
@@ -106,7 +105,9 @@ src/
     layout/               # Navbar, PublicHeader, Footer, ServerWakeUpGate
     auth/ profile/        # UI theo domain
     calendar/             # Lịch tháng + modal tạo/sửa diary
-    mood-diary/           # Mood selector, MoodFace (icon SVG), polaroid, song picker
+    today/                # Các bước của màn Today (mail, read, write, seal, done)
+    letters/              # Phong bì, thư gửi tương lai
+    mood-diary/           # WaxSeal, mood selector, form nhật ký, MonthSeals
   features/<domain>/      # Data layer theo domain: auth, diary, profile, songs, health
     api/                  #   Hàm gọi API + type request/response
     hooks/                #   Hook TanStack Query (useQuery / useMutation)
@@ -123,7 +124,7 @@ src/
    công thì `invalidateQueries` hoặc `setQueryData` đúng key, không refetch toàn bộ.
 3. **Upload file** dùng `FormData` và truyền `headers: { "Content-Type": undefined }` để Axios tự
    thêm boundary (xem `upload-avatar.api.ts`, `upsert-diary-entry.api.ts`).
-4. **Màu và font** luôn lấy từ token (`bg-primary`, `bg-mood-happy`, `font-heading`...), không
+4. **Màu và font** luôn lấy từ token (`bg-primary`, `bg-envelope`, `font-heading`...), không
    hardcode mã màu trong component. Thêm màu mới thì khai báo ở `globals.css`.
 5. **`<Button>` hay `<button>`:** nút hành động (Save, Cancel, icon button) dùng `<Button>` trong
    `components/ui`. Phần tử bấm được nhưng có layout riêng (ô lịch, thẻ, dòng trong danh sách,
@@ -141,9 +142,8 @@ src/
 | Health | `GET /health` |
 | Auth | `POST /auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout`, `/auth/change-password` · `GET /auth/me` |
 | Users | `POST /users/me/avatar` (multipart, field `file`, tối đa 5MB) |
-| Diaries | `GET /diaries?month=YYYY-MM` · `POST /diaries` (multipart: `date`, `mood`, `note`, `photos[]` tối đa 3 ảnh × 5MB, `songId`) |
+| Diaries | `GET /diaries?month=YYYY-MM` · `POST /diaries` (multipart: `date`, `mood`, `note`, `photos[]` tối đa 3 ảnh × 5MB, `songId`) · `GET /diaries/returns?date=` · `PUT /diaries/:date/return` · `POST /diaries/:date/return/open` · `PUT /diaries/:date/reply` |
 | Songs | `GET /songs/search?q=` (tối đa 10 kết quả, giới hạn 30 lần/phút cho mỗi user) · `GET /songs/trending` (top 20 bài nghe nhiều ở Việt Nam, hiện khi ô tìm kiếm còn trống) |
-| Achievements | `GET /achievements?date=YYYY-MM-DD` (date = hôm nay theo giờ địa phương) · `POST /achievements/:id/seen` |
 
 Quy ước của `POST /diaries` cần nhớ: đây là **upsert theo ngày**, và field nào không gửi thì **giữ nguyên**.
 

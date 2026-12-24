@@ -5,8 +5,8 @@ import { Logo } from "@/components/layout/logo";
 
 export function PublicHeader() {
   return (
-    <header className="sticky top-0 z-10 border-b border-border/60 bg-surface/85 backdrop-blur supports-[backdrop-filter]:bg-surface/70">
-      <div className="mx-auto flex h-16 w-full max-w-5xl items-center gap-3 px-4 sm:px-6">
+    <header>
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4">
         <Link
           href="/"
           aria-label="Mood Diary home"
@@ -15,10 +15,7 @@ export function PublicHeader() {
           <Logo />
         </Link>
 
-        <nav aria-label="Account" className="ml-auto flex items-center gap-1 sm:gap-1.5">
-          <Button variant="ghost" className="rounded-full max-sm:px-2" render={<Link href="/login">Log in</Link>} />
-          <Button className="rounded-full px-4 max-sm:px-3" render={<Link href="/register">Sign up free</Link>} />
-        </nav>
+        <Button variant="link" size="xl" className="px-1 text-muted-foreground" render={<Link href="/login">Log in</Link>} />
       </div>
     </header>
   );

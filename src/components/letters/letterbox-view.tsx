@@ -57,7 +57,7 @@ export function LetterboxView({ justSealedId, justSentId }: LetterboxViewProps) 
             <Button
               size="lg"
               variant="outline"
-              className="rounded-full"
+             
               render={
                 <Link href="/letters/new?to=someone">
                   <Send data-icon="inline-start" />
@@ -67,7 +67,7 @@ export function LetterboxView({ justSealedId, justSentId }: LetterboxViewProps) 
             />
             <Button
               size="lg"
-              className="rounded-full"
+             
               render={
                 <Link href="/letters/new">
                   <PenLine data-icon="inline-start" />
@@ -97,7 +97,7 @@ export function LetterboxView({ justSealedId, justSentId }: LetterboxViewProps) 
           title="Your letterbox is empty"
           description="Tell future you how today feels: a worry, a hope, a tiny happy thing. It stays sealed until the day you pick."
           action={
-            <Button size="lg" className="rounded-full" render={<Link href="/letters/new">Write your first letter</Link>} />
+            <Button size="lg" render={<Link href="/letters/new">Write your first letter</Link>} />
           }
         />
       ) : (

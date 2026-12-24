@@ -59,7 +59,7 @@ export function WelcomeView() {
         </div>
       </div>
 
-      <Paper stacked className="px-6 py-8 sm:px-10 sm:py-10">
+      <Paper className="px-6 py-8 sm:px-10 sm:py-10">
         <div key={step} className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-500">
           {step === "welcome" && <WelcomeStep onNext={() => setStep("reminder")} />}
           {step === "reminder" && <ReminderStep onNext={() => setStep("first-page")} />}
@@ -88,7 +88,7 @@ function StepHeading({
 
   return (
     <div className="flex flex-col gap-2">
-      {eyebrow && <p className="font-hand text-3xl text-foreground">{eyebrow}</p>}
+      {eyebrow && <p className="font-heading text-3xl text-foreground">{eyebrow}</p>}
       <h1 ref={headingRef} tabIndex={-1} className="font-heading text-3xl leading-tight text-foreground outline-none sm:text-4xl">
         {title}
       </h1>
@@ -98,8 +98,8 @@ function StepHeading({
 }
 
 const PROMISES = [
-  { icon: BookHeart, title: "A page a day", text: "A mood, a few words, maybe a photo or a song. A minute is enough." },
-  { icon: Mail, title: "Letters that arrive later", text: "Seal one for future you, or for someone dear, and pick the day it opens." },
+  { icon: BookHeart, title: "A page, then a seal", text: "A few words, maybe a photo or a song. Then choose the seal that fits the day." },
+  { icon: Mail, title: "It finds you again", text: "In a month, in a year, or on a hard day. You can write back to who you were." },
   { icon: Lock, title: "Just for you", text: "No followers, no likes. Only you can read your pages." },
 ];
 
@@ -124,7 +124,7 @@ function WelcomeStep({ onNext }: { onNext: () => void }) {
         ))}
       </ul>
 
-      <Button size="lg" className="self-start rounded-full px-6" onClick={onNext}>
+      <Button size="lg" className="self-start px-6" onClick={onNext}>
         Let&apos;s begin
       </Button>
     </div>
@@ -177,11 +177,11 @@ function ReminderStep({ onNext }: { onNext: () => void }) {
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <Button size="lg" className="rounded-full px-6" disabled={updateSettings.isPending} onClick={turnOn}>
+        <Button size="lg" className="px-6" disabled={updateSettings.isPending} onClick={turnOn}>
           <BellRing data-icon="inline-start" />
           {updateSettings.isPending ? "Saving…" : `Remind me at ${formatHour(hour)}`}
         </Button>
-        <Button variant="ghost" size="lg" className="rounded-full text-muted-foreground" onClick={onNext}>
+        <Button variant="ghost" size="lg" className="text-muted-foreground" onClick={onNext}>
           No reminders, thanks
         </Button>
       </div>
@@ -201,18 +201,18 @@ function FirstPageStep() {
         No right answer. This becomes the first page of your diary.
       </StepHeading>
 
-      <MoodSelector value={mood} onChange={setMood} align="start" label="How are you feeling right now?" />
+      <MoodSelector value={mood} onChange={setMood} label="How are you feeling right now?" hideLabel />
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <Button
           size="lg"
-          className="rounded-full px-6"
+          className="px-6"
           disabled={!mood}
           onClick={() => mood && router.push(`/home?mood=${mood}`)}
         >
           {mood ? `Write about feeling ${MOOD_META[mood].label.toLowerCase()}` : "Pick a mood to start"}
         </Button>
-        <Button variant="ghost" size="lg" className="rounded-full text-muted-foreground" render={<Link href="/home">I&apos;ll write later</Link>} />
+        <Button variant="ghost" size="lg" className="text-muted-foreground" render={<Link href="/home">I&apos;ll write later</Link>} />
       </div>
     </div>
   );

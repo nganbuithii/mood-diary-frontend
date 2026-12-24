@@ -56,7 +56,7 @@ export function LetterCard({ letter, isNew = false }: { letter: LetterSummaryDto
           />
         )}
 
-        <CardContent className="flex flex-col gap-1.5 px-1">
+        <CardContent className="mt-2 flex flex-col gap-1.5 px-1">
           <div className="flex items-center justify-between gap-2">
             <span className={cn("text-sm font-semibold", isReady ? "text-primary-hover" : "text-foreground")}>
               {caption}

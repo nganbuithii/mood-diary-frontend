@@ -41,7 +41,7 @@ export function ShareYearButton({ summary, moodByDate, today }: ShareYearButtonP
   };
 
   return (
-    <Button type="button" variant="outline" className="rounded-full" onClick={handleShare} disabled={isPreparing}>
+    <Button type="button" variant="outline" onClick={handleShare} disabled={isPreparing}>
       <Share2 data-icon="inline-start" />
       {isPreparing ? "Making your image..." : "Share as an image"}
     </Button>

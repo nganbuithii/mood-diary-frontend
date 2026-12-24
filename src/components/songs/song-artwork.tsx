@@ -12,7 +12,7 @@ export function SongArtwork({ url, className, iconClassName }: SongArtworkProps)
   return (
     <span
       className={cn(
-        "relative flex shrink-0 items-center justify-center overflow-hidden bg-accent-blue/30 text-foreground shadow-sm",
+        "relative flex shrink-0 items-center justify-center overflow-hidden bg-primary/15 text-foreground shadow-sm",
         className,
       )}
     >

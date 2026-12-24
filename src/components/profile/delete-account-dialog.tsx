@@ -71,7 +71,7 @@ export function DeleteAccountDialog() {
         type="button"
         variant="outline"
         size="sm"
-        className="shrink-0 rounded-full border-destructive/40 text-destructive hover:bg-destructive/10"
+        className="shrink-0 border-destructive/40 text-destructive hover:bg-destructive/10"
         onClick={() => setIsOpen(true)}
       >
         Delete

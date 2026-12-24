@@ -38,7 +38,7 @@ function resolveColors(names: string[]) {
 // Only colors and counts go on the image; no note text ever leaves the diary this way.
 export async function drawYearShareImage(summary: YearSummary, moodByDate: Map<string, Mood>, today: Date) {
   const styles = getComputedStyle(document.body);
-  const serif = styles.getPropertyValue("--font-cormorant").trim() || "serif";
+  const serif = styles.getPropertyValue("--font-literata").trim() || "serif";
   const sans = styles.getPropertyValue("--font-manrope").trim() || "sans-serif";
   const color = resolveColors([
     "--surface",
@@ -108,7 +108,7 @@ export async function drawYearShareImage(summary: YearSummary, moodByDate: Map<s
 
   const stats = [
     { value: String(summary.pages), label: summary.pages === 1 ? "page" : "pages" },
-    { value: String(summary.longestRun), label: "days in a row, at best" },
+    { value: String(summary.favorites.length), label: "days kept close" },
     { value: String(summary.songs.length), label: summary.songs.length === 1 ? "song" : "songs" },
   ];
   const statsTop = legendTop + 110;

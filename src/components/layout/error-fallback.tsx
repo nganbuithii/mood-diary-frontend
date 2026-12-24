@@ -17,10 +17,10 @@ export function ErrorFallback({ error, reset }: { error: Error & { digest?: stri
         Something went wrong while showing this page. Your diary is safe, so give it another try.
       </p>
       <div className="flex flex-wrap justify-center gap-2">
-        <Button className="rounded-full" onClick={reset}>
+        <Button onClick={reset}>
           Try again
         </Button>
-        <Button variant="outline" className="rounded-full" render={<Link href="/home">Back home</Link>} />
+        <Button variant="outline" render={<Link href="/home">Back home</Link>} />
       </div>
     </div>
   );

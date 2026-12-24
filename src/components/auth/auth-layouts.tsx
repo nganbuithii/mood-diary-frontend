@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "cn";
 
-import { AuthWelcomeImage } from "@/components/auth/auth-welcome-image";
+import { Envelope } from "@/components/letters/envelope";
 
 interface AuthSplitLayoutProps {
   tagline: ReactNode;
@@ -16,7 +16,7 @@ export function AuthSplitLayout({ tagline, mobileSubtitle, formColumnClassName, 
       <div className={cn("grid w-full max-w-6xl items-center gap-10 lg:gap-12", formColumnClassName)}>
         <div className="relative hidden flex-col items-center justify-center overflow-hidden px-12 py-16 lg:flex">
           <div className="relative z-10 flex max-w-md flex-col items-center gap-6 text-center">
-            <AuthWelcomeImage />
+            <Envelope mood="HAPPY" address="To: you, on a hard day" className="mb-4 w-md" />
             <p className="font-heading text-2xl text-foreground">
               {tagline}
             </p>

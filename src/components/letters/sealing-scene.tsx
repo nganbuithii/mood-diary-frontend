@@ -63,9 +63,9 @@ export function SealingScene({
         seal={isSealing ? "pressing" : "none"}
         address={address ?? envelopeAddress(deliverAtFor(deliveryDay))}
         letterClassName={stage === "folding" ? "motion-safe:animate-letter-drop" : undefined}
-        className="max-w-sm pt-[30%]"
+        className="max-w-sm pt-[37%]"
       >
-        <p aria-hidden className="px-[9%] pt-[7%] font-hand text-base text-foreground/80">
+        <p aria-hidden className="px-[9%] pt-[7%] font-heading text-base text-foreground/80">
           {greeting}
         </p>
       </Envelope>

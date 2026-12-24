@@ -86,7 +86,12 @@ export function useDiaryPhotos() {
     setPhotos((current) => current.filter((photo) => photo.previewUrl !== previewUrl));
   };
 
-  return { photos, addFiles, removePhoto, isProcessing };
+  const clearPhotos = () => {
+    photos.forEach((photo) => URL.revokeObjectURL(photo.previewUrl));
+    setPhotos([]);
+  };
+
+  return { photos, addFiles, removePhoto, clearPhotos, isProcessing };
 }
 
 interface DiaryPhotoPickerProps {
@@ -146,7 +151,7 @@ export function DiaryPhotoPicker({
               onClick={() => onRemove(previewUrl)}
               disabled={disabled}
               aria-label="Remove photo"
-              className="absolute top-1 right-1 size-5 rounded-full bg-foreground/70 text-background opacity-0 hover:bg-foreground/90 hover:text-background group-hover/photo:opacity-100 focus-visible:opacity-100"
+              className="absolute top-1 right-1 size-5 bg-foreground/70 text-background opacity-0 hover:bg-foreground/90 hover:text-background group-hover/photo:opacity-100 focus-visible:opacity-100"
             >
               <X className="size-3" />
             </Button>

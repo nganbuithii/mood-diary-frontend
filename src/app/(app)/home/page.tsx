@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { HomeView } from "@/components/home/home-view";
+import { TodayView } from "@/components/today/today-view";
 import { MOOD_OPTIONS } from "@/components/mood-diary/mood.constants";
 
 export const metadata: Metadata = {
-  title: "Home",
+  title: "Today",
 };
 
 export default async function HomePage({ searchParams }: PageProps<"/home">) {
   const { mood } = await searchParams;
   const initialMood = MOOD_OPTIONS.find((option) => option.value === mood)?.value;
-  return <HomeView initialMood={initialMood} />;
+  return <TodayView initialMood={initialMood} />;
 }

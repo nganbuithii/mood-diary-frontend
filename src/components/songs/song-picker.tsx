@@ -58,7 +58,7 @@ export function SongPicker({ value, onChange, disabled = false }: SongPickerProp
         onClick={() => setIsOpen(true)}
         className="group flex w-full items-center gap-3 rounded-2xl border border-dashed border-primary/40 bg-surface px-3 py-2.5 text-left transition-colors outline-none hover:border-primary hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
       >
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-blue/30 text-foreground">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-foreground">
           <Music2 className="size-5" />
         </span>
         <span className="flex min-w-0 flex-col">

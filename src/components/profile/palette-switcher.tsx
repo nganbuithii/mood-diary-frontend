@@ -6,7 +6,7 @@ import { useThemePalette } from "@/lib/hooks/use-theme-preference";
 import type { ThemePalette } from "@/lib/theme";
 
 const OPTIONS: { value: ThemePalette; label: string; swatch: string }[] = [
-  { value: "pastel", label: "Pastel", swatch: "bg-[conic-gradient(#efa6b5_0_33%,#c9b8e4_0_66%,#b8d4e3_0)]" },
+  { value: "pastel", label: "Rose", swatch: "bg-[linear-gradient(90deg,#8f1f35_50%,#e9adb6_50%)]" },
   { value: "mono", label: "Mono", swatch: "bg-[linear-gradient(90deg,#111_50%,#fff_50%)]" },
 ];
 

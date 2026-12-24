@@ -3,7 +3,6 @@
 import { forwardRef, useImperativeHandle, useRef, useState, type ReactNode } from "react";
 import { Sparkles } from "lucide-react";
 
-import { RULED_LINES } from "@/components/notebook/paper";
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
@@ -81,12 +80,11 @@ export const LetterBodyField = forwardRef<LetterBodyFieldHandle, LetterBodyField
   return (
     <Field
       data-invalid={isTooLong || undefined}
-      className="relative overflow-hidden rounded-[3px] bg-surface px-6 py-8 shadow-md ring-1 ring-foreground/10 sm:px-12 sm:py-10"
+      className="relative overflow-hidden rounded-[4px] bg-surface px-6 py-8 shadow-[0_14px_0_var(--edge)] sm:px-12 sm:py-10"
     >
-      <span aria-hidden className="pointer-events-none absolute inset-0 paper-grain" />
       <div className="relative flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         {typeof greeting === "string" ? (
-          <FieldLabel htmlFor="letter-body" className="font-hand text-3xl text-foreground">
+          <FieldLabel htmlFor="letter-body" className="font-heading text-3xl text-foreground">
             {greeting}
           </FieldLabel>
         ) : (
@@ -98,7 +96,7 @@ export const LetterBodyField = forwardRef<LetterBodyFieldHandle, LetterBodyField
           size="sm"
           disabled={disabled}
           onClick={insertPrompt}
-          className="rounded-full text-muted-foreground hover:text-primary-hover"
+          className="text-muted-foreground hover:text-primary-hover"
         >
           <Sparkles data-icon="inline-start" />
           Need a nudge?
@@ -115,10 +113,10 @@ export const LetterBodyField = forwardRef<LetterBodyFieldHandle, LetterBodyField
         aria-describedby={showCount ? "letter-count" : undefined}
         placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
-        className={`relative field-sizing-content min-h-96 resize-none rounded-none border-0 bg-transparent px-0 py-0 text-base leading-8 shadow-none focus-visible:ring-0 md:text-base dark:bg-transparent ${RULED_LINES}`}
+        className="relative field-sizing-content min-h-96 resize-none rounded-none border-0 bg-transparent px-0 py-0 font-serif text-lg leading-8 shadow-none focus-visible:ring-0 md:text-xl md:leading-9 dark:bg-transparent"
       />
       <div className="relative flex items-center justify-between gap-3">
-        <span aria-hidden className="font-hand text-xl text-muted-foreground">
+        <span aria-hidden className="font-heading text-xl text-muted-foreground">
           {signOff}
         </span>
         {showCount && (

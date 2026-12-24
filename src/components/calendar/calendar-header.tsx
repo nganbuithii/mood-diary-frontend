@@ -29,16 +29,16 @@ export function CalendarHeader({ month, isCurrentMonth, onPrev, onNext, onToday 
       </div>
 
       <nav aria-label="Months" className="flex items-center gap-1">
-        <Button type="button" variant="ghost" className="rounded-full text-muted-foreground" onClick={onPrev}>
+        <Button type="button" variant="ghost" className="text-muted-foreground" onClick={onPrev}>
           <ChevronLeft data-icon="inline-start" />
           {previousLabel}
         </Button>
         {!isCurrentMonth && (
-          <Button type="button" variant="outline" className="rounded-full" onClick={onToday}>
+          <Button type="button" variant="outline" onClick={onToday}>
             This month
           </Button>
         )}
-        <Button type="button" variant="ghost" className="rounded-full text-muted-foreground" onClick={onNext}>
+        <Button type="button" variant="ghost" className="text-muted-foreground" onClick={onNext}>
           {nextLabel}
           <ChevronRight data-icon="inline-end" />
         </Button>

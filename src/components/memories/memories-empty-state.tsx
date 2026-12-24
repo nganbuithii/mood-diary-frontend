@@ -39,9 +39,9 @@ export function MemoriesEmptyState({ filters, onClearFilters }: MemoriesEmptySta
   return (
     <EmptyState
       illustration={<Illustration icon={BookOpen} />}
-      title="Your scrapbook is still empty"
-      description="Write about your day and it'll show up here as a little polaroid."
-      action={<Button className="rounded-full" render={<Link href="/home">Write today&apos;s page</Link>} />}
+      title="No pages yet"
+      description="Write about your day and your words will be kept here."
+      action={<Button render={<Link href="/home">Write today&apos;s page</Link>} />}
     />
   );
 }
@@ -56,7 +56,7 @@ function Illustration({ icon: Icon }: { icon: LucideIcon }) {
 
 function ClearButton({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
   return (
-    <Button type="button" variant="outline" className="rounded-full" onClick={onClick}>
+    <Button type="button" variant="outline" onClick={onClick}>
       {children}
     </Button>
   );

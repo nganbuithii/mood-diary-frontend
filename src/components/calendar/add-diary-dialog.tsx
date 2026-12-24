@@ -19,9 +19,16 @@ import {
   useDiaryEntryForm,
   type DiaryEntryValues,
 } from "@/components/mood-diary/diary-entry-fields";
-import { formatDate, formatDateKey, isSameDay } from "@/lib/date";
+import { formatDate, formatDateKey, isSameDay, parseDateKey } from "@/lib/date";
 import { useToday } from "@/lib/hooks/use-today";
 import type { DiaryEntryDto } from "@/features/diary/types/diary-entry.types";
+
+function returnNote(entry?: DiaryEntryDto) {
+  if (entry?.returnedAt) return "This page has found you again.";
+  if (entry?.returnOn) return `It finds you again on ${formatDate(parseDateKey(entry.returnOn), "longDate")}.`;
+  if (entry?.returnOnHardDay) return "It's waiting for a hard day.";
+  return "Kept in your diary.";
+}
 
 interface AddDiaryDialogProps {
   date: Date | null;
@@ -103,8 +110,8 @@ function DiaryForm({
     <form onSubmit={handleSubmit} className="flex min-w-0 flex-col">
       <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
         <div className="flex flex-col gap-0.5">
-          <DialogTitle className="font-hand text-3xl font-normal text-foreground">Dear diary,</DialogTitle>
-          <DialogDescription>{formattedDate}</DialogDescription>
+          <DialogTitle className="font-heading text-2xl">{formattedDate}</DialogTitle>
+          <DialogDescription>{returnNote(existingEntry)}</DialogDescription>
         </div>
 
         {existingEntry && (
@@ -129,12 +136,19 @@ function DiaryForm({
         <DiaryEntryFields
           form={form}
           disabled={isSaving}
-          variant="paper"
-          moodLabel={isPastDay ? "That day I was feeling…" : "Today I'm feeling…"}
+          moodLabel={isPastDay ? "The seal you chose" : "Which seal fits today?"}
           noteId="diary-note"
           noteLabel="What happened that day?"
           notePlaceholder="Tell me about it…"
         />
+        {existingEntry?.reply && (
+          <section className="rounded-[4px] bg-envelope p-5">
+            <h3 className="mb-2 text-sm text-muted-foreground">
+              You wrote back{existingEntry.repliedAt && `, ${formatDate(new Date(existingEntry.repliedAt), "longDate")}`}
+            </h3>
+            <p className="font-serif text-lg leading-8 whitespace-pre-line text-foreground">{existingEntry.reply}</p>
+          </section>
+        )}
       </div>
 
       {isConfirmingDelete ? (
@@ -144,7 +158,7 @@ function DiaryForm({
           className="items-center border-t border-destructive/30 bg-destructive/5 px-6 py-4 sm:justify-between"
         >
           <p className="text-center text-sm text-foreground sm:text-left">
-            Delete this day? It&apos;ll disappear from your diary, memories and streak.
+            Delete this day? It&apos;ll disappear from your diary and memories, and won&apos;t come back to you.
             {isPastDay && " Past days can't be written again."}
           </p>
           <div className="flex shrink-0 flex-col-reverse gap-2 sm:flex-row">

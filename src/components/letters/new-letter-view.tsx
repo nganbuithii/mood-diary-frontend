@@ -199,7 +199,7 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
   }
 
   const nameGreeting = (
-    <div className="flex items-baseline font-hand text-3xl text-foreground">
+    <div className="flex items-baseline font-heading text-3xl text-foreground">
       <label htmlFor="recipient-name">Dear</label>
       <input
         id="recipient-name"
@@ -310,7 +310,7 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
                   <p className="text-xs text-muted-foreground">Optional. It colors the wax seal.</p>
                 </div>
                 <div className="flex flex-col items-start gap-2">
-                  <MoodSelector value={mood} onChange={setMood} align="start" label="How are you feeling right now?" />
+                  <MoodSelector value={mood} onChange={setMood} label="How are you feeling right now?" hideLabel />
                   {mood && (
                     <Button
                       type="button"
@@ -378,7 +378,7 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
                   </Button>
                 )}
               </div>
-              <Button type="submit" size="lg" className="shrink-0 rounded-full" disabled={!canSeal}>
+              <Button type="submit" size="lg" className="shrink-0" disabled={!canSeal}>
                 <Lock data-icon="inline-start" />
                 Seal this letter
               </Button>

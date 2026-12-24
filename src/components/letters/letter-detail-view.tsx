@@ -78,7 +78,7 @@ export function LetterDetailView({ id }: { id: string }) {
         <EmptyState
           title="This letter isn't here"
           description="It may have been deleted."
-          action={<Button className="rounded-full" render={<Link href="/letters">Back to letterbox</Link>} />}
+          action={<Button render={<Link href="/letters">Back to letterbox</Link>} />}
         />
       ) : opened && openStage !== "opening" ? (
         <article>
@@ -93,7 +93,7 @@ export function LetterDetailView({ id }: { id: string }) {
             <p className="text-sm text-muted-foreground">How does it feel to read this today?</p>
             <Button
               size="lg"
-              className="rounded-full"
+             
               render={
                 <Link href="/letters/new">
                   <PenLine data-icon="inline-start" />
@@ -128,7 +128,7 @@ export function LetterDetailView({ id }: { id: string }) {
             <Button
               type="button"
               variant="ghost"
-              className="rounded-full text-muted-foreground hover:text-destructive"
+              className="text-muted-foreground hover:text-destructive"
               onClick={() => setIsConfirmingDelete(true)}
             >
               <Trash2 data-icon="inline-start" />
@@ -152,7 +152,8 @@ function ClosedLetter({
 }) {
   const today = useToday();
   const isSealed = summary.status === LETTER_STATUS.SEALED;
-  const wasOpened = summary.status === LETTER_STATUS.OPENED;
+  // Pinned: opening it flips the status while the envelope is still moving.
+  const [wasOpened] = useState(summary.status === LETTER_STATUS.OPENED);
 
   return (
     <section className="flex flex-col items-center gap-6 text-center">
@@ -170,7 +171,7 @@ function ClosedLetter({
             isOpening={isOpening && !wasOpened}
             seal={wasOpened ? "none" : isOpening ? "broken" : "intact"}
             address={wasOpened ? undefined : envelopeAddress(summary.deliverAt)}
-            className="pt-[30%]"
+            className="pt-[37%]"
           >
             <FoldedLetter />
           </Envelope>
@@ -187,7 +188,7 @@ function ClosedLetter({
           <p className="text-sm text-muted-foreground">
             Sealed {formatRelativeDay(new Date(summary.createdAt), today)}, on {formatDate(new Date(summary.createdAt), "longDate")}.
           </p>
-          <Button type="button" size="lg" className="mt-3 rounded-full" disabled={isOpening} onClick={onOpen}>
+          <Button type="button" size="lg" className="mt-3" disabled={isOpening} onClick={onOpen}>
             {isOpening ? (
               <>
                 <Spinner size="sm" /> Opening…

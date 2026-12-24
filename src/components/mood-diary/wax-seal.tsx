@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 import { cn } from "cn";
 
 import type { Mood } from "@/features/diary/types/mood.types";
@@ -18,19 +18,35 @@ function wobblyCircle(radius: number) {
 }
 
 const BLOB = wobblyCircle(46);
-const HEART =
-  "M50 64 C38 56 33 49 33 43 C33 37.5 37.5 34 42 34 C45.5 34 48.5 36 50 39 C51.5 36 54.5 34 58 34 C62.5 34 67 37.5 67 43 C67 49 62 56 50 64 Z";
+const LINE = { fill: "none", strokeWidth: 5, strokeLinecap: "round" } as const;
+const HEART = <path stroke="none" d="M50 68C36 58 31 51 31 43c0-6 5-10 10-10 4 0 7 2 9 6 2-4 5-6 9-6 5 0 10 4 10 10 0 8-5 15-19 25z" />;
+
+const MOTIFS: Record<Mood, ReactNode> = {
+  VERY_SAD: <path {...LINE} d="M38 36l-5 12M52 34l-5 12M66 36l-5 12M44 56l-5 12M58 56l-5 12" />,
+  SAD: <path stroke="none" d="M56 30a21 21 0 1 0 14 31 17 17 0 0 1-14-31z" />,
+  NEUTRAL: <path {...LINE} d="M31 43q9.5-8 19 0t19 0M31 58q9.5-8 19 0t19 0" />,
+  HAPPY: (
+    <>
+      <circle stroke="none" cx="50" cy="50" r="9" />
+      <path
+        {...LINE}
+        d="M50 29v5M50 66v5M29 50h5M66 50h5M35 35l3.5 3.5M61.5 61.5l3.5 3.5M65 35l-3.5 3.5M38.5 61.5L35 65"
+      />
+    </>
+  ),
+  VERY_HAPPY: HEART,
+};
 const LEFT_HALF = "0,0 52,0 47,22 55,40 46,58 54,78 48,100 0,100";
 const RIGHT_HALF = "52,0 100,0 100,100 48,100 54,78 46,58 55,40 47,22";
 
 const WAX_COLORS: Record<Mood, string> = {
-  VERY_SAD: "#34507e",
-  SAD: "#3f6b4e",
-  NEUTRAL: "#b07f22",
+  VERY_SAD: "#45404f",
+  SAD: "#2f5c93",
+  NEUTRAL: "#a87418",
   HAPPY: "#b13a50",
   VERY_HAPPY: "#6f4793",
 };
-const CLASSIC_WAX = "#9e2a36";
+const CLASSIC_WAX = "#8f1f35";
 
 export type WaxSealState = "intact" | "pressing" | "broken";
 
@@ -46,27 +62,21 @@ export function WaxSeal({ mood, state = "intact", className }: WaxSealProps) {
 
   const face = (
     <>
+      <path d={BLOB} fill="black" fillOpacity="0.27" transform="translate(1.5 4)" />
       <path d={BLOB} fill="currentColor" />
-      <path d={BLOB} fill={`url(#${id}-light)`} />
-      <circle cx="50" cy="50" r="31" fill="black" fillOpacity="0.06" />
-      <circle cx="50.8" cy="50.8" r="32" fill="none" stroke="black" strokeOpacity="0.22" strokeWidth="2.4" />
-      <circle cx="49.4" cy="49.4" r="32" fill="none" stroke="white" strokeOpacity="0.3" strokeWidth="1.2" />
-      <path d={HEART} fill="black" fillOpacity="0.25" transform="translate(1 1)" />
-      <path d={HEART} fill="white" fillOpacity="0.28" transform="translate(-0.8 -0.8)" />
-      <path d={HEART} fill="currentColor" />
+      <path d="M14 34Q27 9 54 10" fill="none" stroke="white" strokeOpacity="0.34" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="50" cy="50" r="33" fill="black" fillOpacity="0.13" stroke="black" strokeOpacity="0.2" strokeWidth="2" />
+      <g fill="white" stroke="white" opacity="0.82">
+        {mood ? MOTIFS[mood] : HEART}
+      </g>
     </>
   );
 
   return (
-    <span aria-hidden className={cn("block aspect-square", className)} style={{ color }}>
+    <span aria-hidden className={cn("block aspect-square shrink-0", className)} style={{ color }}>
       <span className={cn("block size-full", state === "pressing" && "motion-safe:animate-stamp-press")}>
-        <svg viewBox="0 0 100 100" className="size-full overflow-visible drop-shadow-[0_2px_2px_rgb(0_0_0/0.25)]">
+        <svg viewBox="0 0 100 100" className="size-full overflow-visible">
           <defs>
-            <radialGradient id={`${id}-light`} cx="35%" cy="30%" r="75%">
-              <stop offset="0" stopColor="white" stopOpacity="0.35" />
-              <stop offset="0.5" stopColor="white" stopOpacity="0" />
-              <stop offset="1" stopColor="black" stopOpacity="0.2" />
-            </radialGradient>
             <clipPath id={`${id}-left`}>
               <polygon points={LEFT_HALF} />
             </clipPath>

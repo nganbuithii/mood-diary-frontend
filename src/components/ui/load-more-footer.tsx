@@ -27,12 +27,12 @@ export function LoadMoreFooter({ errorText, endText, className, ...query }: Load
       ) : query.isFetchNextPageError ? (
         <div role="alert" className="flex flex-col items-center gap-2 text-center">
           <p className="text-sm text-muted-foreground">{errorText}</p>
-          <Button type="button" variant="outline" className="rounded-full" onClick={loadMore}>
+          <Button type="button" variant="outline" onClick={loadMore}>
             Retry
           </Button>
         </div>
       ) : query.hasNextPage ? (
-        <Button type="button" variant="outline" className="rounded-full" onClick={loadMore}>
+        <Button type="button" variant="outline" onClick={loadMore}>
           Load more
         </Button>
       ) : (

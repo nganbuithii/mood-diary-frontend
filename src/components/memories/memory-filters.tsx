@@ -3,7 +3,7 @@
 import { Heart } from "lucide-react";
 import { cn } from "cn";
 
-import { MoodAvatar } from "@/components/mood-diary/mood-avatar";
+import { WaxSeal } from "@/components/mood-diary/wax-seal";
 import { MOOD_OPTIONS } from "@/components/mood-diary/mood.constants";
 import type { Mood } from "@/features/diary/types/mood.types";
 import { formatDate, formatMonthKey, startOfMonth } from "@/lib/date";
@@ -37,7 +37,7 @@ export function MemoryFilters({ value, onChange }: MemoryFiltersProps) {
       <div
         role="radiogroup"
         aria-label="Filter by mood"
-        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0"
+        className="-mx-4 flex gap-2 overflow-x-auto [scrollbar-width:none] px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0"
       >
         <button
           type="button"
@@ -70,7 +70,7 @@ export function MemoryFilters({ value, onChange }: MemoryFiltersProps) {
                   : "border-border bg-surface text-muted-foreground hover:text-foreground",
               )}
             >
-              <MoodAvatar mood={mood.value} className="size-6 p-0.5" />
+              <WaxSeal mood={mood.value} className="size-6" />
               {mood.label}
             </button>
           );

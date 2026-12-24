@@ -37,13 +37,13 @@ export function MailArrivedBanner({ letters }: { letters: LetterSummaryDto[] }) 
               : `${letters.length} letters from your past self have arrived.`}
           </p>
           <div className="mt-2 flex flex-wrap justify-center gap-2 sm:justify-start">
-            <Button size="lg" className="rounded-full" render={<Link href={`/letters/${first.id}`}>Open it now</Link>} />
+            <Button size="lg" render={<Link href={`/letters/${first.id}`}>Open it now</Link>} />
             {rest.map((letter, index) => (
               <Button
                 key={letter.id}
                 size="lg"
                 variant="outline"
-                className="rounded-full"
+               
                 render={<Link href={`/letters/${letter.id}`}>Letter {index + 2}</Link>}
               />
             ))}

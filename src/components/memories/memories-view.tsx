@@ -44,7 +44,7 @@ function groupByMonth(entries: DiaryEntryDto[]) {
   return groups;
 }
 
-const GRID_CLASS = "grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4";
+const GRID_CLASS = "grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3";
 
 export function MemoriesView({ searchParams }: { searchParams: MemoriesSearchParams }) {
   const router = useRouter();
@@ -79,7 +79,7 @@ export function MemoriesView({ searchParams }: { searchParams: MemoriesSearchPar
         description={
           filters.favorite
             ? "The pages you never want to lose, all in one place."
-            : "Every little page you've kept, tucked into one scrapbook."
+            : "Every page you've kept, in your own words."
         }
       />
 
@@ -113,8 +113,8 @@ export function MemoriesView({ searchParams }: { searchParams: MemoriesSearchPar
                 )}
               </div>
               <div className={GRID_CLASS}>
-                {group.entries.map((entry, index) => (
-                  <MemoryTile key={entry.id} entry={entry} index={index} />
+                {group.entries.map((entry) => (
+                  <MemoryTile key={entry.id} entry={entry} />
                 ))}
               </div>
             </section>

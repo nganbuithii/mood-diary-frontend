@@ -1,30 +1,25 @@
-import Image from "next/image";
 import Link from "next/link";
-import { CalendarHeart, PenLine, Smile, Sparkles } from "lucide-react";
 
+import { SampleLetter } from "@/components/landing/sample-letter";
 import { Footer } from "@/components/layout/footer";
 import { PublicHeader } from "@/components/layout/public-header";
 import { ServerWarmUp } from "@/components/layout/server-wake-up-gate";
+import { MonthSeals } from "@/components/mood-diary/month-seals";
+import { Paper } from "@/components/notebook/paper";
 import { Button } from "@/components/ui/button";
-import { MoodPolaroid } from "@/components/mood-diary/mood-polaroid";
+import type { Mood } from "@/features/diary/types/mood.types";
 
-const STEPS = [
-  {
-    icon: Smile,
-    title: "Pick a mood",
-    description: "One gentle tap on the emoji that matches today.",
-  },
-  {
-    icon: PenLine,
-    title: "Add a little note",
-    description: "A sentence or a whole page — whatever feels right.",
-  },
-  {
-    icon: CalendarHeart,
-    title: "Watch it add up",
-    description: "Every entry becomes a small polaroid in your story.",
-  },
-] as const;
+const WIDTH = "mx-auto w-full max-w-6xl px-5";
+const SECTION_TITLE = "font-heading text-3xl leading-[1.08] sm:text-[2.875rem]";
+
+const SAMPLE_PATTERN: (Mood | null)[] = [
+  "HAPPY", "NEUTRAL", null, "SAD", "HAPPY", "VERY_HAPPY", "NEUTRAL",
+  "VERY_SAD", null, "NEUTRAL", "HAPPY", null, "SAD", "NEUTRAL",
+];
+const SAMPLE_WRITTEN_DAYS = 24;
+const SAMPLE_MONTH = Array.from({ length: 30 }, (_, index) =>
+  index < SAMPLE_WRITTEN_DAYS ? SAMPLE_PATTERN[index % SAMPLE_PATTERN.length] : null,
+);
 
 export default function LandingPage() {
   return (
@@ -32,121 +27,61 @@ export default function LandingPage() {
       <ServerWarmUp />
       <PublicHeader />
 
-      <div className="relative isolate overflow-hidden">
-        <main className="relative mx-auto flex w-full max-w-5xl flex-col gap-24 px-4 py-16 sm:px-6 sm:py-20 lg:px-10">
-          {/* Hero */}
-          <section className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-8">
-            <div className="flex flex-col items-center gap-5 text-center lg:items-start lg:text-left">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted-foreground">
-                <Sparkles className="size-3.5 text-primary-hover" aria-hidden />
-                A cozier way to journal
-              </span>
+      <main>
+        <section className={`${WIDTH} grid items-center gap-10 pt-6 pb-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20 lg:pt-10 lg:pb-28`}>
+          <div className="flex flex-col items-start gap-6">
+            <h1 className="font-heading text-[2.5rem] leading-[1.08] sm:text-6xl lg:text-[4.25rem]">The diary that writes back</h1>
+            <p className="max-w-[34ch] text-lg text-muted-foreground">
+              Write a page today and seal it. One day, when you need it, it finds you again.
+            </p>
+            <Button size="xl" className="px-6" render={<Link href="/register">Write your first page</Link>} />
+          </div>
+          <div aria-live="polite">
+            <SampleLetter />
+          </div>
+        </section>
 
-              <h1 className="font-heading text-4xl text-foreground sm:text-5xl">
-                A cozy little home for your everyday feelings
-              </h1>
-              <p className="max-w-md text-base text-muted-foreground sm:text-lg">
-                Check in with how you feel, save the small moments, and look
-                back on your story — one gentle page at a time.
-              </p>
-              <div className="mt-2 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-                <Button
-                  size="xl"
-                  className="px-8"
-                  render={
-                    <Link href="/register">
-                      Sign up free{" "}
-                      <Image
-                        src="/images/icons/heart.png"
-                        alt=""
-                        width={16}
-                        height={16}
-                        className="inline-block size-4 align-[-2px]"
-                      />
-                    </Link>
-                  }
-                />
-                <Button
-                  variant="outline"
-                  size="xl"
-                  className="px-8"
-                  render={<Link href="/login">Log in</Link>}
-                />
-              </div>
-            </div>
-
-            <div className="flex justify-center">
-              <div className="flex items-center justify-center -space-x-8 py-4">
-                <MoodPolaroid
-                  mood="HAPPY"
-                  date="Sep 18"
-                  note="Coffee with Lam, sunny day"
-                  rotate="left"
-                  className="w-32 sm:w-36"
-                />
-                <MoodPolaroid
-                  mood="VERY_HAPPY"
-                  date="Sep 20"
-                  note="Finished my painting!"
-                  rotate="none"
-                  className="z-10 w-36 shadow-lg sm:w-44"
-                />
-                <MoodPolaroid
-                  mood="NEUTRAL"
-                  date="Sep 21"
-                  note="Quiet day, read a book"
-                  rotate="right"
-                  className="w-32 sm:w-36"
-                />
-              </div>
-            </div>
-          </section>
-
-          {/* How it works */}
-          <section aria-label="How it works" className="flex flex-col gap-8">
-            <div className="flex flex-col items-center gap-2 text-center">
-              <h2 className="flex items-center justify-center gap-2 font-heading text-2xl text-foreground sm:text-3xl">
-                Three little steps
-                <Image
-                  src="/images/icons/heart.png"
-                  alt=""
-                  width={20}
-                  height={20}
-                  className="size-5"
-                />
-              </h2>
-              <p className="max-w-md text-sm text-muted-foreground sm:text-base">
-                No streaks to keep up, no pressure — just a small, honest
-                check-in whenever you like.
+        <section className="bg-deep py-16 text-on-deep lg:py-28">
+          <div className={`${WIDTH} grid items-start gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-20`}>
+            <div className="flex flex-col gap-4">
+              <h2 className={SECTION_TITLE}>Answer the person you were</h2>
+              <p className="max-w-[34ch] text-lg text-on-deep/80">
+                When a page returns, you can write a few lines back. Over the years, it becomes a conversation.
               </p>
             </div>
-
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-              {STEPS.map(({ icon: Icon, title, description }, index) => (
-                <div
-                  key={title}
-                  className="relative flex flex-col items-center gap-2 rounded-xl border border-border/70 bg-surface px-5 py-6 text-center"
-                >
-                  <span className="absolute -top-3 -left-3 flex size-7 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground shadow-sm">
-                    {index + 1}
-                  </span>
-                  <span className="flex size-11 items-center justify-center rounded-full bg-primary/15 text-primary-hover">
-                    <Icon className="size-5" />
-                  </span>
-                  <h3 className="font-heading text-xl text-foreground">
-                    {title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    {description}
+            <div className="text-foreground">
+              <Paper className="p-6 pb-10 shadow-none sm:p-12">
+                <p className="mb-5 text-sm text-muted-foreground">March 24</p>
+                <div className="flex flex-col gap-3.5 font-serif text-lg leading-8 sm:text-xl sm:leading-9">
+                  <p>I start the new job next week. I have ironed the same shirt twice.</p>
+                  <p>
+                    I keep thinking they picked me by mistake. If you are reading this and you are still there, tell me:
+                    when did it stop feeling like that?
                   </p>
                 </div>
-              ))}
+              </Paper>
+              <Paper className="-mt-3.5 ml-5 w-auto bg-envelope p-6 shadow-none sm:ml-24 sm:p-12">
+                <p className="mb-5 text-sm text-muted-foreground">Your reply, nine months later</p>
+                <p className="font-serif text-lg leading-8 sm:text-xl sm:leading-9">
+                  Around week six. You fixed something nobody else could, and then you went to lunch.
+                </p>
+              </Paper>
             </div>
-          </section>
-        </main>
+          </div>
+        </section>
 
-        <Footer />
-      </div>
+        <section className={`${WIDTH} grid items-center gap-10 py-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-20 lg:py-28`}>
+          <MonthSeals label="Seals in a sample month" startsOn={1} days={SAMPLE_MONTH} className="max-lg:order-2" />
+          <div className="flex flex-col gap-4">
+            <h2 className={SECTION_TITLE}>A month, in wax</h2>
+            <p className="max-w-[34ch] text-lg text-muted-foreground">
+              Each day keeps the seal you chose. No scores and no streaks. An empty day is just a day.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
     </div>
   );
 }

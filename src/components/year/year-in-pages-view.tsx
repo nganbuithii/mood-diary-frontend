@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, Camera, ChevronLeft, ChevronRight, Heart, Music2, Sun, TrendingUp } from "lucide-react";
+import { BookOpen, Camera, ChevronLeft, ChevronRight, Heart, Music2 } from "lucide-react";
 
 import { PageSection, PageShell } from "@/components/layout/page-shell";
 import { MemoryTile } from "@/components/memories/memory-tile";
-import { MoodAvatar } from "@/components/mood-diary/mood-avatar";
+import { WaxSeal } from "@/components/mood-diary/wax-seal";
 import { MOOD_META } from "@/components/mood-diary/mood.constants";
 import { Paper } from "@/components/notebook/paper";
 import { SongArtwork } from "@/components/songs/song-artwork";
@@ -21,7 +21,7 @@ import { formatDate } from "@/lib/date";
 import { useToday } from "@/lib/hooks/use-today";
 import { pluralize } from "@/lib/utils";
 
-const FAVORITES_SHOWN = 8;
+const FAVORITES_SHOWN = 6;
 const SONGS_SHOWN = 12;
 
 function monthName(year: number, tally: MonthTally) {
@@ -66,7 +66,7 @@ function YearNav({ year, currentYear }: { year: number; currentYear: number }) {
     <nav aria-label="Years" className="-mb-8 flex items-center justify-between gap-2">
       <Button
         variant="ghost"
-        className="rounded-full text-muted-foreground"
+        className="text-muted-foreground"
         render={
           <Link href={`/year/${year - 1}`}>
             <ChevronLeft data-icon="inline-start" />
@@ -77,7 +77,7 @@ function YearNav({ year, currentYear }: { year: number; currentYear: number }) {
       {year < currentYear && (
         <Button
           variant="ghost"
-          className="rounded-full text-muted-foreground"
+          className="text-muted-foreground"
           render={
             <Link href={`/year/${year + 1}`}>
               {year + 1}
@@ -123,22 +123,18 @@ function YearContent({ year, entries, today }: { year: number; entries: DiaryEnt
         <ShareYearButton summary={summary} moodByDate={moodByDate} today={today} />
       </header>
 
-      <Paper stacked className="p-4 sm:p-8">
+      <Paper className="p-4 sm:p-8">
         <YearPixels summary={summary} moodByDate={moodByDate} today={today} />
       </Paper>
 
       <PageSection title="Little highlights">
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          <Highlight icon={<TrendingUp />} value={pluralize(summary.longestRun, "day")} label="Longest run of pages" />
           {summary.busiestMonth && (
             <Highlight
               icon={<BookOpen />}
               value={monthName(year, summary.busiestMonth)}
               label={`Most written: ${pluralize(summary.busiestMonth.pages, "page")}`}
             />
-          )}
-          {summary.brightestMonth && (
-            <Highlight icon={<Sun />} value={monthName(year, summary.brightestMonth)} label="Your brightest month" />
           )}
           {summary.favorites.length > 0 && (
             <Highlight icon={<Heart />} value={String(summary.favorites.length)} label="Days you kept close" />
@@ -154,7 +150,7 @@ function YearContent({ year, entries, today }: { year: number; entries: DiaryEnt
 
       {topMood && summary.topMood && (
         <section className="flex items-center gap-4 rounded-xl border border-border/70 bg-surface p-5">
-          <MoodAvatar mood={summary.topMood} className="size-14 shrink-0" />
+          <WaxSeal mood={summary.topMood} className="size-14 shrink-0" />
           <div className="flex flex-col gap-0.5">
             <h2 className="font-heading text-2xl text-foreground">Mostly {topMood.label.toLowerCase()}</h2>
             <p className="text-sm text-muted-foreground">
@@ -167,9 +163,9 @@ function YearContent({ year, entries, today }: { year: number; entries: DiaryEnt
 
       {summary.favorites.length > 0 && (
         <PageSection title="Days you kept close" description="The pages you marked with a heart.">
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-            {summary.favorites.slice(0, FAVORITES_SHOWN).map((entry, index) => (
-              <MemoryTile key={entry.id} entry={entry} index={index} />
+          <div className="grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+            {summary.favorites.slice(0, FAVORITES_SHOWN).map((entry) => (
+              <MemoryTile key={entry.id} entry={entry} />
             ))}
           </div>
           {summary.favorites.length > FAVORITES_SHOWN && (

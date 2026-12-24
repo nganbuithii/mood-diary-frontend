@@ -25,7 +25,7 @@ export function StopLettersView({ token }: { token: string }) {
           <p className="max-w-sm text-sm text-muted-foreground">
             We won&apos;t email you about letters from Mood Diary again, and no one can send new ones to your address.
           </p>
-          <Button variant="outline" className="rounded-full" render={<Link href={`/l/${token}`}>Back to the letter</Link>} />
+          <Button variant="outline" render={<Link href={`/l/${token}`}>Back to the letter</Link>} />
         </>
       ) : (
         <>
@@ -44,13 +44,12 @@ export function StopLettersView({ token }: { token: string }) {
           <div className="flex flex-wrap justify-center gap-2">
             <Button
               variant="destructive"
-              className="rounded-full"
               disabled={stopLetters.isPending}
               onClick={() => stopLetters.mutate()}
             >
               {stopLetters.isPending ? "Stopping…" : "Stop all letters"}
             </Button>
-            <Button variant="ghost" className="rounded-full" render={<Link href={`/l/${token}`}>Never mind</Link>} />
+            <Button variant="ghost" render={<Link href={`/l/${token}`}>Never mind</Link>} />
           </div>
         </>
       )}

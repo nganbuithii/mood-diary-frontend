@@ -53,7 +53,7 @@ export function ProfileCard() {
       <Card className="overflow-visible py-0">
         <div
           aria-hidden
-          className="h-20 rounded-t-xl bg-linear-to-r from-primary/30 via-secondary/30 to-accent-blue/30 sm:h-24"
+          className="h-20 rounded-t-xl bg-linear-to-r from-envelope-deep to-envelope-shade sm:h-24"
         />
         <div className="flex flex-col items-center gap-1 px-6 pt-0 pb-6 text-center">
           <div className="-mt-14 sm:-mt-16">
@@ -74,7 +74,7 @@ export function ProfileCard() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Card>
           <CardContent className="flex items-center gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-blue/30 text-primary-hover">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary-hover">
               <Mail className="size-4.5" />
             </span>
             <div className="flex flex-col">
@@ -88,7 +88,7 @@ export function ProfileCard() {
 
         <Card>
           <CardContent className="flex items-center gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-green/30 text-primary-hover">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary-hover">
               <CalendarDays className="size-4.5" />
             </span>
             <div className="flex flex-col">
@@ -112,21 +112,21 @@ export function ProfileCard() {
             icon={KeyRound}
             title="Change password"
             description="Update the password you log in with"
-            tint="bg-accent-blue/30"
+            tint="bg-primary/10"
             href="/change-password"
           />
           <SettingRow
             icon={ShieldCheck}
             title="Two-factor authentication"
             description="Add an extra layer of security at login"
-            tint="bg-accent-green/30"
+            tint="bg-primary/10"
             comingSoon
           />
           <SettingRow
             icon={Laptop}
             title="Active sessions"
             description="See and sign out devices logged into your account"
-            tint="bg-secondary/40"
+            tint="bg-primary/10"
             comingSoon
           />
           <SettingRow
@@ -147,28 +147,28 @@ export function ProfileCard() {
       <Card>
         <CardHeader>
           <CardTitle>Preferences</CardTitle>
-          <CardDescription>Shape how Moodiary feels for you.</CardDescription>
+          <CardDescription>Shape how Mood Diary feels for you.</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col">
           <SettingRow
             icon={BellRing}
             title="Daily check-in reminder"
             description="A gentle email if you haven't written by then"
-            tint="bg-mood-happy/40"
+            tint="bg-primary/10"
             action={<ReminderControl />}
           />
           <SettingRow
             icon={Moon}
             title="Dark mode"
             description="Easier on the eyes for late-night entries"
-            tint="bg-mood-very-happy/40"
+            tint="bg-primary/10"
             action={<ThemeSwitcher />}
           />
           <SettingRow
             icon={Palette}
             title="Style"
-            description="Soft pastels, or clean black and white"
-            tint="bg-mood-sad/40"
+            description="Rose and wax, or clean black and white"
+            tint="bg-primary/10"
             action={<PaletteSwitcher />}
           />
         </CardContent>

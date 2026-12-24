@@ -116,7 +116,7 @@ function ClosedSharedLetter({
             isOpening={isOpening}
             seal={isOpening ? "broken" : "intact"}
             address={`From: ${letter.senderName}`}
-            className="pt-[30%]"
+            className="pt-[37%]"
           >
             <FoldedLetter />
           </Envelope>
@@ -134,7 +134,7 @@ function ClosedSharedLetter({
             Sealed {formatRelativeDay(new Date(letter.createdAt), today)}, on{" "}
             {formatDate(new Date(letter.createdAt), "longDate")}, and kept safe until today.
           </p>
-          <Button type="button" size="lg" className="mt-3 rounded-full" disabled={isOpening} onClick={onOpen}>
+          <Button type="button" size="lg" className="mt-3" disabled={isOpening} onClick={onOpen}>
             {isOpening ? (
               <>
                 <Spinner size="sm" /> Opening…
@@ -186,7 +186,7 @@ function MoodDiaryInvite({ senderName }: { senderName: string }) {
         {senderName} keeps a diary on Mood Diary, a quiet place to note how each day feels and write letters to the
         people you love, or to future you.
       </p>
-      <Button variant="outline" className="rounded-full" render={<Link href="/register">Start your own diary ♡</Link>} />
+      <Button variant="outline" render={<Link href="/register">Start your own diary ♡</Link>} />
     </aside>
   );
 }
