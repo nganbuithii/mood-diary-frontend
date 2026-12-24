@@ -21,7 +21,7 @@ Trang đó sẽ tìm lại bạn sau một tháng, một năm, hoặc vào một
 | Xoá tài khoản (dialog có link tải bản sao dữ liệu JSON) | `/profile` | ✅ Nối API |
 | Email nhắc check-in hằng ngày (bật/tắt, chọn giờ) | `/profile` | ✅ Nối API |
 | Lịch diary theo tháng, tạo/sửa/xoá entry (mood, note, tối đa 3 ảnh) | `/diary` | ✅ Nối API |
-| Today, mỗi màn một việc: mở trang vừa trở về → viết trả lời → viết trang hôm nay → chọn ngày trở về → đóng dấu | `/home` | ✅ Nối API |
+| Today, mỗi màn một việc: đọc lại trang đã hẹn → viết trả lời → viết và lưu trang hôm nay, có thể hẹn ngày đọc lại | `/home` | ✅ Nối API |
 | "You left something for a day like this": chọn Terrible/Blue thì được mời mở trang đã để dành cho ngày khó khăn | `/home` | ✅ Nối API (chưa có email khi trang trở về) |
 | Chọn bài hát cho ngày (Song of the day), tìm qua iTunes | trong modal diary | ✅ Nối API (chưa có nút nghe thử) |
 | Quên / đặt lại mật khẩu | `/forgot-password`, `/reset-password` | ✅ Nối API |
@@ -105,7 +105,7 @@ src/
     layout/               # Navbar, PublicHeader, Footer, ServerWakeUpGate
     auth/ profile/        # UI theo domain
     calendar/             # Lịch tháng + modal tạo/sửa diary
-    today/                # Các bước của màn Today (mail, read, write, seal, done)
+    today/                # Các bước của màn Today (mail, read, write, done)
     letters/              # Phong bì, thư gửi tương lai
     mood-diary/           # WaxSeal, mood selector, form nhật ký, MonthSeals
   features/<domain>/      # Data layer theo domain: auth, diary, profile, songs, health

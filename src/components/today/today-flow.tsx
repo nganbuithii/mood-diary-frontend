@@ -7,11 +7,10 @@ import { useDiaryEntryForm } from "@/components/mood-diary/diary-entry-fields";
 import { DoneStep } from "@/components/today/done-step";
 import { MailStep } from "@/components/today/mail-step";
 import { ReadStep } from "@/components/today/read-step";
-import { SealStep } from "@/components/today/seal-step";
 import { WriteStep } from "@/components/today/write-step";
 import type { DiaryEntryDto } from "@/features/diary/types/diary-entry.types";
 import type { Mood } from "@/features/diary/types/mood.types";
-import type { WaitingPageDto, WaitingPagesDto } from "@/features/diary/types/page-return.types";
+import type { WaitingPagesDto } from "@/features/diary/types/page-return.types";
 import { useOpenReturnedPage, useSchedulePageReturn } from "@/features/diary/hooks/use-page-returns";
 import { useUpsertDiaryEntry } from "@/features/diary/hooks/use-upsert-diary-entry";
 import { returnChoiceOf, returnPlan, type ReturnChoice } from "@/features/diary/utils/page-return";
@@ -21,7 +20,7 @@ import { getErrorMessage } from "@/lib/api/http-error";
 import { formatDateKey, isSameDay } from "@/lib/date";
 import { useToday } from "@/lib/hooks/use-today";
 
-type Step = "mail" | "write" | "seal" | "done";
+type Step = "mail" | "write" | "done";
 
 const MAIL_SKIPPED_KEY = "moodiary-mail-skipped-on";
 
@@ -37,7 +36,7 @@ function rememberMailSkipped(dateKey: string) {
   try {
     localStorage.setItem(MAIL_SKIPPED_KEY, dateKey);
   } catch {
-    // Storage blocked: the envelope just shows again next time.
+    // Storage blocked: the page just shows again next time.
   }
 }
 
@@ -56,24 +55,24 @@ export function TodayFlow({ day, entries, waiting, letters, initialMood, onNewDa
   const readyLetters = letters.filter((letter) => letter.status === LETTER_STATUS.READY);
   const hasMail = waiting.due.length > 0 || readyLetters.length > 0;
 
+  const savedChoice = entry ? returnChoiceOf(entry) : "keep";
   const form = useDiaryEntryForm(entry, initialMood);
   const [step, setStep] = useState<Step>(() => {
     if (initialMood) return "write";
     if (hasMail && !wasMailSkipped(dateKey)) return "mail";
     return entry ? "done" : "write";
   });
-  const [openingPage, setOpeningPage] = useState<WaitingPageDto | null>(null);
   const [reading, setReading] = useState<{ page: DiaryEntryDto; isHardDay: boolean } | null>(null);
   const [isHardDayAnswered, setIsHardDayAnswered] = useState(false);
-  const [choice, setChoice] = useState<ReturnChoice>(entry ? returnChoiceOf(entry) : "month");
-  const [isPressing, setIsPressing] = useState(false);
+  const [choice, setChoice] = useState<ReturnChoice>(savedChoice);
+  const [isJustSaved, setIsJustSaved] = useState(false);
 
   const openPage = useOpenReturnedPage();
   const upsertEntry = useUpsertDiaryEntry();
   const scheduleReturn = useSchedulePageReturn();
 
   const today = useToday();
-  const isUntouched = form.values === null && step !== "seal" && !reading;
+  const isUntouched = !reading && (step === "done" || (form.values === null && choice === savedChoice));
   useEffect(() => {
     if (isUntouched && !isSameDay(today, day)) onNewDay();
   }, [today, day, isUntouched, onNewDay]);
@@ -88,15 +87,13 @@ export function TodayFlow({ day, entries, waiting, letters, initialMood, onNewDa
     containerRef.current?.querySelector<HTMLElement>("[data-step-focus]")?.focus({ preventScroll: true });
   }, [screen]);
 
-  const mailPage = openingPage ?? waiting.due[0];
   const leaveMail = () => setStep(entry ? "done" : "write");
 
-  const openHardDayPage = () => {
-    if (!waiting.hardDay) return;
-    openPage.mutate(waiting.hardDay.date, {
+  const openWaitingPage = (date: string, isHardDay: boolean) => {
+    openPage.mutate(date, {
       onSuccess: (page) => {
-        setIsHardDayAnswered(true);
-        setReading({ page, isHardDay: true });
+        if (isHardDay) setIsHardDayAnswered(true);
+        setReading({ page, isHardDay });
       },
       onError: (error) => toast.error(getErrorMessage(error, "Couldn't open that page. Please try again.")),
     });
@@ -107,22 +104,22 @@ export function TodayFlow({ day, entries, waiting, letters, initialMood, onNewDa
     if (step === "mail" && !hasMail) leaveMail();
   };
 
-  const pressSeal = async () => {
+  const save = async () => {
     try {
       if (form.values) {
         await upsertEntry.mutateAsync({ date: dateKey, ...form.values });
         form.clearPhotos();
       }
-      await scheduleReturn.mutateAsync(returnPlan(choice, day));
-      setIsPressing(true);
+      if (choice !== savedChoice) await scheduleReturn.mutateAsync(returnPlan(choice, day));
+      setIsJustSaved(true);
       setStep("done");
     } catch (error) {
-      toast.error(getErrorMessage(error, "Couldn't seal your page. Please try again."));
+      toast.error(getErrorMessage(error, "Couldn't save your page. Please try again."));
     }
   };
 
-  const reopen = () => {
-    setIsPressing(false);
+  const edit = () => {
+    setIsJustSaved(false);
     setStep("write");
   };
 
@@ -135,42 +132,32 @@ export function TodayFlow({ day, entries, waiting, letters, initialMood, onNewDa
           doneLabel={reading.isHardDay ? "Back to today's page" : hasMail || entry ? "Keep it" : "Keep it, and write today"}
           onDone={finishReading}
         />
-      ) : step === "mail" && (hasMail || openingPage) ? (
+      ) : step === "mail" && hasMail ? (
         <MailStep
-          key={mailPage?.date ?? readyLetters[0].id}
-          page={mailPage}
+          key={waiting.due[0]?.date ?? readyLetters[0].id}
+          page={waiting.due[0]}
           letter={readyLetters[0]}
-          isOpening={openingPage !== null}
-          onOpeningChange={(isOpening) => setOpeningPage(isOpening ? mailPage : null)}
-          onOpened={(page) => {
-            setOpeningPage(null);
-            setReading({ page, isHardDay: false });
-          }}
+          isOpening={openPage.isPending}
+          onOpenPage={(date) => openWaitingPage(date, false)}
           onSkip={() => {
             rememberMailSkipped(dateKey);
             leaveMail();
           }}
         />
-      ) : step === "seal" && form.mood ? (
-        <SealStep
-          mood={form.mood}
-          day={day}
-          choice={choice}
-          onChoose={setChoice}
-          isSaving={upsertEntry.isPending || scheduleReturn.isPending}
-          onPress={pressSeal}
-          onBack={() => setStep("write")}
-        />
       ) : step === "done" && entry ? (
-        <DoneStep entry={entry} entries={entries} day={day} isPressing={isPressing} onReopen={reopen} />
+        <DoneStep entry={entry} entries={entries} day={day} isJustSaved={isJustSaved} onEdit={edit} />
       ) : (
         <WriteStep
           form={form}
+          day={day}
+          choice={choice}
+          isSaving={upsertEntry.isPending || scheduleReturn.isPending}
           hasHardDayPage={waiting.hardDay !== null && !isHardDayAnswered}
           isOpeningHardDayPage={openPage.isPending}
-          onOpenHardDayPage={openHardDayPage}
+          onOpenHardDayPage={() => waiting.hardDay && openWaitingPage(waiting.hardDay.date, true)}
           onDismissHardDayPage={() => setIsHardDayAnswered(true)}
-          onFold={() => setStep("seal")}
+          onChoose={setChoice}
+          onSave={save}
         />
       )}
     </div>

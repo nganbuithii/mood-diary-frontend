@@ -4,7 +4,9 @@
 
 **The diary that writes back.** You write a page, seal it with wax, and one day it finds you again. The interface is made of three objects only: paper, envelope, wax seal.
 
-- One task per screen. Today moves through mail, read, write, seal, done.
+- One task per screen. Today moves through mail, read, write, done.
+- The diary is paper, letters are envelopes. A diary page is never shown inside an envelope, so nobody wonders who it is being sent to.
+- Saving a page never requires choosing when it returns.
 - The writer's words are the largest thing on the page. The interface stays quiet around them.
 - Nothing is scored. No streaks, mood averages, countdown pressure or guilt. An empty day is just a day.
 - The hard-day page is offered, never forced: "You left something for a day like this."
@@ -60,7 +62,7 @@ Corners are small (`--radius` is 0.375rem). Only chips, avatars and count badges
 ## 5. Buttons and forms
 
 - One primary button per step. The way out is a quiet text link beside it ("Not today", "Back to the page").
-- Button text says what happens: "Fold the page", "Press the seal".
+- Button text says what happens: "Save today's page", "Read it".
 - Destructive actions use `destructive`, never a decorative style.
 - Choices use native radios. Every field has a visible label.
 

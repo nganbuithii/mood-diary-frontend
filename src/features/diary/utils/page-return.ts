@@ -1,11 +1,11 @@
 import type { DiaryEntryDto } from "@/features/diary/types/diary-entry.types";
 import type { SchedulePageReturnRequest } from "@/features/diary/types/page-return.types";
 import { addMonthsClamped } from "@/features/letters/utils/letter-dates";
-import { formatDate, formatDateKey, parseDateKey } from "@/lib/date";
+import { formatDateKey, parseDateKey } from "@/lib/date";
 
 export type ReturnChoice = "month" | "year" | "hard" | "keep";
 
-export const RETURN_CHOICES: ReturnChoice[] = ["month", "year", "hard", "keep"];
+export const RETURN_CHOICES: ReturnChoice[] = ["keep", "month", "year", "hard"];
 
 const MONTHS_AWAY = { month: 1, year: 12 } as const;
 
@@ -23,10 +23,4 @@ export function returnChoiceOf(entry: DiaryEntryDto): ReturnChoice {
   if (!entry.returnOn) return "keep";
   const month = addMonthsClamped(parseDateKey(entry.date), MONTHS_AWAY.month);
   return entry.returnOn === formatDateKey(month) ? "month" : "year";
-}
-
-export function returnAddress(choice: ReturnChoice, writtenOn: Date): string {
-  if (choice === "hard") return "To: me, on a hard day";
-  const day = returnDay(choice, writtenOn);
-  return day ? `To: me, ${formatDate(day, "longDate")}` : "Kept in my diary";
 }
