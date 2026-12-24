@@ -51,7 +51,12 @@ export function SentLetterCard({ letter, isNew = false }: { letter: SentLetterDt
         isNew && "motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-500",
       )}
     >
-      <Envelope mood={letter.moodAtWriting} address={`To: ${recipient}`} isOpen={letter.status === "opened"} />
+      <Envelope
+        mood={letter.moodAtWriting}
+        address={`To: ${recipient}`}
+        postedOn={new Date(letter.createdAt)}
+        isOpen={letter.status === "opened"}
+      />
 
       <CardContent className="mt-2 flex flex-col gap-1.5 px-1">
         <div className="flex items-center justify-between gap-2">

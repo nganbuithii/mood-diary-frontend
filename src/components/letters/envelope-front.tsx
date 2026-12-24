@@ -1,0 +1,126 @@
+import { useId } from "react";
+import { cn } from "cn";
+
+import { getMoodWax } from "@/components/mood-diary/wax-seal";
+import type { Mood } from "@/features/diary/types/mood.types";
+import { formatDate } from "@/lib/date";
+
+const RULED_LINES =
+  "bg-[repeating-linear-gradient(to_bottom,transparent_0_8.2cqi,color-mix(in_srgb,var(--foreground)_45%,transparent)_8.2cqi_8.5cqi)]";
+
+function PostalBoxes() {
+  return (
+    <g fill="none" stroke="var(--airmail-red)" strokeWidth="4">
+      {Array.from({ length: 5 }, (_, index) => (
+        <rect key={index} x={66 + index * 46} y="66" width="34" height="42" rx="3" />
+      ))}
+    </g>
+  );
+}
+
+function Stamp({ mood }: { mood: Mood | null }) {
+  const { color, motif } = getMoodWax(mood);
+
+  return (
+    <g transform="rotate(2 860 160)">
+      <rect
+        x="782"
+        y="66"
+        width="152"
+        height="184"
+        fill="#fbf5e6"
+        className="[filter:drop-shadow(0_3px_3px_var(--shade-strong))]"
+      />
+      <rect x="782" y="66" width="152" height="184" fill="none" stroke="var(--envelope)" strokeWidth="10" strokeDasharray="0 16.8" strokeLinecap="round" />
+      <rect x="797" y="81" width="122" height="154" fill={color} />
+      <g transform="translate(804 86) scale(1.08)" fill="#fbf5e6" stroke="#fbf5e6" opacity="0.92">
+        {motif}
+      </g>
+      <text x="858" y="221" textAnchor="middle" className="font-sans text-[17px] font-bold tracking-[0.12em]" fill="#fbf5e6">
+        MOOD
+      </text>
+    </g>
+  );
+}
+
+function Postmark({ date }: { date: Date }) {
+  const id = useId();
+
+  return (
+    <g fill="none" stroke="var(--postmark)" strokeWidth="4" transform="rotate(-9 690 170)">
+      <circle cx="690" cy="170" r="82" />
+      <circle cx="690" cy="170" r="54" strokeWidth="2.5" />
+      <path d="M778 132q22-14 44 0t44 0 44 0M784 160q22-14 44 0t44 0 44 0M784 188q22-14 44 0t44 0 44 0M776 216q22-14 44 0t44 0 44 0" />
+      <path id={id} d="M628 170a62 62 0 0 1 124 0" stroke="none" />
+      <g fill="var(--postmark)" stroke="none" textAnchor="middle" className="font-sans font-bold">
+        <text className="text-[17px] tracking-[0.14em]">
+          <textPath href={`#${id}`} startOffset="50%">
+            MOOD DIARY
+          </textPath>
+        </text>
+        <text x="690" y="168" className="text-[25px] uppercase">
+          {formatDate(date, "shortMonthDay")}
+        </text>
+        <text x="690" y="196" className="text-[25px]">
+          {date.getFullYear()}
+        </text>
+      </g>
+    </g>
+  );
+}
+
+function AirmailLabel() {
+  return (
+    <g transform="rotate(-1.5 190 590)">
+      <rect x="66" y="556" width="252" height="74" rx="4" fill="var(--airmail-black)" />
+      <g fill="#fbf5e6" textAnchor="middle" className="font-sans font-bold italic">
+        <text x="192" y="588" className="text-[27px] tracking-[0.06em]">
+          BY AIR MAIL
+        </text>
+        <text x="192" y="615" className="text-[20px] tracking-[0.12em]">
+          PAR AVION
+        </text>
+      </g>
+    </g>
+  );
+}
+
+interface EnvelopeFrontProps {
+  mood: Mood | null;
+  address: string;
+  from?: string;
+  postedOn?: Date;
+}
+
+/** The addressed side of a kraft airmail envelope. The stamp shows the mood the letter was written in. */
+export function EnvelopeFront({ mood, address, from, postedOn }: EnvelopeFrontProps) {
+  return (
+    <div className="airmail-stripes absolute inset-0 rounded-[1.2cqi]">
+      <div className="paper-grain absolute inset-[2.4cqi] bg-envelope">
+        <span className="absolute inset-0 bg-linear-to-br from-(--gleam) via-transparent to-(--shade)" />
+      </div>
+
+      <svg viewBox="0 0 1000 700" className="absolute inset-0 size-full">
+        <PostalBoxes />
+        <text x="62" y="196" className="font-signature text-[100px]" fill="var(--foreground)">
+          Mood Diary
+        </text>
+        <Stamp mood={mood} />
+        {postedOn && <Postmark date={postedOn} />}
+        <AirmailLabel />
+      </svg>
+
+      {from && (
+        <span className="absolute top-[32%] left-[6.6%] max-w-[48%] truncate font-hand text-[3.6cqi] leading-[2] text-foreground">
+          {from}
+        </span>
+      )}
+
+      <span className={cn("absolute top-[49%] left-[41%] block h-[25.5cqi] w-[52%] text-left", RULED_LINES)}>
+        <span className="line-clamp-3 font-hand text-[4.8cqi] leading-[8.5cqi] text-foreground [overflow-wrap:anywhere]">
+          {address}
+        </span>
+      </span>
+    </div>
+  );
+}

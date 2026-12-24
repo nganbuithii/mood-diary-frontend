@@ -45,9 +45,9 @@ Literata and Manrope load through `next/font/google` with the `vietnamese` subse
 | Token | Font | Use for |
 |---|---|---|
 | `font-heading` | Literata | Titles |
-| `font-serif` | Literata | Anything a person wrote: pages, replies, the address on an envelope |
-| `font-hand` | Playwrite VN | Words on letter paper only, like a letter written by hand. Covers Vietnamese |
-| `font-signature` | Herr Von Muellerhoff | The logo only, signed like the end of a letter |
+| `font-serif` | Literata | Anything a person wrote in the diary: pages, replies |
+| `font-hand` | Playwrite VN | Words on letter paper and on an envelope only, like a letter written by hand. Covers Vietnamese |
+| `font-signature` | Herr Von Muellerhoff | The logo only, including the one on an envelope, signed like the end of a letter |
 | `font-sans` (default) | Manrope | Buttons, labels, navigation, dates, captions |
 
 Text a person wrote is at least `text-lg` where it is read or written in full.
@@ -56,7 +56,7 @@ Text a person wrote is at least `text-lg` where it is read or written in full.
 
 - `Paper` (`components/notebook/paper.tsx`): a flat sheet with a solid bottom edge. No blur shadow.
 - Letters are the one place that looks real: paper grain (`letter-paper`, `paper-grain`), soft shadows (`SheetShadow`), wax with relief (`hasRelief`). A letter shows creases only while it unfolds; the sheet people read is flat. `letter-paper` is aged cream with blue ink in every theme (gray in Mono) and remaps the color tokens for anything placed on it.
-- `Envelope` (`components/letters/envelope.tsx`): sealed, opening or open. When it opens, leave room above for the flap.
+- `Envelope` (`components/letters/envelope.tsx`): a kraft airmail envelope. The front has the address, postmark and a stamp in the mood of the letter; the back has the flap and wax seal. Opening turns it over first. When it opens, leave room above for the flap.
 - `WaxSeal` (`components/mood-diary/wax-seal.tsx`): intact, pressing or broken.
 - `MonthSeals` (`components/mood-diary/month-seals.tsx`): a month as seals. Empty days show only their number.
 

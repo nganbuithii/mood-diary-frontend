@@ -23,6 +23,7 @@ export function MailArrivedBanner({ letters }: { letters: LetterSummaryDto[] }) 
           <Envelope
             mood={first.moodAtWriting}
             address={envelopeAddress(first.deliverAt)}
+            postedOn={new Date(first.createdAt)}
             className="-rotate-3 transition-transform group-hover:rotate-0 group-hover:scale-105 motion-reduce:transition-none"
           />
         </Link>

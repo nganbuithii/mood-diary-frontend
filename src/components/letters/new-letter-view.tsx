@@ -250,13 +250,13 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
               Address the envelope
             </h2>
             <p className="text-sm text-muted-foreground">
-              {isForSomeone ? "Where it goes, when it arrives, and the color of its seal." : "When it arrives, and the color of its seal."}
+              {isForSomeone ? "Where it goes, when it arrives, and the stamp on it." : "When it arrives, and the stamp on it."}
             </p>
           </div>
 
           <div className="grid items-start gap-8 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
             <figure className="m-0 flex flex-col items-center gap-3 sm:sticky sm:top-24">
-              <Envelope mood={mood} address={address} className="max-w-60" />
+              <Envelope mood={mood} address={address} postedOn={today} className="max-w-60" />
               <figcaption aria-live="polite" className="flex flex-col items-center text-center">
                 <span className="text-xs text-muted-foreground">Arrives</span>
                 <span className="font-heading text-xl leading-tight text-foreground">
@@ -307,7 +307,7 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
                   <h3 id="feeling-title" className="text-sm font-semibold text-foreground">
                     How are you feeling right now?
                   </h3>
-                  <p className="text-xs text-muted-foreground">Optional. It colors the wax seal.</p>
+                  <p className="text-xs text-muted-foreground">Optional. It picks the stamp and the color of the wax seal.</p>
                 </div>
                 <div className="flex flex-col items-start gap-2">
                   <MoodSelector value={mood} onChange={setMood} label="How are you feeling right now?" hideLabel />

@@ -46,7 +46,7 @@ export function LetterDetailView({ id }: { id: string }) {
   const { data: opened } = useOpenedLetter(id);
 
   const handleOpen = () => {
-    opening.start();
+    opening.start({ isReopening: summary?.status === LETTER_STATUS.OPENED });
     openLetter.mutate(id, {
       onError: (error) => {
         opening.reset();
@@ -170,7 +170,8 @@ function ClosedLetter({
             isOpen={wasOpened || isOpening}
             isOpening={isOpening && !wasOpened}
             seal={wasOpened ? "none" : isOpening ? "broken" : "intact"}
-            address={wasOpened ? undefined : envelopeAddress(summary.deliverAt)}
+            address={envelopeAddress(summary.deliverAt)}
+            postedOn={new Date(summary.createdAt)}
             className="pt-[37%]"
           >
             <FoldedLetter />

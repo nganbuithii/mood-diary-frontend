@@ -98,6 +98,12 @@
   --shade-soft: rgb(70 15 32 / 0.05);
   --shade: rgb(70 15 32 / 0.16);
   --shade-strong: rgb(70 15 32 / 0.32);
+  --kraft: #dfbd84;
+  --kraft-shade: #d3ad70;
+  --kraft-deep: #a87e45;
+  --airmail-red: #c4432b;
+  --airmail-black: #2d2a2c;
+  --postmark: rgb(38 32 44 / 0.72);
   --letter-paper: #f4e7c8;
   --letter-ink: #263463;
   --letter-ink-soft: #5a5f7c;
@@ -169,6 +175,12 @@
   --shade-soft: rgb(0 0 0 / 0.1);
   --shade: rgb(0 0 0 / 0.26);
   --shade-strong: rgb(0 0 0 / 0.5);
+  --kraft: #c19c64;
+  --kraft-shade: #b38d55;
+  --kraft-deep: #7a5a2f;
+  --airmail-red: #a93a26;
+  --airmail-black: #262325;
+  --postmark: rgb(28 22 32 / 0.74);
   --letter-paper: #dbc89f;
   --letter-ink: #1d294f;
   --letter-ink-soft: #464b64;
@@ -215,6 +227,12 @@
   --shade-soft: rgb(0 0 0 / 0.04);
   --shade: rgb(0 0 0 / 0.13);
   --shade-strong: rgb(0 0 0 / 0.26);
+  --kraft: #e2e2e2;
+  --kraft-shade: #d3d3d3;
+  --kraft-deep: #9a9a9a;
+  --airmail-red: #7d7d7d;
+  --airmail-black: #262626;
+  --postmark: rgb(20 20 20 / 0.7);
   --letter-paper: #f6f6f6;
   --letter-ink: #1f1f1f;
   --letter-ink-soft: #5c5c5c;
@@ -241,6 +259,12 @@
   --shade-soft: rgb(0 0 0 / 0.1);
   --shade: rgb(0 0 0 / 0.26);
   --shade-strong: rgb(0 0 0 / 0.5);
+  --kraft: #b0b0b0;
+  --kraft-shade: #a1a1a1;
+  --kraft-deep: #6a6a6a;
+  --airmail-red: #5c5c5c;
+  --airmail-black: #1c1c1c;
+  --postmark: rgb(10 10 10 / 0.7);
   --letter-paper: #d4d4d4;
   --letter-ink: #161616;
   --letter-ink-soft: #454545;
@@ -366,6 +390,26 @@
 @utility paper-grain {
   background-image: var(--grain);
   background-blend-mode: var(--grain-blend);
+}
+
+/* A kraft airmail envelope addressed in the same ink as the letter inside. */
+@utility kraft {
+  --envelope: var(--kraft);
+  --envelope-shade: var(--kraft-shade);
+  --envelope-deep: var(--kraft-deep);
+  --foreground: var(--letter-ink);
+  color: var(--foreground);
+}
+
+@utility airmail-stripes {
+  background-color: var(--envelope);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--airmail-red) 0 2.4cqi,
+    transparent 2.4cqi 4.8cqi,
+    var(--airmail-black) 4.8cqi 7.2cqi,
+    transparent 7.2cqi 9.6cqi
+  );
 }
 
 /* Old paper and blue ink. It keeps its own light colors in dark mode, so tokens are remapped for everything on it. */

@@ -48,6 +48,10 @@ const WAX_COLORS: Record<Mood, string> = {
 };
 const CLASSIC_WAX = "#8f1f35";
 
+export function getMoodWax(mood: Mood | null) {
+  return mood ? { color: WAX_COLORS[mood], motif: MOTIFS[mood] } : { color: CLASSIC_WAX, motif: HEART };
+}
+
 export type WaxSealState = "intact" | "pressing" | "broken";
 
 interface WaxSealProps {
@@ -60,9 +64,7 @@ interface WaxSealProps {
 
 export function WaxSeal({ mood, state = "intact", hasRelief = false, className }: WaxSealProps) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const color = mood ? WAX_COLORS[mood] : CLASSIC_WAX;
-
-  const motif = mood ? MOTIFS[mood] : HEART;
+  const { color, motif } = getMoodWax(mood);
 
   const face = hasRelief ? (
     <>

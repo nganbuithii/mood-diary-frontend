@@ -115,7 +115,9 @@ function ClosedSharedLetter({
             isOpen={isOpening}
             isOpening={isOpening}
             seal={isOpening ? "broken" : "intact"}
-            address={`From: ${letter.senderName}`}
+            address={`To: ${letter.recipientName ?? "you"}`}
+            from={`From: ${letter.senderName}`}
+            postedOn={new Date(letter.createdAt)}
             className="pt-[37%]"
           >
             <FoldedLetter />

@@ -71,7 +71,11 @@ function ArrivedLetter({ letter, onSkip }: { letter: LetterSummaryDto; onSkip: (
         aria-label="Go to your letter"
         className="block w-full max-w-lg rounded-[5px] outline-offset-8 outline-primary focus-visible:outline-3"
       >
-        <Envelope mood={letter.moodAtWriting} address={envelopeAddress(letter.deliverAt)} />
+        <Envelope
+          mood={letter.moodAtWriting}
+          address={envelopeAddress(letter.deliverAt)}
+          postedOn={new Date(letter.createdAt)}
+        />
       </Link>
       <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
         <Button size="xl" className="px-6" render={<Link href={href}>Open it</Link>} />
