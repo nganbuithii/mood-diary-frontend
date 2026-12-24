@@ -56,7 +56,7 @@ Text a person wrote is at least `text-lg` where it is read or written in full.
 
 - `Paper` (`components/notebook/paper.tsx`): a flat sheet with a solid bottom edge. No blur shadow.
 - Letters are the one place that looks real: paper grain (`letter-paper`, `paper-grain`), soft shadows (`SheetShadow`), wax with relief (`hasRelief`). A letter shows creases only while it unfolds; the sheet people read is flat. `letter-paper` is aged cream with blue ink in every theme (gray in Mono) and remaps the color tokens for anything placed on it.
-- `Envelope` (`components/letters/envelope.tsx`): a kraft airmail envelope. The front has the address, postmark and a stamp in the mood of the letter; the back has the flap and wax seal. Opening turns it over first. When it opens, leave room above for the flap.
+- `Envelope` (`components/letters/envelope.tsx`): a kraft airmail envelope. The front has the address, a stamp in the mood of the letter and a postmark with the province the writer chose (or "Mood Diary"); the back has the flap and wax seal. Opening turns it over first. When it opens, leave room above for the flap.
 - `WaxSeal` (`components/mood-diary/wax-seal.tsx`): intact, pressing or broken.
 - `MonthSeals` (`components/mood-diary/month-seals.tsx`): a month as seals. Empty days show only their number.
 

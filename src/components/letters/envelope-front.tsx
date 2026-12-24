@@ -43,27 +43,29 @@ function Stamp({ mood }: { mood: Mood | null }) {
   );
 }
 
-function Postmark({ date }: { date: Date }) {
+function Postmark({ date, place }: { date: Date; place?: string | null }) {
   const id = useId();
 
   return (
     <g fill="none" stroke="var(--postmark)" strokeWidth="4" transform="rotate(-9 690 170)">
-      <circle cx="690" cy="170" r="82" />
-      <circle cx="690" cy="170" r="54" strokeWidth="2.5" />
       <path d="M778 132q22-14 44 0t44 0 44 0M784 160q22-14 44 0t44 0 44 0M784 188q22-14 44 0t44 0 44 0M776 216q22-14 44 0t44 0 44 0" />
-      <path id={id} d="M628 170a62 62 0 0 1 124 0" stroke="none" />
-      <g fill="var(--postmark)" stroke="none" textAnchor="middle" className="font-sans font-bold">
-        <text className="text-[17px] tracking-[0.14em]">
-          <textPath href={`#${id}`} startOffset="50%">
-            MOOD DIARY
-          </textPath>
-        </text>
-        <text x="690" y="168" className="text-[25px] uppercase">
-          {formatDate(date, "shortMonthDay")}
-        </text>
-        <text x="690" y="196" className="text-[25px]">
-          {date.getFullYear()}
-        </text>
+      <g transform="translate(667 170) scale(1.3)">
+        <circle r="82" strokeWidth="3.2" />
+        <circle r="51" strokeWidth="2" />
+        <path id={id} d="M-47.5 38.6a60 60 0 1 1 95 0" stroke="none" />
+        <g fill="var(--postmark)" stroke="none" textAnchor="middle" className="font-sans font-bold">
+          <text className={cn("text-[16.5px] uppercase", (place?.length ?? 0) > 13 ? "tracking-[0.04em]" : "tracking-[0.12em]")}>
+            <textPath href={`#${id}`} startOffset="50%">
+              {place ?? "Mood Diary"}
+            </textPath>
+          </text>
+          <text y="-2" className="text-[23px] uppercase">
+            {formatDate(date, "shortMonthDay")}
+          </text>
+          <text y="24" className="text-[23px]">
+            {date.getFullYear()}
+          </text>
+        </g>
       </g>
     </g>
   );
@@ -90,10 +92,11 @@ interface EnvelopeFrontProps {
   address: string;
   from?: string;
   postedOn?: Date;
+  postedFrom?: string | null;
 }
 
 /** The addressed side of a kraft airmail envelope. The stamp shows the mood the letter was written in. */
-export function EnvelopeFront({ mood, address, from, postedOn }: EnvelopeFrontProps) {
+export function EnvelopeFront({ mood, address, from, postedOn, postedFrom }: EnvelopeFrontProps) {
   return (
     <div className="airmail-stripes absolute inset-0 rounded-[1.2cqi]">
       <div className="paper-grain absolute inset-[2.4cqi] bg-envelope">
@@ -106,7 +109,7 @@ export function EnvelopeFront({ mood, address, from, postedOn }: EnvelopeFrontPr
           Mood Diary
         </text>
         <Stamp mood={mood} />
-        {postedOn && <Postmark date={postedOn} />}
+        {postedOn && <Postmark date={postedOn} place={postedFrom} />}
         <AirmailLabel />
       </svg>
 

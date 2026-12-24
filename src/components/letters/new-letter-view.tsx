@@ -13,6 +13,7 @@ import { TextField } from "@/components/ui/form-field";
 import { BackLink, PageHeader, PageShell } from "@/components/layout/page-shell";
 import { DeliveryDayPicker } from "@/components/letters/delivery-day-picker";
 import { Envelope } from "@/components/letters/envelope";
+import { PostedFromField } from "@/components/letters/posted-from-field";
 import {
   LetterBodyField,
   PROMPTS_FOR_SOMEONE,
@@ -31,6 +32,7 @@ import {
   useAutosaveLetterDraft,
   type LetterRecipient,
 } from "@/features/letters/hooks/use-letter-draft";
+import { useLastPlace } from "@/features/letters/hooks/use-last-place";
 import { useCreateLetter } from "@/features/letters/hooks/use-letters";
 import { useSendLetter } from "@/features/letters/hooks/use-sent-letters";
 import { MAX_LETTER_LENGTH, MAX_RECIPIENT_NAME_LENGTH } from "@/features/letters/types/letter.types";
@@ -96,6 +98,7 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
   const [mood, setMood] = useState<Mood | null>(restoredDraft?.mood ?? null);
   const [song, setSong] = useState<Song | null>(restoredDraft?.song ?? null);
   const [deliveryDay, setDeliveryDay] = useState(() => restoredDraft?.deliveryDay ?? defaultDeliveryDay(today));
+  const [postedFrom, setPostedFrom] = useLastPlace();
   const [recipientName, setRecipientName] = useState(restoredDraft?.recipientName ?? "");
   const [recipientEmail, setRecipientEmail] = useState(restoredDraft?.recipientEmail ?? "");
   const [emailError, setEmailError] = useState<string>();
@@ -153,6 +156,7 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
       body: trimmed,
       deliverAt: deliverAtFor(deliveryDay),
       moodAtWriting: mood ?? undefined,
+      postedFrom: postedFrom ?? undefined,
       songId: song?.id,
     };
     const callbacks = {
@@ -198,6 +202,7 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
         <SealingScene
           mood={mood}
           deliveryDay={deliveryDay}
+          postedFrom={postedFrom}
           onSealed={handleSceneDone}
           address={isForSomeone ? address : undefined}
           greeting={greeting}
@@ -280,13 +285,13 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
               Address the envelope
             </h2>
             <p className="text-sm text-muted-foreground">
-              {isForSomeone ? "Where it goes, when it arrives, and the stamp on it." : "When it arrives, and the stamp on it."}
+              {isForSomeone ? "Where it goes, when it arrives, and the marks on it." : "When it arrives, and the marks on it."}
             </p>
           </div>
 
           <div className="grid items-start gap-8 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
             <figure className="m-0 flex flex-col items-center gap-3 sm:sticky sm:top-24">
-              <Envelope mood={mood} address={address} postedOn={today} className="max-w-60" />
+              <Envelope mood={mood} address={address} postedOn={today} postedFrom={postedFrom} className="max-w-60" />
               <figcaption aria-live="polite" className="flex flex-col items-center text-center">
                 <span className="text-xs text-muted-foreground">Arrives</span>
                 <span className="font-heading text-xl leading-tight text-foreground">
@@ -331,6 +336,8 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
                 </h3>
                 <DeliveryDayPicker value={deliveryDay} onChange={setDeliveryDay} />
               </div>
+
+              <PostedFromField value={postedFrom} onChange={setPostedFrom} disabled={isPending} isForSomeone={isForSomeone} />
 
               <div role="group" aria-labelledby="feeling-title" className="flex flex-col gap-3">
                 <div className="flex flex-col">

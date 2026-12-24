@@ -119,6 +119,7 @@ function ClosedSharedLetter({
             address={`To: ${letter.recipientName ?? "you"}`}
             from={`From: ${letter.senderName}`}
             postedOn={new Date(letter.createdAt)}
+            postedFrom={letter.postedFrom}
             className="pt-[37%]"
           >
             <FoldedLetter />
@@ -135,7 +136,8 @@ function ClosedSharedLetter({
           </p>
           <p className="text-sm text-muted-foreground">
             Sealed {formatRelativeDay(new Date(letter.createdAt), today)}, on{" "}
-            {formatDate(new Date(letter.createdAt), "longDate")}, and kept safe until today.
+            {formatDate(new Date(letter.createdAt), "longDate")}
+            {letter.postedFrom && `, in ${letter.postedFrom}`}, and kept safe until today.
           </p>
           <Button type="button" size="lg" className="mt-3" disabled={isOpening} onClick={onOpen}>
             {isOpening ? (

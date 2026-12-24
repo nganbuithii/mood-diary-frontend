@@ -25,6 +25,7 @@ interface EnvelopeProps {
   address?: string;
   from?: string;
   postedOn?: Date;
+  postedFrom?: string | null;
   isLetterRaised?: boolean;
   /** Animates the opening in sequence: it turns over, the seal breaks, the flap lifts, the letter rises.
    *  Pass false while closed so the back is ready to turn to. */
@@ -42,6 +43,7 @@ export function Envelope({
   address = "",
   from,
   postedOn,
+  postedFrom,
   isLetterRaised = isOpen,
   isOpening,
   letterClassName,
@@ -156,7 +158,7 @@ export function Envelope({
           {(showsFront || isOpening !== undefined) && (
             <div aria-hidden className={cn(FACE, "[transform:rotateY(180deg)]")}>
               {shadow}
-              <EnvelopeFront mood={mood} address={address} from={from} postedOn={postedOn} />
+              <EnvelopeFront mood={mood} address={address} from={from} postedOn={postedOn} postedFrom={postedFrom} />
               {sheen}
             </div>
           )}

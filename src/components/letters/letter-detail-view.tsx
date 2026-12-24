@@ -173,6 +173,7 @@ function ClosedLetter({
             seal={wasOpened ? "none" : isOpening ? "broken" : "intact"}
             address={envelopeAddress(summary.deliverAt)}
             postedOn={new Date(summary.createdAt)}
+            postedFrom={summary.postedFrom}
             className="pt-[37%]"
           >
             <FoldedLetter />
@@ -188,7 +189,8 @@ function ClosedLetter({
             {wasOpened ? "You've read this one before" : "A letter from your past self"}
           </p>
           <p className="text-sm text-muted-foreground">
-            Sealed {formatRelativeDay(new Date(summary.createdAt), today)}, on {formatDate(new Date(summary.createdAt), "longDate")}.
+            Sealed {formatRelativeDay(new Date(summary.createdAt), today)}, on {formatDate(new Date(summary.createdAt), "longDate")}
+            {summary.postedFrom && `, in ${summary.postedFrom}`}.
           </p>
           <Button type="button" size="lg" className="mt-3" disabled={isOpening} onClick={onOpen}>
             {isOpening ? (

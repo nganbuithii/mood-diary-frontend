@@ -75,6 +75,7 @@ function ArrivedLetter({ letter, onSkip }: { letter: LetterSummaryDto; onSkip: (
           mood={letter.moodAtWriting}
           address={envelopeAddress(letter.deliverAt)}
           postedOn={new Date(letter.createdAt)}
+          postedFrom={letter.postedFrom}
         />
       </Link>
       <div className="mt-4 flex flex-wrap items-center justify-center gap-4">

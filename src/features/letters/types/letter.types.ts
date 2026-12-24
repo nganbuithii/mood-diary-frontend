@@ -1,6 +1,7 @@
 import type { Mood } from "@/features/diary/types/mood.types";
 import type { Song } from "@/features/songs/types/song.types";
 import type { LETTER_STATUS } from "@/features/letters/constants/letter.constants";
+import type { Province } from "@/features/letters/constants/provinces";
 
 export type LetterStatus = (typeof LETTER_STATUS)[keyof typeof LETTER_STATUS];
 
@@ -10,6 +11,7 @@ export interface LetterSummaryDto {
   createdAt: string;
   status: LetterStatus;
   moodAtWriting: Mood | null;
+  postedFrom: string | null;
   preview: string | null;
 }
 
@@ -27,6 +29,7 @@ export interface CreateLetterRequest {
   body: string;
   deliverAt: string;
   moodAtWriting?: Mood;
+  postedFrom?: Province;
   songId?: string;
 }
 
@@ -40,6 +43,7 @@ export interface SentLetterDto {
   createdAt: string;
   status: SentLetterStatus;
   moodAtWriting: Mood | null;
+  postedFrom: string | null;
   cancellableUntil: string;
 }
 
@@ -55,6 +59,7 @@ export interface SharedLetterDto {
   createdAt: string;
   status: LetterStatus;
   moodAtWriting: Mood | null;
+  postedFrom: string | null;
 }
 
 export interface OpenedSharedLetterDto extends SharedLetterDto {

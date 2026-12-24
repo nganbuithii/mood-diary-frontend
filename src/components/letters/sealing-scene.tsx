@@ -24,6 +24,7 @@ interface SealingSceneProps {
   deliveryDay: Date;
   onSealed: () => void;
   address?: string;
+  postedFrom?: string | null;
   greeting?: string;
   recipient?: string;
 }
@@ -33,6 +34,7 @@ export function SealingScene({
   deliveryDay,
   onSealed,
   address,
+  postedFrom,
   greeting = "Dear future me,",
   recipient = "you",
 }: SealingSceneProps) {
@@ -68,6 +70,7 @@ export function SealingScene({
         seal={stage === "pressing" || isSealed ? "pressing" : "none"}
         address={address ?? envelopeAddress(deliverAtFor(deliveryDay))}
         postedOn={today}
+        postedFrom={postedFrom}
         letterClassName={stage === "folding" ? "motion-safe:animate-letter-drop" : undefined}
         className="max-w-sm pt-[37%]"
       >

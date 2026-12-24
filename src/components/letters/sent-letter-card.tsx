@@ -55,6 +55,7 @@ export function SentLetterCard({ letter, isNew = false }: { letter: SentLetterDt
         mood={letter.moodAtWriting}
         address={`To: ${recipient}`}
         postedOn={new Date(letter.createdAt)}
+        postedFrom={letter.postedFrom}
         isOpen={letter.status === "opened"}
       />
 
