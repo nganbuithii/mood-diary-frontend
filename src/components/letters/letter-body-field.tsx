@@ -116,7 +116,7 @@ export const LetterBodyField = forwardRef<LetterBodyFieldHandle, LetterBodyField
           aria-describedby={showCount ? "letter-count" : undefined}
           placeholder={placeholder}
           onChange={(event) => onChange(event.target.value)}
-          className="relative field-sizing-content min-h-96 resize-none rounded-none border-0 bg-transparent px-0 py-0 font-hand text-base leading-9 shadow-none focus-visible:ring-0 sm:text-lg sm:leading-10 dark:bg-transparent"
+          className="relative field-sizing-content min-h-96 resize-none rounded-none border-0 bg-transparent px-0 py-0 font-hand text-base leading-9 shadow-none focus-visible:ring-0 sm:text-lg sm:leading-10 md:text-lg dark:bg-transparent"
         />
         <div className="relative flex items-center justify-between gap-3">
           <span aria-hidden className="font-hand text-base leading-8 text-muted-foreground sm:text-lg">

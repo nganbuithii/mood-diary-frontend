@@ -449,6 +449,10 @@
     --tw-numeric-figure: lining-nums;
     font-variant-numeric: lining-nums;
   }
+  .font-hand,
+  .font-hand input {
+    word-spacing: 0.3em;
+  }
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus {
