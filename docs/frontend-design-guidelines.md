@@ -53,6 +53,7 @@ Text a person wrote is at least `text-lg` where it is read or written in full.
 ## 4. Objects
 
 - `Paper` (`components/notebook/paper.tsx`): a flat sheet with a solid bottom edge. No blur shadow.
+- Letters are the one place that looks real: paper grain (`letter-paper`, `paper-grain`), soft shadows (`SheetShadow`), wax with relief (`hasRelief`). A letter shows creases only while it unfolds; the sheet people read is flat.
 - `Envelope` (`components/letters/envelope.tsx`): sealed, opening or open. When it opens, leave room above for the flap.
 - `WaxSeal` (`components/mood-diary/wax-seal.tsx`): intact, pressing or broken.
 - `MonthSeals` (`components/mood-diary/month-seals.tsx`): a month as seals. Empty days show only their number.

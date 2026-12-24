@@ -53,21 +53,41 @@ export type WaxSealState = "intact" | "pressing" | "broken";
 interface WaxSealProps {
   mood: Mood | null;
   state?: WaxSealState;
+  /** Lights the wax like a thick, glossy blob. Used on envelopes. */
+  hasRelief?: boolean;
   className?: string;
 }
 
-export function WaxSeal({ mood, state = "intact", className }: WaxSealProps) {
+export function WaxSeal({ mood, state = "intact", hasRelief = false, className }: WaxSealProps) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const color = mood ? WAX_COLORS[mood] : CLASSIC_WAX;
 
-  const face = (
+  const motif = mood ? MOTIFS[mood] : HEART;
+
+  const face = hasRelief ? (
+    <>
+      <path d={BLOB} fill="currentColor" />
+      <path d={BLOB} fill={`url(#${id}-dome)`} />
+      <path d={BLOB} fill="none" stroke="black" strokeOpacity="0.28" strokeWidth="1.5" />
+      <circle cx="50" cy="50" r="34" fill={`url(#${id}-dish)`} />
+      <circle cx="50" cy="50" r="34" fill="none" stroke={`url(#${id}-rim)`} strokeWidth="3" />
+      <g fill="black" stroke="black" opacity="0.4" transform="translate(1.4 1.8)">
+        {motif}
+      </g>
+      <g fill="white" stroke="white" opacity="0.88">
+        {motif}
+      </g>
+      <path d="M15 36Q24 13 49 10" fill="none" stroke="white" strokeOpacity="0.55" strokeWidth="4.5" strokeLinecap="round" filter={`url(#${id}-soft)`} />
+      <ellipse cx="76" cy="83" rx="8" ry="2.4" fill="white" opacity="0.22" transform="rotate(-38 76 83)" filter={`url(#${id}-soft)`} />
+    </>
+  ) : (
     <>
       <path d={BLOB} fill="black" fillOpacity="0.27" transform="translate(1.5 4)" />
       <path d={BLOB} fill="currentColor" />
       <path d="M14 34Q27 9 54 10" fill="none" stroke="white" strokeOpacity="0.34" strokeWidth="4" strokeLinecap="round" />
       <circle cx="50" cy="50" r="33" fill="black" fillOpacity="0.13" stroke="black" strokeOpacity="0.2" strokeWidth="2" />
       <g fill="white" stroke="white" opacity="0.82">
-        {mood ? MOTIFS[mood] : HEART}
+        {motif}
       </g>
     </>
   );
@@ -75,7 +95,10 @@ export function WaxSeal({ mood, state = "intact", className }: WaxSealProps) {
   return (
     <span aria-hidden className={cn("block aspect-square shrink-0", className)} style={{ color }}>
       <span className={cn("block size-full", state === "pressing" && "motion-safe:animate-stamp-press")}>
-        <svg viewBox="0 0 100 100" className="size-full overflow-visible">
+        <svg
+          viewBox="0 0 100 100"
+          className={cn("size-full overflow-visible", hasRelief && "[filter:drop-shadow(0_1px_1px_var(--shade-strong))_drop-shadow(0_4px_5px_var(--shade-strong))]")}
+        >
           <defs>
             <clipPath id={`${id}-left`}>
               <polygon points={LEFT_HALF} />
@@ -83,6 +106,27 @@ export function WaxSeal({ mood, state = "intact", className }: WaxSealProps) {
             <clipPath id={`${id}-right`}>
               <polygon points={RIGHT_HALF} />
             </clipPath>
+            {hasRelief && (
+              <>
+                <radialGradient id={`${id}-dome`} cx="0.34" cy="0.26" r="0.85">
+                  <stop offset="0" stopColor="white" stopOpacity="0.38" />
+                  <stop offset="0.4" stopColor="white" stopOpacity="0" />
+                  <stop offset="0.65" stopColor="black" stopOpacity="0" />
+                  <stop offset="1" stopColor="black" stopOpacity="0.5" />
+                </radialGradient>
+                <linearGradient id={`${id}-dish`} x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+                  <stop offset="0" stopColor="black" stopOpacity="0.36" />
+                  <stop offset="1" stopColor="white" stopOpacity="0.1" />
+                </linearGradient>
+                <linearGradient id={`${id}-rim`} x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+                  <stop offset="0" stopColor="black" stopOpacity="0.42" />
+                  <stop offset="1" stopColor="white" stopOpacity="0.42" />
+                </linearGradient>
+                <filter id={`${id}-soft`} x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="1.3" />
+                </filter>
+              </>
+            )}
           </defs>
 
           {state === "broken" ? (

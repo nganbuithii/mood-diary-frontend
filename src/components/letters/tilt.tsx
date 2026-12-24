@@ -5,7 +5,7 @@ import { cn } from "cn";
 
 const MAX_TILT_DEG = 7;
 
-/** Leans its contents toward the pointer, with a soft light sliding across, like a card held in the hand. */
+/** Leans its contents toward the pointer. The envelope inside reads the --lean and --light values for its shadow, seal and sheen. */
 export function Tilt({ children, disabled = false, className }: { children: ReactNode; disabled?: boolean; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -17,6 +17,8 @@ export function Tilt({ children, disabled = false, className }: { children: Reac
     const y = (event.clientY - rect.top) / rect.height;
     element.style.setProperty("--tilt-x", `${(0.5 - y) * MAX_TILT_DEG * 2}deg`);
     element.style.setProperty("--tilt-y", `${(x - 0.5) * MAX_TILT_DEG * 2}deg`);
+    element.style.setProperty("--lean-x", String((x - 0.5) * 2));
+    element.style.setProperty("--lean-y", String((y - 0.5) * 2));
     element.style.setProperty("--light-x", `${x * 100}%`);
     element.style.setProperty("--light-y", `${y * 100}%`);
     element.style.setProperty("--light", "1");
@@ -27,6 +29,8 @@ export function Tilt({ children, disabled = false, className }: { children: Reac
     if (!element) return;
     element.style.setProperty("--tilt-x", "0deg");
     element.style.setProperty("--tilt-y", "0deg");
+    element.style.setProperty("--lean-x", "0");
+    element.style.setProperty("--lean-y", "0");
     element.style.setProperty("--light", "0");
   };
 
@@ -40,10 +44,6 @@ export function Tilt({ children, disabled = false, className }: { children: Reac
         )}
       >
         {children}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-[var(--light,0)] mix-blend-soft-light transition-opacity duration-300 [background:radial-gradient(circle_at_var(--light-x,50%)_var(--light-y,50%),rgb(255_255_255/0.55),transparent_55%)] motion-reduce:hidden"
-        />
       </div>
     </div>
   );

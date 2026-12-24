@@ -47,7 +47,7 @@ export function SharedLetterView({ token }: { token: string }) {
   const isMissing = error instanceof ApiError && error.status === HTTP_STATUS.NOT_FOUND;
 
   return (
-    <PageShell width="narrow" className="gap-10 py-10">
+    <PageShell width="narrow" className="max-sm:overflow-x-clip gap-10 py-10">
       {isPending ? (
         <div className="flex justify-center py-24">
           <Spinner />

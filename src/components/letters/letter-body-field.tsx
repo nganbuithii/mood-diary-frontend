@@ -3,6 +3,7 @@
 import { forwardRef, useImperativeHandle, useRef, useState, type ReactNode } from "react";
 import { Sparkles } from "lucide-react";
 
+import { SheetShadow } from "@/components/letters/sheet-shadow";
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
@@ -78,57 +79,60 @@ export const LetterBodyField = forwardRef<LetterBodyFieldHandle, LetterBodyField
   };
 
   return (
-    <Field
-      data-invalid={isTooLong || undefined}
-      className="relative overflow-hidden rounded-[4px] bg-surface px-6 py-8 shadow-[0_14px_0_var(--edge)] sm:px-12 sm:py-10"
-    >
-      <div className="relative flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-        {typeof greeting === "string" ? (
-          <FieldLabel htmlFor="letter-body" className="font-heading text-3xl text-foreground">
-            {greeting}
-          </FieldLabel>
-        ) : (
-          greeting
-        )}
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          disabled={disabled}
-          onClick={insertPrompt}
-          className="text-muted-foreground hover:text-primary-hover"
-        >
-          <Sparkles data-icon="inline-start" />
-          Need a nudge?
-        </Button>
-      </div>
-      <Textarea
-        ref={textareaRef}
-        id="letter-body"
-        value={value}
-        disabled={disabled}
-        rows={12}
-        aria-label={typeof greeting === "string" ? undefined : "Your letter"}
-        aria-invalid={isTooLong || undefined}
-        aria-describedby={showCount ? "letter-count" : undefined}
-        placeholder={placeholder}
-        onChange={(event) => onChange(event.target.value)}
-        className="relative field-sizing-content min-h-96 resize-none rounded-none border-0 bg-transparent px-0 py-0 font-serif text-lg leading-8 shadow-none focus-visible:ring-0 md:text-xl md:leading-9 dark:bg-transparent"
-      />
-      <div className="relative flex items-center justify-between gap-3">
-        <span aria-hidden className="font-heading text-xl text-muted-foreground">
-          {signOff}
-        </span>
-        {showCount && (
-          <FieldDescription
-            id="letter-count"
-            className={isTooLong ? "font-medium text-destructive" : "text-xs tabular-nums"}
+    <div className="relative isolate mb-4">
+      <SheetShadow />
+      <Field
+        data-invalid={isTooLong || undefined}
+        className="letter-paper relative overflow-hidden rounded-[2px] px-6 py-8 sm:px-12 sm:py-10"
+      >
+        <div className="relative flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+          {typeof greeting === "string" ? (
+            <FieldLabel htmlFor="letter-body" className="font-heading text-3xl text-foreground">
+              {greeting}
+            </FieldLabel>
+          ) : (
+            greeting
+          )}
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            disabled={disabled}
+            onClick={insertPrompt}
+            className="text-muted-foreground hover:text-primary-hover"
           >
-            {isTooLong && "Too long · "}
-            {value.length.toLocaleString()} / {MAX_LETTER_LENGTH.toLocaleString()}
-          </FieldDescription>
-        )}
-      </div>
-    </Field>
+            <Sparkles data-icon="inline-start" />
+            Need a nudge?
+          </Button>
+        </div>
+        <Textarea
+          ref={textareaRef}
+          id="letter-body"
+          value={value}
+          disabled={disabled}
+          rows={12}
+          aria-label={typeof greeting === "string" ? undefined : "Your letter"}
+          aria-invalid={isTooLong || undefined}
+          aria-describedby={showCount ? "letter-count" : undefined}
+          placeholder={placeholder}
+          onChange={(event) => onChange(event.target.value)}
+          className="relative field-sizing-content min-h-96 resize-none rounded-none border-0 bg-transparent px-0 py-0 font-serif text-lg leading-8 shadow-none focus-visible:ring-0 md:text-xl md:leading-9 dark:bg-transparent"
+        />
+        <div className="relative flex items-center justify-between gap-3">
+          <span aria-hidden className="font-heading text-xl text-muted-foreground">
+            {signOff}
+          </span>
+          {showCount && (
+            <FieldDescription
+              id="letter-count"
+              className={isTooLong ? "font-medium text-destructive" : "text-xs tabular-nums"}
+            >
+              {isTooLong && "Too long · "}
+              {value.length.toLocaleString()} / {MAX_LETTER_LENGTH.toLocaleString()}
+            </FieldDescription>
+          )}
+        </div>
+      </Field>
+    </div>
   );
 });

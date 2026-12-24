@@ -65,7 +65,7 @@ export function LetterDetailView({ id }: { id: string }) {
     });
 
   return (
-    <PageShell width="narrow" className="gap-6">
+    <PageShell width="narrow" className="max-sm:overflow-x-clip gap-6">
       <BackLink href="/letters">Letterbox</BackLink>
 
       {isPending ? (

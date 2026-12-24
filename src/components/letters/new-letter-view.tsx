@@ -185,7 +185,7 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
 
   if (isSealing) {
     return (
-      <PageShell width="medium" className="gap-6">
+      <PageShell width="medium" className="max-sm:overflow-x-clip gap-6">
         <SealingScene
           mood={mood}
           deliveryDay={deliveryDay}
@@ -217,7 +217,7 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
   );
 
   return (
-    <PageShell width="medium" className="gap-6 pb-0">
+    <PageShell width="medium" className="max-sm:overflow-x-clip gap-6 pb-0">
       <BackLink href="/letters">Letterbox</BackLink>
 
       <div className="flex flex-col gap-4">
