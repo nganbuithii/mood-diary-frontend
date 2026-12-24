@@ -40,12 +40,13 @@ Mood is never shown by color alone. Each wax seal has its own motif, and a label
 
 ## 3. Type
 
-Both fonts load through `next/font/google` with the `vietnamese` subset, because people write in Vietnamese.
+Literata and Manrope load through `next/font/google` with the `vietnamese` subset, because people write in Vietnamese.
 
 | Token | Font | Use for |
 |---|---|---|
 | `font-heading` | Literata | Titles |
 | `font-serif` | Literata | Anything a person wrote: pages, letters, replies, the address on an envelope |
+| `font-signature` | Herr Von Muellerhoff | The logo only, signed like the end of a letter |
 | `font-sans` (default) | Manrope | Buttons, labels, navigation, dates, captions |
 
 Text a person wrote is at least `text-lg` where it is read or written in full.

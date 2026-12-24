@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "cn";
 
+import { Logo } from "@/components/layout/logo";
 import { WaxSeal } from "@/components/mood-diary/wax-seal";
 import { Paper } from "@/components/notebook/paper";
 
@@ -31,9 +32,7 @@ export function AuthSplitLayout({ tagline, mobileSubtitle, formColumnClassName, 
 
         <div className="relative mx-auto flex w-full flex-col items-center gap-6 overflow-hidden">
           <div className="relative z-10 flex flex-col items-center gap-1 text-center lg:hidden">
-            <span className="font-heading text-3xl text-foreground">
-              Mood Diary
-            </span>
+            <Logo className="text-5xl leading-14" />
             <p className="text-sm text-muted-foreground">{mobileSubtitle}</p>
           </div>
           <div className="relative z-10 w-full">{children}</div>
