@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Herr_Von_Muellerhoff, Literata, Manrope, Playwrite_VN } from "next/font/google";
+import { Dancing_Script, Herr_Von_Muellerhoff, Literata, Manrope } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
@@ -20,8 +20,9 @@ const signature = Herr_Von_Muellerhoff({
   subsets: ["latin"],
 });
 
-const handwriting = Playwrite_VN({
-  variable: "--font-playwrite-vn",
+const handwriting = Dancing_Script({
+  variable: "--font-dancing-script",
+  subsets: ["latin", "vietnamese"],
 });
 
 export const metadata: Metadata = {

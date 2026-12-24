@@ -54,6 +54,7 @@ import { useToday } from "@/lib/hooks/use-today";
 const subscribeNoop = () => () => {};
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CANCEL_LOCK_MS = DAY_MS;
+const RECIPIENT_PLACEHOLDER = "their name";
 
 export function NewLetterView({ recipient }: { recipient: LetterRecipient }) {
   const isClient = useSyncExternalStore(subscribeNoop, () => true, () => false);
@@ -222,19 +223,24 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
   }
 
   const nameGreeting = (
-    <div className="flex items-baseline font-hand text-2xl leading-relaxed">
+    <div className="flex min-w-0 items-baseline font-hand text-3xl leading-relaxed">
       <label htmlFor="recipient-name">Dear</label>
-      <input
-        id="recipient-name"
-        value={recipientName}
-        disabled={isPending}
-        maxLength={MAX_RECIPIENT_NAME_LENGTH}
-        autoComplete="off"
-        placeholder="their name"
-        onChange={(event) => setRecipientName(event.target.value)}
-        style={{ width: `${Math.max(recipientName.length, 9) * 0.72 + 0.75}em` }}
-        className="mx-2 min-w-0 max-w-[60vw] border-b border-dashed border-foreground/25 bg-transparent px-0.5 text-foreground outline-none placeholder:text-muted-foreground/60 focus-visible:border-primary-hover"
-      />
+      <span className="relative ml-2 inline-block max-w-[55vw] min-w-12">
+        {/* Sizes the field to the name, so nothing is clipped and the comma stays beside it. */}
+        <span aria-hidden className="invisible block overflow-hidden px-1.5 whitespace-pre">
+          {recipientName || RECIPIENT_PLACEHOLDER}
+        </span>
+        <input
+          id="recipient-name"
+          value={recipientName}
+          disabled={isPending}
+          maxLength={MAX_RECIPIENT_NAME_LENGTH}
+          autoComplete="off"
+          placeholder={RECIPIENT_PLACEHOLDER}
+          onChange={(event) => setRecipientName(event.target.value)}
+          className="absolute inset-0 size-full border-b border-dashed border-foreground/25 bg-transparent px-1.5 text-foreground outline-none placeholder:text-muted-foreground/60 focus-visible:border-primary-hover"
+        />
+      </span>
       <span aria-hidden>,</span>
     </div>
   );

@@ -14,8 +14,8 @@ export function LetterSong({ song, className }: { song: Song; className?: string
     >
       <SongVinyl song={song} />
       <div className="flex min-w-0 flex-col text-left">
-        <span className="font-hand text-xs leading-6 text-muted-foreground">A song came with this letter</span>
-        <span className="line-clamp-2 font-hand text-base leading-8">{song.title}</span>
+        <span className="font-hand text-base leading-6 text-muted-foreground">A song came with this letter</span>
+        <span className="line-clamp-2 font-hand text-xl leading-8">{song.title}</span>
         <span className="truncate text-xs text-muted-foreground">{song.artist}</span>
       </div>
     </div>

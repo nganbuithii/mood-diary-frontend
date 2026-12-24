@@ -17,9 +17,9 @@ function stripGreeting(body: string) {
 export function LetterPreview({ preview }: { preview: string | null }) {
   return (
     <div aria-hidden className="px-[9%] pt-[7%]">
-      <p className="font-hand text-sm leading-6 text-foreground/85">Dear me,</p>
+      <p className="font-hand text-lg leading-6 text-foreground/85">Dear me,</p>
       {preview && (
-        <p className="line-clamp-2 font-hand text-[0.6875rem] leading-6 whitespace-pre-line text-foreground/75">
+        <p className="line-clamp-2 font-hand text-sm leading-6 whitespace-pre-line text-foreground/75">
           {stripGreeting(preview)}
         </p>
       )}
@@ -96,14 +96,14 @@ function Sheet({
       {creases}
 
       <div className="relative flex flex-col">
-        <p className="self-end font-hand text-sm leading-8 text-foreground/80 sm:text-base">{writtenOn}</p>
+        <p className="self-end font-hand text-lg leading-8 text-foreground/80 sm:text-xl">{writtenOn}</p>
 
-        <p className="mt-6 font-hand text-2xl leading-relaxed">{greeting}</p>
-        <p className="mt-3 font-hand text-base leading-9 break-words whitespace-pre-wrap sm:text-lg sm:leading-10">
+        <p className="mt-6 font-hand text-3xl leading-relaxed">{greeting}</p>
+        <p className="mt-3 font-hand text-xl leading-9 break-words whitespace-pre-wrap sm:text-2xl sm:leading-10">
           {stripGreeting(body)}
         </p>
 
-        <p className="mt-10 flex flex-col font-hand text-lg leading-10 sm:text-xl">
+        <p className="mt-10 flex flex-col font-hand text-2xl leading-10 sm:text-[1.625rem]">
           <span>{closing}</span>
           {name && <span className="pl-6">{name}</span>}
         </p>

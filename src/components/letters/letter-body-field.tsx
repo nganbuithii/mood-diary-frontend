@@ -87,7 +87,7 @@ export const LetterBodyField = forwardRef<LetterBodyFieldHandle, LetterBodyField
       >
         <div className="relative flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
           {typeof greeting === "string" ? (
-            <FieldLabel htmlFor="letter-body" className="font-hand text-2xl leading-relaxed font-normal">
+            <FieldLabel htmlFor="letter-body" className="font-hand text-3xl leading-relaxed">
               {greeting}
             </FieldLabel>
           ) : (
@@ -116,10 +116,10 @@ export const LetterBodyField = forwardRef<LetterBodyFieldHandle, LetterBodyField
           aria-describedby={showCount ? "letter-count" : undefined}
           placeholder={placeholder}
           onChange={(event) => onChange(event.target.value)}
-          className="relative field-sizing-content min-h-96 resize-none rounded-none border-0 bg-transparent px-0 py-0 font-hand text-base leading-9 shadow-none focus-visible:ring-0 sm:text-lg sm:leading-10 md:text-lg dark:bg-transparent"
+          className="relative field-sizing-content min-h-96 -mx-2 w-[calc(100%+1rem)] resize-none rounded-none border-0 bg-transparent px-2 py-0 font-hand text-xl leading-9 shadow-none focus-visible:ring-0 sm:text-2xl sm:leading-10 md:text-2xl dark:bg-transparent"
         />
         <div className="relative flex items-center justify-between gap-3">
-          <span aria-hidden className="font-hand text-base leading-8 text-muted-foreground sm:text-lg">
+          <span aria-hidden className="font-hand text-xl leading-8 text-muted-foreground sm:text-2xl">
             {signOff}
           </span>
           {showCount && (

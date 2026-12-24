@@ -46,7 +46,7 @@ Literata and Manrope load through `next/font/google` with the `vietnamese` subse
 |---|---|---|
 | `font-heading` | Literata | Titles |
 | `font-serif` | Literata | Anything a person wrote in the diary: pages, replies |
-| `font-hand` | Playwrite VN | Words on letter paper and on an envelope only, like a letter written by hand. Covers Vietnamese |
+| `font-hand` | Dancing Script | Words on letter paper and on an envelope only, like a letter written by hand. Covers Vietnamese. It runs small, so set it about a quarter larger than other text |
 | `font-signature` | Herr Von Muellerhoff | The logo only, including the one on an envelope, signed like the end of a letter |
 | `font-sans` (default) | Manrope | Buttons, labels, navigation, dates, captions |
 

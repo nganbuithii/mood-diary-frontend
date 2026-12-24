@@ -142,7 +142,7 @@ export function EnvelopeFront({ mood, address, from, postedOn, postedFrom }: Env
       {from && (
         <span
           className={cn(
-            "absolute top-[32%] left-[6.6%] truncate font-hand text-[3.6cqi] leading-[2] text-foreground",
+            "absolute top-[32%] left-[6.6%] truncate font-hand text-[4.6cqi] leading-[1.55] text-foreground",
             getProvinceStamp(postedFrom) ? "max-w-[36%]" : "max-w-[48%]",
           )}
         >
@@ -151,7 +151,7 @@ export function EnvelopeFront({ mood, address, from, postedOn, postedFrom }: Env
       )}
 
       <span className={cn("absolute top-[49%] left-[41%] block h-[25.5cqi] w-[52%] text-left", RULED_LINES)}>
-        <span className="line-clamp-3 font-hand text-[4.8cqi] leading-[8.5cqi] text-foreground [overflow-wrap:anywhere]">
+        <span className="line-clamp-3 font-hand text-[6cqi] leading-[8.5cqi] text-foreground [overflow-wrap:anywhere]">
           {address}
         </span>
       </span>

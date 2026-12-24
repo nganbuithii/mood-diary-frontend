@@ -74,7 +74,7 @@ export function SealingScene({
         letterClassName={stage === "folding" ? "motion-safe:animate-letter-drop" : undefined}
         className="max-w-sm pt-[37%]"
       >
-        <p aria-hidden className="px-[9%] pt-[7%] font-hand text-sm leading-6 text-foreground/85">
+        <p aria-hidden className="px-[9%] pt-[7%] font-hand text-lg leading-6 text-foreground/85">
           {greeting}
         </p>
       </Envelope>
