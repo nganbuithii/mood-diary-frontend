@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Cake, CalendarDays, Flower2, Sprout, TreeDeciduous } from "lucide-react";
 
 import { Chip } from "@/components/ui/chip";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
@@ -9,10 +8,10 @@ import { formatDate, formatDateKey, tryParseDateKey } from "@/lib/date";
 import { useToday } from "@/lib/hooks/use-today";
 
 const PRESETS = [
-  { label: "1 month", months: 1, icon: Sprout },
-  { label: "6 months", months: 6, icon: Flower2 },
-  { label: "1 year", months: 12, icon: Cake },
-  { label: "5 years", months: 60, icon: TreeDeciduous },
+  { label: "1 month", months: 1 },
+  { label: "6 months", months: 6 },
+  { label: "1 year", months: 12 },
+  { label: "5 years", months: 60 },
 ] as const;
 
 function matchesPreset(day: Date, today: Date) {
@@ -52,31 +51,25 @@ export function DeliveryDayPicker({ value, onChange }: DeliveryDayPickerProps) {
 
   return (
     <>
-      <div role="group" aria-label="When it arrives" className="grid grid-cols-2 gap-2 lg:grid-cols-3">
+      <div className="flex flex-wrap gap-2">
         {PRESETS.map((preset) => {
           const day = addMonthsClamped(today, preset.months);
           return (
             <Chip
               key={preset.label}
-              shape="tile"
               selected={!isCustom && formatDateKey(day) === selectedKey}
               onClick={() => {
                 setIsCustom(false);
                 onChange(day);
               }}
+              className="h-10"
             >
-              <preset.icon aria-hidden className="size-5 text-primary-hover" />
-              In {preset.label}
-              <span className="text-[11px] font-normal text-muted-foreground">{formatDate(day, "shortDate")}</span>
+              {preset.label}
             </Chip>
           );
         })}
-        <Chip shape="tile" selected={isCustom} onClick={pickCustom} className="col-span-2 lg:col-span-1">
-          <CalendarDays aria-hidden className="size-5 text-primary-hover" />
-          A special day
-          <span className="text-[11px] font-normal text-muted-foreground">
-            {isCustom ? formatDate(value, "shortDate") : "Pick any date"}
-          </span>
+        <Chip selected={isCustom} onClick={pickCustom} className="h-10">
+          Pick a date
         </Chip>
       </div>
 
@@ -102,6 +95,9 @@ export function DeliveryDayPicker({ value, onChange }: DeliveryDayPickerProps) {
         </Field>
       )}
 
+      <p aria-live="polite" className="text-sm font-medium text-foreground">
+        {formatDate(value, "fullDate")}
+      </p>
     </>
   );
 }

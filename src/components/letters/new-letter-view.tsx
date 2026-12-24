@@ -301,14 +301,8 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
           <div className="grid items-start gap-8 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
             <figure className="m-0 flex flex-col items-center gap-3 sm:sticky sm:top-24">
               <Envelope mood={mood} address={address} postedOn={today} postedFrom={postedFrom} className="max-w-60" />
-              <figcaption aria-live="polite" className="flex flex-col items-center text-center">
-                <span className="text-xs text-muted-foreground">Arrives</span>
-                <span className="font-heading text-xl leading-tight text-foreground">
-                  {formatDate(deliveryDay, "weekdayDate")}
-                </span>
-                <span className="text-xs text-muted-foreground">
-                  at {formatOpeningTime()} · {timeUntilLabel(deliverAtFor(deliveryDay), today)}
-                </span>
+              <figcaption className="text-center text-xs text-muted-foreground">
+                Arrives at {formatOpeningTime()} · {timeUntilLabel(deliverAtFor(deliveryDay), today)}
               </figcaption>
             </figure>
 
