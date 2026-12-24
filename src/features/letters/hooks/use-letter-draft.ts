@@ -23,6 +23,7 @@ export interface LetterDraft {
   deliveryDay: Date;
   recipientName?: string;
   recipientEmail?: string;
+  isAnonymous?: boolean;
 }
 
 interface StoredDraft extends Omit<LetterDraft, "deliveryDay"> {
@@ -56,7 +57,7 @@ export function useAutosaveLetterDraft(
   { recipient, paused = false }: { recipient: LetterRecipient; paused?: boolean },
 ) {
   const [isSaved, setIsSaved] = useState(false);
-  const { body, mood, song, deliveryDay, recipientName, recipientEmail } = current;
+  const { body, mood, song, deliveryDay, recipientName, recipientEmail, isAnonymous } = current;
 
   useEffect(() => {
     if (paused) return;
@@ -71,6 +72,7 @@ export function useAutosaveLetterDraft(
             deliveryDay: formatDateKey(deliveryDay),
             recipientName,
             recipientEmail,
+            isAnonymous,
           };
           localStorage.setItem(key, JSON.stringify(stored));
           setIsSaved(true);
@@ -83,7 +85,7 @@ export function useAutosaveLetterDraft(
       }
     }, SAVE_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [body, mood, song, deliveryDay, recipientName, recipientEmail, recipient, paused]);
+  }, [body, mood, song, deliveryDay, recipientName, recipientEmail, isAnonymous, recipient, paused]);
 
   return isSaved;
 }

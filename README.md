@@ -30,7 +30,7 @@ Trang đó sẽ tìm lại bạn sau một tháng, một năm, hoặc vào một
 | Favorites: thả ♡ ở mọi trang và trong modal diary, xem lại bằng bộ lọc Favorites trong Memories | `/memories?favorite=true` (`/favorites` chuyển hướng về đây) | ✅ Nối API |
 | Thống kê mood theo tháng (trong My Diary), so với tháng trước | `/diary` | ✅ Nối API |
 | Dark mode (light / dark / theo thiết bị) | `/profile` | ✅ Xong |
-| Thư gửi tương lai: viết, kèm một bài hát, đóng dấu bưu điện theo tỉnh thành, niêm phong, mở đúng ngày, email báo; tab Letters hiện số thư chờ mở | `/letters` | ✅ Nối API |
+| Thư gửi tương lai: viết, kèm một bài hát, đóng dấu bưu điện theo tỉnh thành, ký tên hoặc ẩn danh khi gửi người khác, niêm phong, mở đúng ngày, email báo; tab Letters hiện số thư chờ mở | `/letters` | ✅ Nối API |
 | Friends | `/friends` | ⬜ Chưa có page (đã ẩn khỏi navbar) |
 | Thông báo | — | ⬜ Chưa làm |
 

@@ -13,7 +13,7 @@ import { Envelope } from "@/components/letters/envelope";
 import { Tilt } from "@/components/letters/tilt";
 import { JourneyTrack } from "@/components/letters/journey-track";
 import { FoldedLetter, LetterPaper } from "@/components/letters/opened-letter";
-import { LETTER_STATUS } from "@/features/letters/constants/letter.constants";
+import { ANONYMOUS_SENDER, LETTER_STATUS } from "@/features/letters/constants/letter.constants";
 import { useLetterOpening } from "@/features/letters/hooks/use-letter-opening";
 import {
   useOpenedSharedLetter,
@@ -26,6 +26,7 @@ import { ApiError, getErrorMessage } from "@/lib/api/http-error";
 import { HTTP_STATUS } from "@/lib/api/http-status";
 import { formatDate, formatRelativeDay } from "@/lib/date";
 import { useToday } from "@/lib/hooks/use-today";
+import { capitalize } from "@/lib/utils";
 
 export function SharedLetterView({ token }: { token: string }) {
   const today = useToday();
@@ -67,7 +68,7 @@ export function SharedLetterView({ token }: { token: string }) {
             mood={opened.moodAtWriting}
             song={opened.song}
             greeting={`Dear ${opened.recipientName ?? "you"},`}
-            signOff={`With love, ${opened.senderName} ♡`}
+            signOff={`With love, ${opened.senderName ?? ANONYMOUS_SENDER} ♡`}
             writtenOn={formatDate(new Date(opened.createdAt), "longDate")}
             writtenAgo={`Written ${formatRelativeDay(new Date(opened.createdAt), today)}`}
           />
@@ -81,7 +82,7 @@ export function SharedLetterView({ token }: { token: string }) {
         />
       )}
 
-      {letter && <MoodDiaryInvite senderName={letter.senderName} />}
+      {letter && <MoodDiaryInvite senderName={letter.senderName} token={token} />}
     </PageShell>
   );
 }
@@ -117,7 +118,7 @@ function ClosedSharedLetter({
             isOpening={isOpening}
             seal={isOpening ? "broken" : "intact"}
             address={`To: ${letter.recipientName ?? "you"}`}
-            from={`From: ${letter.senderName}`}
+            from={`From: ${letter.senderName ?? "someone"}`}
             postedOn={new Date(letter.createdAt)}
             postedFrom={letter.postedFrom}
             className="pt-[37%]"
@@ -132,7 +133,7 @@ function ClosedSharedLetter({
       ) : (
         <div className="flex flex-col items-center gap-1">
           <p className="font-heading text-2xl text-foreground">
-            {greeting} letter from {letter.senderName} has arrived
+            {greeting} letter from {letter.senderName ?? ANONYMOUS_SENDER} has arrived
           </p>
           <p className="text-sm text-muted-foreground">
             Sealed {formatRelativeDay(new Date(letter.createdAt), today)}, on{" "}
@@ -161,7 +162,7 @@ function SealedCountdown({ letter, onArrived }: { letter: SharedLetterDto; onArr
     <div className="flex w-full flex-col items-center gap-5">
       <div className="flex flex-col items-center gap-1">
         <p className="font-heading text-2xl text-foreground">
-          {letter.senderName} sealed a letter for {letter.recipientName ?? "you"}
+          {letter.senderName ?? capitalize(ANONYMOUS_SENDER)} sealed a letter for {letter.recipientName ?? "you"}
         </p>
         <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
           <Lock aria-hidden className="size-3.5 text-primary-hover" />
@@ -184,14 +185,22 @@ function SealedCountdown({ letter, onArrived }: { letter: SharedLetterDto; onArr
   );
 }
 
-function MoodDiaryInvite({ senderName }: { senderName: string }) {
+function MoodDiaryInvite({ senderName, token }: { senderName: string | null; token: string }) {
   return (
     <aside className="flex flex-col items-center gap-3 border-t border-border/60 pt-8 text-center">
       <p className="max-w-sm text-sm text-muted-foreground">
-        {senderName} keeps a diary on Mood Diary, a quiet place to note how each day feels and write letters to the
-        people you love, or to future you.
+        {senderName ? `${senderName} keeps a diary on Mood Diary,` : "This letter was written on Mood Diary,"} a quiet place to
+        note how each day feels and write letters to the people you love, or to future you.
       </p>
       <Button variant="outline" render={<Link href="/register">Start your own diary ♡</Link>} />
+      {!senderName && (
+        <p className="text-xs text-muted-foreground">
+          The sender chose not to sign their name. Not welcome?{" "}
+          <Link href={`/l/${token}/stop`} className="underline underline-offset-4 hover:text-foreground">
+            Stop letters to your address
+          </Link>
+        </p>
+      )}
     </aside>
   );
 }

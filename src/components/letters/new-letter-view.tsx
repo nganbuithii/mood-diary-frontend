@@ -19,6 +19,7 @@ import {
   PROMPTS_FOR_SOMEONE,
   type LetterBodyFieldHandle,
 } from "@/components/letters/letter-body-field";
+import { SignatureField } from "@/components/letters/signature-field";
 import { SealingScene } from "@/components/letters/sealing-scene";
 import { SongPicker } from "@/components/songs/song-picker";
 import { MoodSelector } from "@/components/mood-diary/mood-selector";
@@ -32,6 +33,8 @@ import {
   useAutosaveLetterDraft,
   type LetterRecipient,
 } from "@/features/letters/hooks/use-letter-draft";
+import { ANONYMOUS_SENDER } from "@/features/letters/constants/letter.constants";
+import type { Province } from "@/features/letters/constants/provinces";
 import { useLastPlace } from "@/features/letters/hooks/use-last-place";
 import { useCreateLetter } from "@/features/letters/hooks/use-letters";
 import { useSendLetter } from "@/features/letters/hooks/use-sent-letters";
@@ -98,7 +101,11 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
   const [mood, setMood] = useState<Mood | null>(restoredDraft?.mood ?? null);
   const [song, setSong] = useState<Song | null>(restoredDraft?.song ?? null);
   const [deliveryDay, setDeliveryDay] = useState(() => restoredDraft?.deliveryDay ?? defaultDeliveryDay(today));
-  const [postedFrom, setPostedFrom] = useLastPlace();
+  const [isAnonymous, setIsAnonymous] = useState(restoredDraft?.isAnonymous ?? false);
+  const [lastPlace, setLastPlace] = useLastPlace();
+  // An anonymous letter never picks up the remembered place: it could give the writer away.
+  const [anonymousPlace, setAnonymousPlace] = useState<Province | null>(null);
+  const [postedFrom, setPostedFrom] = isAnonymous ? [anonymousPlace, setAnonymousPlace] : [lastPlace, setLastPlace];
   const [recipientName, setRecipientName] = useState(restoredDraft?.recipientName ?? "");
   const [recipientEmail, setRecipientEmail] = useState(restoredDraft?.recipientEmail ?? "");
   const [emailError, setEmailError] = useState<string>();
@@ -109,7 +116,9 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
 
   const isPending = createLetter.isPending || sendLetter.isPending;
   const isDraftSaved = useAutosaveLetterDraft(
-    isForSomeone ? { body, mood, song, deliveryDay, recipientName, recipientEmail } : { body, mood, song, deliveryDay },
+    isForSomeone
+      ? { body, mood, song, deliveryDay, recipientName, recipientEmail, isAnonymous }
+      : { body, mood, song, deliveryDay },
     { recipient, paused: createLetter.isSuccess || sendLetter.isSuccess },
   );
 
@@ -120,7 +129,7 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
     trimmed.length > 0 && body.length <= MAX_LETTER_LENGTH && (!isForSomeone || toEmail.length > 0) && !isPending;
 
   const greeting = isForSomeone ? `Dear ${name || "you"},` : undefined;
-  const signOff = isForSomeone ? `With love, ${user?.displayName ?? "me"} ♡` : undefined;
+  const signOff = isForSomeone ? `With love, ${isAnonymous ? ANONYMOUS_SENDER : (user?.displayName ?? "me")} ♡` : undefined;
   const address = isForSomeone ? `To: ${name || toEmail || "someone dear"}` : envelopeAddress(deliverAtFor(deliveryDay));
   const canCancelUntil = new Date(new Date(deliverAtFor(deliveryDay)).getTime() - CANCEL_LOCK_MS);
 
@@ -168,7 +177,7 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
       },
     };
     if (isForSomeone) {
-      sendLetter.mutate({ ...letter, recipientEmail: toEmail, recipientName: name || undefined }, callbacks);
+      sendLetter.mutate({ ...letter, recipientEmail: toEmail, recipientName: name || undefined, isAnonymous }, callbacks);
     } else {
       createLetter.mutate(letter, callbacks);
     }
@@ -330,6 +339,10 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
                 </div>
               )}
 
+              {isForSomeone && (
+                <SignatureField isAnonymous={isAnonymous} onChange={setIsAnonymous} disabled={isPending} />
+              )}
+
               <div role="group" aria-labelledby="arrives-title" className="flex flex-col gap-3">
                 <h3 id="arrives-title" className="text-sm font-semibold text-foreground">
                   When should it arrive?
@@ -372,8 +385,9 @@ function LetterComposer({ recipient }: { recipient: LetterRecipient }) {
               message={
                 isForSomeone ? (
                   <>
-                    Ready to seal? {name || toEmail} gets a note today that a letter from you is on its way, and can
+                    Ready to seal? {name || toEmail} gets a note today that a letter {isAnonymous ? "" : "from you "}is on its way, and can
                     open it on <span className="font-medium">{formatDate(deliveryDay, "weekdayDate")}</span>.{" "}
+                    {isAnonymous && "Your name won't be on it. "}
                     {canCancelUntil > new Date()
                       ? `You can still cancel it until ${formatDate(canCancelUntil, "weekdayDate")}.`
                       : "It arrives so soon that it can't be cancelled once sealed."}

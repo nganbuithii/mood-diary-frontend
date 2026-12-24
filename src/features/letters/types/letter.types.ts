@@ -39,6 +39,7 @@ export interface SentLetterDto {
   id: string;
   recipientEmail: string;
   recipientName: string | null;
+  isAnonymous: boolean;
   deliverAt: string;
   createdAt: string;
   status: SentLetterStatus;
@@ -50,10 +51,12 @@ export interface SentLetterDto {
 export interface SendLetterRequest extends CreateLetterRequest {
   recipientEmail: string;
   recipientName?: string;
+  isAnonymous?: boolean;
 }
 
 export interface SharedLetterDto {
-  senderName: string;
+  /** null when the sender stayed anonymous. */
+  senderName: string | null;
   recipientName: string | null;
   deliverAt: string;
   createdAt: string;

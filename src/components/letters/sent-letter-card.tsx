@@ -68,6 +68,7 @@ export function SentLetterCard({ letter, isNew = false }: { letter: SentLetterDt
 
         <span className="truncate text-xs text-muted-foreground">
           Written {formatDate(new Date(letter.createdAt), "longDate")}
+          {letter.isAnonymous && " · without your name"}
           {letter.recipientName && ` · ${letter.recipientEmail}`}
         </span>
 
